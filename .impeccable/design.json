@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T12:00:00Z",
+  "title": "Design System: Eric Gicquel",
+  "extensions": {
+    "colorMeta": {
+      "line-blue": { "role": "primary", "displayName": "Line Blue", "canonical": "#1b3f94", "tonalRamp": ["#0b1a3d", "#12306f", "#1b3f94", "#3a5fb3", "#6683c8", "#97acdc", "#c6d2ee", "#e6ebf7"] },
+      "line-blue-deep": { "role": "primary", "displayName": "Line Blue Deep", "canonical": "#12306f", "tonalRamp": ["#081633", "#0d2251", "#12306f", "#2a4a8e", "#5571ad", "#8aa0cc", "#bccae6", "#e3e9f5"] },
+      "signal-red": { "role": "secondary", "displayName": "Signal Red", "canonical": "#e1251b", "tonalRamp": ["#4a0a06", "#7c120b", "#a9180f", "#e1251b", "#ee5a50", "#f58c85", "#fabdb9", "#fde6e4"] },
+      "signal-red-deep": { "role": "secondary", "displayName": "Signal Red Deep", "canonical": "#a9180f", "tonalRamp": ["#3d0805", "#6b0f09", "#a9180f", "#cc3a2f", "#e06a61", "#ee9d97", "#f7cbc8", "#fdecea"] },
+      "platform-yellow": { "role": "tertiary", "displayName": "Platform Yellow", "canonical": "#ffcc1f", "tonalRamp": ["#4d3a00", "#7f6100", "#b38a00", "#e6b200", "#ffcc1f", "#ffda5c", "#ffe899", "#fff6d6"] },
+      "map-paper": { "role": "neutral", "displayName": "Map Paper", "canonical": "#f2f4f1", "tonalRamp": ["#1e211f", "#3a3f3b", "#5c635e", "#828a84", "#a9b0aa", "#cfd5d0", "#e4e8e3", "#f2f4f1"] },
+      "map-paper-deep": { "role": "neutral", "displayName": "Map Paper Deep", "canonical": "#e4e8e3", "tonalRamp": ["#1e211f", "#3a3f3b", "#5c635e", "#828a84", "#a9b0aa", "#c4cbc5", "#e4e8e3", "#f2f4f1"] },
+      "planned-grey": { "role": "neutral", "displayName": "Planned Grey", "canonical": "#c4cbc5", "tonalRamp": ["#1e211f", "#3a3f3b", "#5c635e", "#8f9893", "#a9b0aa", "#c4cbc5", "#e4e8e3", "#f2f4f1"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#141414", "tonalRamp": ["#141414", "#2b2b2b", "#424242", "#5e5e5e", "#7d7d7d", "#a1a1a1", "#c9c9c9", "#ececec"] },
+      "ink-soft": { "role": "neutral", "displayName": "Ink Soft", "canonical": "#424a45", "tonalRamp": ["#161917", "#2b312d", "#424a45", "#5d6660", "#7c857f", "#a0a8a2", "#c7cdc9", "#eaedeb"] },
+      "white": { "role": "neutral", "displayName": "Station White", "canonical": "#ffffff", "tonalRamp": ["#4d4d4d", "#737373", "#999999", "#bfbfbf", "#d9d9d9", "#ececec", "#f7f7f7", "#ffffff"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Name Board", "purpose": "The name on the hero name board only; role sits above it at 700." },
+      "headline": { "displayName": "Section Title", "purpose": "Section titles, always led by a station code and a capsule station on the rail." },
+      "title": { "displayName": "Station Name", "purpose": "Station (job) names in the journey." },
+      "lead": { "displayName": "Lead", "purpose": "Opening paragraph of the presentation, across both columns." },
+      "body": { "displayName": "Body", "purpose": "Reading text, 60-65ch max." },
+      "label": { "displayName": "Signage Label", "purpose": "Periods, stop names, plaques; tabular numerals for dates." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Every transition and entrance in the system." },
+      { "name": "state", "value": "0.2s", "purpose": "Button fill and border changes." },
+      { "name": "ring", "value": "0.3s", "purpose": "Station ring and branch colour as the travelled line reaches them." },
+      { "name": "stop-in", "value": "0.6s, delay 0.2s + index x 0.1s, translateY 0.4rem", "purpose": "Hero stops entering in sequence; disabled under reduced motion." },
+      { "name": "shot-zoom", "value": "0.6s, scale 1.03", "purpose": "Project screenshot on hover, clipped inside its frame." },
+      { "name": "line-follow", "value": "travelled tip at 60% of viewport height", "purpose": "Blue line advances with scroll over planned grey; reduced motion draws it fully." }
+    ],
+    "breakpoints": [
+      { "name": "hero-stack", "value": "60rem" },
+      { "name": "nav-wrap", "value": "52rem" },
+      { "name": "line-vertical", "value": "44rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Signal-red pill for the one action on a view: contact.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Me contacter<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 10h11M11 5l5 5-5 5\"/></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 0.6em; padding: 0.85em 1.4em 0.75em; border-radius: 999px; border: 3px solid #e1251b; background: #e1251b; color: #fff; font-family: Overpass, 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 1.0625rem; line-height: 1.1; text-decoration: none; transition: background-color 0.2s cubic-bezier(0.16,1,0.3,1), border-color 0.2s cubic-bezier(0.16,1,0.3,1), transform 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-btn svg { width: 1.1em; height: 1.1em; } .ds-btn:hover { background: #a9180f; border-color: #a9180f; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 3px solid #1b3f94; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Outline pill beside the red button on the blue terminus band.",
+      "html": "<div style=\"background:#1b3f94;padding:1.5rem;color:#fff\"><a class=\"ds-btn-ghost\" href=\"#\">Voir mon GitHub</a></div>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; padding: 0.85em 1.4em 0.75em; border-radius: 999px; border: 3px solid currentColor; background: transparent; color: inherit; font-family: Overpass, 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 1.0625rem; line-height: 1.1; text-decoration: none; transition: background-color 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-btn-ghost:hover { background: rgb(255 255 255 / 0.12); } .ds-btn-ghost:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "station-code",
+      "description": "Sticky header: brand plaque, station-coded nav, pill language switch.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-brand\" href=\"#\">Eric Gicquel</a><nav><a href=\"#\"><span class=\"ds-code\">A1</span>Présentation</a><a href=\"#\"><span class=\"ds-code\">A2</span>Parcours</a><a href=\"#\"><span class=\"ds-code\">A3</span>Compétences</a></nav><ul class=\"ds-langs\"><li><a href=\"#\" aria-current=\"page\">FR</a></li><li><a href=\"#\">EN</a></li><li><a href=\"#\">ES</a></li></ul></header>",
+      "css": ".ds-header { display: flex; align-items: center; gap: 1rem 2rem; padding: 0.75rem 1.5rem; background: #f2f4f1; border-bottom: 3px solid #141414; font-family: Overpass, 'Helvetica Neue', Arial, sans-serif; color: #141414; } .ds-brand { padding: 0.4rem 0.8rem 0.25rem; border-radius: 0.375rem; background: #1b3f94; color: #fff; font-weight: 800; font-size: 1.125rem; text-decoration: none; } .ds-header nav { display: flex; gap: 1.5rem; flex: 1; } .ds-header nav a { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 700; color: inherit; text-decoration: none; } .ds-header nav a:hover { text-decoration: underline; text-decoration-color: #1b3f94; text-decoration-thickness: 3px; } .ds-code { display: inline-grid; place-items: center; min-width: 2.1em; padding: 0.15em 0.4em 0.05em; border-radius: 0.25em; background: #1b3f94; color: #fff; font-weight: 800; font-size: 0.8em; line-height: 1.2; font-variant-numeric: tabular-nums; } .ds-langs { display: flex; margin: 0; padding: 0; list-style: none; border: 2px solid #141414; border-radius: 999px; overflow: hidden; } .ds-langs a { display: block; padding: 0.3rem 0.65rem 0.15rem; font-weight: 800; font-size: 0.875rem; color: inherit; text-decoration: none; } .ds-langs a:hover { background: #e4e8e3; } .ds-langs a[aria-current='page'] { background: #141414; color: #fff; } .ds-header a:focus-visible { outline: 3px solid #1b3f94; outline-offset: 3px; }"
+    },
+    {
+      "name": "Chips and Tags",
+      "kind": "chip",
+      "refersTo": "stack-chip",
+      "description": "Non-interactive pill labels: stack chips (2px, white) and project tags (1.5px, transparent).",
+      "html": "<ul class=\"ds-stack\"><li>JavaScript</li><li>React</li><li>Node.js</li></ul><ul class=\"ds-tags\"><li>WordPress</li><li>Elementor</li></ul>",
+      "css": ".ds-stack, .ds-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.75rem; padding: 0; list-style: none; font-family: Overpass, 'Helvetica Neue', Arial, sans-serif; font-weight: 700; color: #141414; } .ds-stack { font-size: 0.875rem; } .ds-stack li { padding: 0.2rem 0.65rem 0.08rem; border: 2px solid #141414; border-radius: 999px; background: #fff; } .ds-tags { font-size: 0.8125rem; gap: 0.35rem; } .ds-tags li { padding: 0.15rem 0.5rem 0.05rem; border: 1.5px solid #141414; border-radius: 999px; }"
+    },
+    {
+      "name": "Station",
+      "kind": "custom",
+      "refersTo": "station-dot",
+      "description": "A job on the line: ringed dot on the rail, period, name, place, text, takeaway note.",
+      "html": "<div class=\"ds-station\"><span class=\"ds-rail\"></span><span class=\"ds-dot\"></span><div><p class=\"ds-period\">2024 – 2025</p><h3>Développeur web</h3><p class=\"ds-place\">Newp, agence web</p><p class=\"ds-takeaway\"><strong>Ce que j'en garde :</strong> livrer vite et proprement.</p></div></div><div class=\"ds-station\"><span class=\"ds-dot ds-dot--now\"></span><div><p class=\"ds-period\">Aujourd'hui</p><h3>Vous êtes ici</h3></div></div>",
+      "css": ".ds-station { position: relative; display: grid; grid-template-columns: 2.5rem 1fr; column-gap: 1.5rem; padding-bottom: 2rem; font-family: Overpass, 'Helvetica Neue', Arial, sans-serif; color: #141414; } .ds-rail { position: absolute; left: calc(1.25rem - 0.5625rem); top: 1.25rem; bottom: 0; width: 1.125rem; background: #1b3f94; } .ds-dot { position: relative; z-index: 1; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #fff; border: 6px solid #141414; } .ds-dot--now { background: #ffcc1f; transform: scale(1.2); } .ds-period { margin: 0.4rem 0 0.35rem; font-weight: 800; font-size: 0.9375rem; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; color: #1b3f94; } .ds-station h3 { margin: 0; font-size: 1.75rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.015em; } .ds-place { margin: 0.35rem 0 0.9rem; font-weight: 700; color: #424a45; } .ds-takeaway { margin: 0; padding: 0.75rem 1rem 0.6rem; border-radius: 0.375rem; background: #e4e8e3; }"
+    },
+    {
+      "name": "Interchange Plaque",
+      "kind": "custom",
+      "refersTo": "interchange-plaque",
+      "description": "Blue plaque branched off the rail, heading the projects built at a station.",
+      "html": "<div class=\"ds-ix\"><span class=\"ds-ix-rail\"></span><p class=\"ds-plaque\"><span class=\"ds-branch\"></span>Correspondance : sites réalisés ici</p></div>",
+      "css": ".ds-ix { position: relative; padding: 1rem 0 1rem 4rem; font-family: Overpass, 'Helvetica Neue', Arial, sans-serif; } .ds-ix-rail { position: absolute; left: 0.6875rem; top: 0; bottom: 0; width: 1.125rem; background: #1b3f94; } .ds-plaque { position: relative; display: inline-block; margin: 0; padding: 0.45rem 0.9rem 0.3rem; border-radius: 0.375rem; background: #1b3f94; color: #fff; font-weight: 800; font-size: 1rem; line-height: 1.3; } .ds-branch { position: absolute; right: 100%; top: 50%; width: 2.75rem; height: 0.5rem; margin-top: -0.25rem; background: #1b3f94; }"
+    },
+    {
+      "name": "Project Interchange",
+      "kind": "card",
+      "refersTo": "interchange-plaque",
+      "description": "Unframed project column: ink-framed screenshot, name, description, tags, outbound link.",
+      "html": "<article class=\"ds-project\"><a class=\"ds-shot\" href=\"#\"></a><h4>Wisp Campus</h4><p>Site de présentation et de gestion des inscriptions.</p><a class=\"ds-visit\" href=\"#\">Voir le site<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 13 13 7M8 7h5v5\"/></svg></a></article>",
+      "css": ".ds-project { display: flex; flex-direction: column; gap: 0.4rem; max-width: 20rem; font-family: Overpass, 'Helvetica Neue', Arial, sans-serif; color: #141414; } .ds-shot { display: block; margin-bottom: 0.5rem; aspect-ratio: 16 / 10; border: 3px solid #141414; border-radius: 0.375rem; background: #e4e8e3; overflow: hidden; } .ds-project h4 { margin: 0; font-size: 1.25rem; font-weight: 800; line-height: 1.2; } .ds-project p { margin: 0; color: #424a45; font-size: 0.975rem; line-height: 1.5; } .ds-visit { display: inline-flex; align-items: center; gap: 0.25rem; align-self: flex-start; color: #a9180f; font-weight: 800; text-decoration-thickness: 2px; text-underline-offset: 0.2em; } .ds-visit svg { width: 1.1rem; height: 1.1rem; } .ds-visit:hover { text-decoration-thickness: 3px; } .ds-visit:focus-visible { outline: 3px solid #1b3f94; outline-offset: 3px; }"
+    },
+    {
+      "name": "Skill Branch Line",
+      "kind": "custom",
+      "refersTo": "interchange-plaque",
+      "description": "A skill family: blue plaque leading a continuous branch track of small ringed stops.",
+      "html": "<div class=\"ds-skills\"><h3>Front-end</h3><ul><li class=\"ds-first\">HTML</li><li>CSS</li><li>JavaScript</li><li class=\"ds-last\">TypeScript</li></ul></div>",
+      "css": ".ds-skills { display: flex; align-items: flex-start; font-family: Overpass, 'Helvetica Neue', Arial, sans-serif; color: #141414; } .ds-skills h3 { display: flex; align-items: center; height: 2.25rem; margin: 0; padding: 0.2rem 0.85rem 0; border-radius: 0.375rem; background: #1b3f94; color: #fff; font-size: 1.0625rem; font-weight: 800; white-space: nowrap; } .ds-skills ul { display: flex; margin: 0; padding: 0; list-style: none; } .ds-skills li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; padding: 0.575rem 0.75rem 0; font-weight: 700; font-size: 0.9375rem; white-space: nowrap; } .ds-skills li::before { content: ''; position: relative; z-index: 1; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: #fff; border: 4px solid #141414; } .ds-skills li::after { content: ''; position: absolute; left: 0; right: 0; top: calc(1.125rem - 0.25rem); height: 0.5rem; background: #1b3f94; } .ds-skills li.ds-last::after { right: 50%; }"
+    },
+    {
+      "name": "Name Board",
+      "kind": "custom",
+      "refersTo": "name-board",
+      "description": "The hero h1: a line-blue platform band, role above name in white signage type.",
+      "html": "<h1 class=\"ds-board\"><span>Développeur web full-stack</span>Eric Gicquel</h1>",
+      "css": ".ds-board { margin: 0; padding: 0.3em 0.4em 0.18em 0.6em; border-radius: 0 0.08em 0.08em 0; background: #1b3f94; color: #fff; font-family: Overpass, 'Helvetica Neue', Arial, sans-serif; font-size: 4rem; font-weight: 900; line-height: 0.95; letter-spacing: -0.035em; } .ds-board span { display: block; margin-bottom: 0.75rem; color: #dfe6f6; font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La ligne",
+    "overview": "The CV is a metro line drawn on map paper. One thick line runs the whole page: it leaves the hero as a horizontal route through the eras of a life, turns back with 45-degree chamfers, and descends the left margin through every section to a blue terminus band. Jobs are stations, shipped sites are interchanges branched off the station where they were built, skills are short branch lines of stops. Everything sits on the line; nothing floats on a card.\n\nThe system is wayfinding signage, not editorial decoration. Colour is strictly economical: each hue has one job and is never borrowed for another. Type is a single signage face (Overpass) used heavy for boards and plaques and plain for reading. Depth comes from ink rings, thick strokes and solid colour blocks, never from shadows.\n\nThe line is alive with scroll: the full route is laid in planned grey, and the blue travelled stroke advances to a point 60% down the viewport, ringing stations dark as it reaches them. With reduced motion the line is fully drawn and blue; without JavaScript, CSS rails draw a straight blue line.",
+    "keyCharacteristics": [
+      "One continuous line, 1.125rem thick, built from straight runs and 45-degree chamfers, drawn from real DOM positions.",
+      "White station dots ringed in 6px ink; the current position alone is platform yellow.",
+      "Line-blue plaques and boards carry white wayfinding type; station codes (A1-A4) are addresses shared by the nav and the section titles.",
+      "Signal red means \"act\": buttons and outbound links only.",
+      "Flat map paper; no shadows anywhere."
+    ],
+    "rules": [
+      { "name": "The One Job Rule", "body": "Blue is the line and navigation, red is action, yellow is \"now\". A colour never borrows another's job: no red headings, no yellow highlights, no blue buttons.", "section": "colors" },
+      { "name": "The You-Are-Here Rule", "body": "Platform yellow marks only the visitor's current position on Eric's line (today). One yellow stop per line.", "section": "colors" },
+      { "name": "The Signage Weight Rule", "body": "Wayfinding text (boards, plaques, codes, stop names, buttons) is 800 or 900; reading text is 400. Nothing in between except the lead and the role line at 700.", "section": "typography" },
+      { "name": "The Sentence-Case Rule", "body": "No uppercase tracking, no small-caps labels. Signs read in sentence case, like the line's station names.", "section": "typography" },
+      { "name": "The Lane Rule", "body": "The left lane (gutter + dot + rail gap) belongs to the line. No content, image or band crosses it inside the line world.", "section": "layout" },
+      { "name": "The Printed Map Rule", "body": "Nothing lifts off the paper. If an element needs emphasis, give it a plaque or an ink ring, not a shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do put every new piece of content on the line: a station, an interchange off a station, or a branch line, connected by a 0.5rem branch.",
+      "Do keep the left lane (gutter + 2.5rem dot + rail gap) clear for the line in every section.",
+      "Do turn the line only at 45 degrees, with round caps and joins, 1.125rem thick.",
+      "Do lead section titles and nav entries with their station code (A1, A2...).",
+      "Do use signal red deep (#a9180f) for red text on paper; reserve bright signal red for filled buttons.",
+      "Do provide the no-JS rail and the reduced-motion fully-drawn line for any new stretch of line."
+    ],
+    "donts": [
+      "Don't use blue, red or yellow outside their one job (line and navigation, action, now).",
+      "Don't add shadows or lifted cards; information sits on the line.",
+      "Don't show skills as percentages, bars or ratings; skills are stops on a branch line.",
+      "Don't introduce a second typeface or uppercase tracked labels.",
+      "Don't draw curves or right angles in the line."
+    ]
+  }
+}
