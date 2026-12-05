@@ -25,6 +25,14 @@ export const ui = {
 		'nav.label': 'Navigation principale',
 		'lang.switch': 'English version',
 		'footer.rights': 'Tous droits réservés.',
+		'hero.cta.projects': 'Voir mes projets',
+		'hero.cta.contact': 'Me contacter',
+		'projects.visit': 'Voir le site',
+		'projects.newTab': '(nouvel onglet)',
+		'contact.text':
+			'Un projet de site, un poste à pourvoir ou simplement une question ? Écrivez-moi sur LinkedIn, je réponds rapidement.',
+		'contact.linkedin': 'M’écrire sur LinkedIn',
+		'contact.github': 'Voir mon GitHub',
 	},
 	en: {
 		'site.title': 'Eric Gicquel, web developer',
@@ -39,6 +47,14 @@ export const ui = {
 		'nav.label': 'Main navigation',
 		'lang.switch': 'Version française',
 		'footer.rights': 'All rights reserved.',
+		'hero.cta.projects': 'See my projects',
+		'hero.cta.contact': 'Get in touch',
+		'projects.visit': 'Visit the site',
+		'projects.newTab': '(new tab)',
+		'contact.text':
+			'A website project, an open position or just a question? Message me on LinkedIn, I reply quickly.',
+		'contact.linkedin': 'Message me on LinkedIn',
+		'contact.github': 'See my GitHub',
 	},
 } as const;
 

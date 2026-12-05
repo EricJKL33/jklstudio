@@ -1,8 +1,10 @@
 ---
 // Le contenu de la page d'accueil, écrit une seule fois et partagé
 // par la version française et la version anglaise.
-// Pour l'instant ce sont des sections vides : les vrais textes arrivent à l'étape suivante.
-import { useTranslations, type Lang } from '../i18n/ui';
+// Les textes viennent de src/data/content.ts.
+import ProjectCard from './ProjectCard.astro';
+import { experiences, localize, profile, projects, skillGroups } from '../data/content';
+import { homeUrl, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
 	lang: Lang;
@@ -10,28 +12,102 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const home = homeUrl(lang);
 ---
 
-<section id="accueil">
-	<h1>Eric Gicquel</h1>
+<section id="accueil" class="hero">
+	<h1>{profile.name}</h1>
+	<p class="role">{profile.role[lang]}</p>
+	<p class="tagline">{profile.tagline[lang]}</p>
+	<div class="actions">
+		<a href={`${home}#projets`}>{t('hero.cta.projects')}</a>
+		<a href={`${home}#contact`}>{t('hero.cta.contact')}</a>
+	</div>
 </section>
 
 <section id="presentation">
 	<h2>{t('nav.about')}</h2>
+	{profile.bio[lang].map((paragraph) => <p>{paragraph}</p>)}
 </section>
 
 <section id="projets">
 	<h2>{t('nav.projects')}</h2>
+	<div class="projects-grid">
+		{projects.map((project) => <ProjectCard project={project} lang={lang} />)}
+	</div>
 </section>
 
 <section id="parcours">
 	<h2>{t('nav.experience')}</h2>
+	<ol class="timeline">
+		{
+			experiences.map((exp) => (
+				<li>
+					<p class="period">{exp.period[lang]}</p>
+					<h3>{exp.title[lang]}</h3>
+					<p class="place">{exp.place}</p>
+					<p>{exp.description[lang]}</p>
+				</li>
+			))
+		}
+	</ol>
 </section>
 
 <section id="competences">
 	<h2>{t('nav.skills')}</h2>
+	<div class="skills">
+		{
+			skillGroups.map((group) => (
+				<div>
+					<h3>{group.title[lang]}</h3>
+					<ul>
+						{group.items.map((item) => (
+							<li>{localize(item, lang)}</li>
+						))}
+					</ul>
+				</div>
+			))
+		}
+	</div>
 </section>
 
 <section id="contact">
 	<h2>{t('nav.contact')}</h2>
+	<p>{t('contact.text')}</p>
+	<div class="actions">
+		<a href={profile.links.linkedin} target="_blank" rel="noopener">{t('contact.linkedin')}</a>
+		<a href={profile.links.github} target="_blank" rel="noopener">{t('contact.github')}</a>
+	</div>
 </section>
+
+<style>
+	section {
+		padding-block: 3rem;
+		scroll-margin-top: 1rem;
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+	}
+	.projects-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+		gap: 2rem;
+	}
+	.timeline {
+		padding-left: 1.25rem;
+	}
+	.timeline li + li {
+		margin-top: 1.5rem;
+	}
+	.timeline h3,
+	.timeline p {
+		margin: 0.25rem 0;
+	}
+	.skills {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+		gap: 1.5rem;
+	}
+</style>

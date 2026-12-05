@@ -1,0 +1,57 @@
+---
+// Une carte projet, écrite une fois et réutilisée pour chaque projet.
+// <Image> est le composant d'Astro qui redimensionne et compresse
+// automatiquement l'image au moment de la construction du site.
+import { Image } from 'astro:assets';
+import { localize, type Project } from '../data/content';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+	project: Project;
+	lang: Lang;
+}
+
+const { project, lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<article class="project">
+	<Image
+		src={project.image}
+		alt={project.imageAlt[lang]}
+		widths={[400, 800]}
+		sizes="(min-width: 50rem) 28rem, 100vw"
+		format="webp"
+		quality={75}
+	/>
+	<h3>{project.title[lang]}</h3>
+	<p>{project.description[lang]}</p>
+	<ul class="tags">
+		{project.tags.map((tag) => <li>{localize(tag, lang)}</li>)}
+	</ul>
+	<a href={project.url} target="_blank" rel="noopener">
+		{t('projects.visit')}
+		<span class="visually-hidden">: {project.title[lang]} {t('projects.newTab')}</span>
+	</a>
+</article>
+
+<style>
+	.project {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+	h3,
+	p {
+		margin: 0;
+	}
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: 0.875rem;
+	}
+</style>
