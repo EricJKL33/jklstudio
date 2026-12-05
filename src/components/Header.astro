@@ -1,6 +1,6 @@
 ---
-// En-tête : nom, menu de navigation vers les sections, et lien vers l'autre langue.
-import { homeUrl, useTranslations, type Lang } from '../i18n/ui';
+// En-tête : panneau au nom d'Eric, menu avec les codes de station, choix de la langue.
+import { homeUrl, languages, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
 	lang: Lang;
@@ -8,54 +8,150 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const otherLang: Lang = lang === 'fr' ? 'en' : 'fr';
 const home = homeUrl(lang);
 
-const links = [
-	{ id: 'presentation', label: t('nav.about') },
-	{ id: 'projets', label: t('nav.projects') },
-	{ id: 'parcours', label: t('nav.experience') },
-	{ id: 'competences', label: t('nav.skills') },
-	{ id: 'contact', label: t('nav.contact') },
-];
+// Les sections de la page et leur "code de station"
+const sections = [
+	{ id: 'presentation', code: 'A1', key: 'nav.about' },
+	{ id: 'parcours', code: 'A2', key: 'nav.journey' },
+	{ id: 'competences', code: 'A3', key: 'nav.skills' },
+	{ id: 'contact', code: 'A4', key: 'nav.contact' },
+] as const;
 ---
 
-<header>
+<header class="site-header">
 	<a class="brand" href={home}>Eric Gicquel</a>
 	<nav aria-label={t('nav.label')}>
 		<ul>
 			{
-				links.map((link) => (
+				sections.map((s) => (
 					<li>
-						<a href={`${home}#${link.id}`}>{link.label}</a>
+						<a href={`${home}#${s.id}`}>
+							<span class="code" aria-hidden="true">{s.code}</span>
+							{t(s.key)}
+						</a>
 					</li>
 				))
 			}
 		</ul>
 	</nav>
-	<a class="lang" href={homeUrl(otherLang)} hreflang={otherLang} lang={otherLang}>
-		{t('lang.switch')}
-	</a>
+	<ul class="langs" aria-label={t('lang.label')}>
+		{
+			(Object.keys(languages) as Lang[]).map((code) => (
+				<li>
+					<a
+						href={homeUrl(code)}
+						hreflang={code}
+						lang={code}
+						aria-current={code === lang ? 'page' : undefined}
+						title={languages[code]}
+					>
+						{code.toUpperCase()}
+						<span class="visually-hidden">{languages[code]}</span>
+					</a>
+				</li>
+			))
+		}
+	</ul>
 </header>
 
 <style>
-	header {
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 50;
 		display: flex;
-		flex-wrap: wrap;
 		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		padding: 1rem 1.5rem;
+		gap: 1rem 2rem;
+		padding: 0.75rem var(--gutter);
+		background: rgb(242 244 241 / 0.94);
+		border-bottom: 3px solid var(--ink);
 	}
-	ul {
+	@supports (backdrop-filter: blur(1px)) {
+		.site-header {
+			background: rgb(242 244 241 / 0.82);
+			backdrop-filter: blur(10px) saturate(1.2);
+		}
+	}
+	.brand {
+		flex: none;
+		padding: 0.4rem 0.8rem 0.25rem;
+		border-radius: var(--radius);
+		background: var(--line);
+		color: #fff;
+		font-weight: 800;
+		font-size: 1.125rem;
+		letter-spacing: -0.01em;
+		text-decoration: none;
+	}
+	nav {
+		flex: 1;
+		min-width: 0;
+	}
+	nav ul {
 		display: flex;
-		flex-wrap: wrap;
-		gap: 1rem;
+		gap: 0.25rem 1.5rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
-	.brand {
+	nav a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding-block: 0.4rem;
 		font-weight: 700;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+	nav a:hover {
+		text-decoration: underline;
+		text-decoration-color: var(--line);
+		text-decoration-thickness: 3px;
+	}
+	.langs {
+		display: flex;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border: 2px solid var(--ink);
+		border-radius: 999px;
+		overflow: hidden;
+	}
+	.langs a {
+		display: block;
+		padding: 0.3rem 0.65rem 0.15rem;
+		font-weight: 800;
+		font-size: 0.875rem;
+		text-decoration: none;
+	}
+	.langs a:hover {
+		background: var(--paper-deep);
+	}
+	.langs a[aria-current='page'] {
+		background: var(--ink);
+		color: #fff;
+	}
+
+	/* Sur petit écran : le menu passe sous le nom et défile horizontalement */
+	@media (max-width: 52rem) {
+		.site-header {
+			flex-wrap: wrap;
+			padding-block: 0.6rem 0;
+		}
+		nav {
+			order: 3;
+			flex-basis: 100%;
+			overflow-x: auto;
+			scrollbar-width: none;
+			margin-inline: calc(var(--gutter) * -1);
+			padding-inline: var(--gutter);
+		}
+		nav ul {
+			gap: 1.25rem;
+		}
+		.langs {
+			margin-left: auto;
+		}
 	}
 </style>

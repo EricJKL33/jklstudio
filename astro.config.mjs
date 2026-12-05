@@ -8,10 +8,10 @@ export default defineConfig({
 	// (balise canonical, versions de langue, plan du site pour Google).
 	site: 'https://jklstudio.cloud',
 
-	// Deux langues : le français est la langue par défaut (servie sur "/"),
-	// l'anglais est servi sous "/en/".
+	// Trois langues : le français est la langue par défaut (servie sur "/"),
+	// l'anglais est servi sous "/en/" et l'espagnol sous "/es/".
 	i18n: {
-		locales: ['fr', 'en'],
+		locales: ['fr', 'en', 'es'],
 		defaultLocale: 'fr',
 		routing: {
 			prefixDefaultLocale: false,
@@ -24,7 +24,7 @@ export default defineConfig({
 		sitemap({
 			i18n: {
 				defaultLocale: 'fr',
-				locales: { fr: 'fr-FR', en: 'en-US' },
+				locales: { fr: 'fr-FR', en: 'en-US', es: 'es-ES' },
 			},
 		}),
 	],

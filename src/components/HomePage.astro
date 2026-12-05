@@ -1,9 +1,10 @@
 ---
-// Le contenu de la page d'accueil, écrit une seule fois et partagé
-// par la version française et la version anglaise.
-// Les textes viennent de src/data/content.ts.
+// La page d'accueil, écrite une seule fois et partagée par les trois langues.
+// L'idée : le CV est une ligne de transport. Chaque étape du parcours est une
+// station, les sites réalisés sont des correspondances, et les compétences
+// forment le plan du réseau. Les textes viennent de src/data/content.ts.
 import ProjectCard from './ProjectCard.astro';
-import { experiences, localize, profile, projects, skillGroups } from '../data/content';
+import { localize, otherProjects, profile, skillGroups, stations } from '../data/content';
 import { homeUrl, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -13,52 +14,131 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const home = homeUrl(lang);
+
+// Les stations affichées sur la ligne du haut de page
+const heroStops = stations.filter((s) => s.hero);
+
+const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5l5 5-5 5"/></svg>`;
 ---
 
+<!-- ─── Accueil : le panneau de station et la ligne du parcours ─── -->
 <section id="accueil" class="hero">
-	<h1>{profile.name}</h1>
-	<p class="role">{profile.role[lang]}</p>
-	<p class="tagline">{profile.tagline[lang]}</p>
-	<div class="actions">
-		<a href={`${home}#projets`}>{t('hero.cta.projects')}</a>
-		<a href={`${home}#contact`}>{t('hero.cta.contact')}</a>
+	<div class="hero-head">
+		<h1 class="board">{profile.name}</h1>
+		<div class="hero-copy">
+			<p class="role">{profile.role[lang]}</p>
+			<p class="tagline">{profile.tagline[lang]}</p>
+			<div class="hero-actions">
+				<a class="btn" href={`${home}#contact`}>{t('hero.cta')}<Fragment set:html={arrow} /></a>
+				<p class="now"><span class="now-dot" aria-hidden="true"></span>{profile.availability[lang]}</p>
+			</div>
+		</div>
+	</div>
+
+	<nav class="hero-line" aria-label={t('hero.lineLabel')}>
+		<ol>
+			{
+				heroStops.map((s, i) => (
+					<li style={`--i: ${i}`}>
+						<a href={`${home}#station-${s.id}`}>
+							<span class="stop" aria-hidden="true" />
+							<span class="stop-name">{s.hero?.[lang]}</span>
+							<span class="stop-period">{s.period[lang]}</span>
+						</a>
+					</li>
+				))
+			}
+			<li class="here" style={`--i: ${heroStops.length}`}>
+				<a href={`${home}#station-aujourdhui`}>
+					<span class="stop" aria-hidden="true" />
+					<span class="stop-name">{t('hero.here')}</span>
+					<span class="stop-period">{t('journey.now')}</span>
+				</a>
+			</li>
+		</ol>
+	</nav>
+</section>
+
+<!-- ─── A1 Présentation ─── -->
+<section id="presentation" class="section about">
+	<h2 class="section-title"><span class="code">A1</span>{t('nav.about')}</h2>
+	<div class="about-body">
+		{profile.bio[lang].map((paragraph, i) => <p class={i === 0 ? 'lead' : undefined}>{paragraph}</p>)}
 	</div>
 </section>
 
-<section id="presentation">
-	<h2>{t('nav.about')}</h2>
-	{profile.bio[lang].map((paragraph) => <p>{paragraph}</p>)}
-</section>
+<!-- ─── A2 Parcours : la grande ligne ─── -->
+<section id="parcours" class="section journey">
+	<h2 class="section-title"><span class="code">A2</span>{t('nav.journey')}</h2>
+	<p class="section-intro">{t('journey.intro')}</p>
 
-<section id="projets">
-	<h2>{t('nav.projects')}</h2>
-	<div class="projects-grid">
-		{projects.map((project) => <ProjectCard project={project} lang={lang} />)}
-	</div>
-</section>
-
-<section id="parcours">
-	<h2>{t('nav.experience')}</h2>
-	<ol class="timeline">
+	<ol class="route">
 		{
-			experiences.map((exp) => (
-				<li>
-					<p class="period">{exp.period[lang]}</p>
-					<h3>{exp.title[lang]}</h3>
-					<p class="place">{exp.place}</p>
-					<p>{exp.description[lang]}</p>
+			stations.map((s) => (
+				<li id={`station-${s.id}`} class:list={['station', { 'station--dev': s.dev }]}>
+					<span class="dot" aria-hidden="true" />
+					<div class="station-body">
+						<p class="period">{s.period[lang]}</p>
+						<h3>{s.title[lang]}</h3>
+						<p class="place">{s.place[lang]}</p>
+						<p class="desc">{s.description[lang]}</p>
+						{s.takeaway && (
+							<p class="takeaway">
+								<strong>{t('journey.takeaway')} :</strong> {s.takeaway[lang]}
+							</p>
+						)}
+						{s.stack.length > 0 && (
+							<ul class="stack">
+								{s.stack.map((item) => (
+									<li>{localize(item, lang)}</li>
+								))}
+							</ul>
+						)}
+						{s.projects.length > 0 && (
+							<div class="interchange">
+								<p class="interchange-label">
+									<span class="branch" aria-hidden="true" />
+									{t('journey.interchange')}
+								</p>
+								<div class="projects">
+									{s.projects.map((p) => (
+										<ProjectCard project={p} lang={lang} />
+									))}
+								</div>
+							</div>
+						)}
+					</div>
 				</li>
 			))
 		}
+		<li id="station-aujourdhui" class="station station--now">
+			<span class="dot" aria-hidden="true" />
+			<div class="station-body">
+				<p class="period">{t('journey.now')}</p>
+				<h3>{t('hero.here')}</h3>
+				<p class="desc">{profile.availability[lang]}.</p>
+				<div class="interchange">
+					<p class="interchange-label">
+						<span class="branch" aria-hidden="true" />
+						{t('journey.others')}
+					</p>
+					<div class="projects">
+						{otherProjects.map((p) => <ProjectCard project={p} lang={lang} />)}
+					</div>
+				</div>
+			</div>
+		</li>
 	</ol>
 </section>
 
-<section id="competences">
-	<h2>{t('nav.skills')}</h2>
-	<div class="skills">
+<!-- ─── A3 Compétences : le plan du réseau ─── -->
+<section id="competences" class="section skills">
+	<h2 class="section-title"><span class="code">A3</span>{t('nav.skills')}</h2>
+	<p class="section-intro">{t('skills.intro')}</p>
+	<div class="network">
 		{
 			skillGroups.map((group) => (
-				<div>
+				<div class="branch-line">
 					<h3>{group.title[lang]}</h3>
 					<ul>
 						{group.items.map((item) => (
@@ -71,43 +151,521 @@ const home = homeUrl(lang);
 	</div>
 </section>
 
-<section id="contact">
-	<h2>{t('nav.contact')}</h2>
-	<p>{t('contact.text')}</p>
-	<div class="actions">
-		<a href={profile.links.linkedin} target="_blank" rel="noopener">{t('contact.linkedin')}</a>
-		<a href={profile.links.github} target="_blank" rel="noopener">{t('contact.github')}</a>
+<!-- ─── A4 Contact : le terminus ─── -->
+<section id="contact" class="terminus">
+	<div class="terminus-inner">
+		<h2 class="section-title"><span class="code code--light">A4</span>{t('contact.title')}</h2>
+		<p>{t('contact.text')}</p>
+		<div class="terminus-actions">
+			<a class="btn" href={profile.links.linkedin} target="_blank" rel="noopener">
+				{t('contact.linkedin')}<Fragment set:html={arrow} />
+			</a>
+			<a class="btn btn--ghost" href={profile.links.github} target="_blank" rel="noopener">
+				{t('contact.github')}
+			</a>
+		</div>
 	</div>
 </section>
 
 <style>
-	section {
-		padding-block: 3rem;
-		scroll-margin-top: 1rem;
+	/* ─── Mise en page générale ─── */
+	.section {
+		max-width: var(--max);
+		margin-inline: auto;
+		padding: clamp(4rem, 9vw, 7rem) var(--gutter) clamp(2rem, 4vw, 3rem);
 	}
-	.actions {
+
+	/* ─── Accueil ─── */
+	.hero {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: clamp(2.5rem, 6vh, 4.5rem);
+		min-height: calc(100svh - 4.25rem);
+		max-width: var(--max);
+		margin-inline: auto;
+		padding: clamp(2rem, 7vh, 5rem) var(--gutter) clamp(1.5rem, 4vh, 3rem);
+	}
+	.hero-head {
+		display: grid;
+		grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+		align-items: center;
+		flex: 1;
+		gap: 2rem clamp(2rem, 5vw, 4.5rem);
+	}
+	/* Le panneau de station : le nom en blanc sur la bande bleue */
+	.board {
+		/* Le panneau part du bord gauche de l'écran, comme une bande de quai */
+		--bleed: calc(var(--gutter) + max(0px, (100vw - var(--max)) / 2));
+		margin: 0 0 0 calc(var(--bleed) * -1);
+		padding: 0.32em 0.4em 0.18em calc(var(--bleed) + 0.0em);
+		border-radius: 0 0.08em 0.08em 0;
+		background: var(--line);
+		color: #fff;
+		font-size: clamp(3.25rem, 9.2vw, 6rem);
+		font-weight: 900;
+		line-height: 0.95;
+		letter-spacing: -0.035em;
+		box-shadow: 0 1.5rem 2.5rem -1.5rem rgb(18 48 111 / 0.55);
+	}
+	.role {
+		margin: 0 0 0.5rem;
+		font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+		font-weight: 800;
+		line-height: 1.2;
+	}
+	.tagline {
+		max-width: 38ch;
+		margin: 0 0 1.75rem;
+		color: var(--ink-soft);
+		font-size: 1.1875rem;
+	}
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem 1.5rem;
+	}
+	.now {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+		margin: 0;
+		font-weight: 700;
+		font-size: 0.9375rem;
+		line-height: 1.3;
+	}
+	.now-dot {
+		flex: none;
+		width: 0.9rem;
+		height: 0.9rem;
+		border-radius: 50%;
+		background: var(--now);
+		border: 3px solid var(--ink);
+	}
+
+	/* La ligne du haut : les grandes époques, jusqu'à « Vous êtes ici » */
+	.hero-line ol {
+		position: relative;
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: 1fr;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.hero-line ol::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: calc(100% / 12);
+		top: calc(var(--dot) / 2 - var(--track) / 2);
+		height: var(--track);
+		background: var(--line);
+		border-radius: var(--track);
+		transform-origin: left center;
+	}
+	.hero-line a {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.15rem;
+		padding-right: 0.75rem;
+		text-decoration: none;
+	}
+	.stop {
+		width: var(--dot);
+		height: var(--dot);
+		margin-bottom: 0.65rem;
+		border-radius: 50%;
+		background: #fff;
+		border: 6px solid var(--ink);
+		transition: transform 0.25s var(--ease-out);
+	}
+	.stop-name {
+		font-weight: 800;
+		font-size: 1.0625rem;
+		line-height: 1.2;
+	}
+	.stop-period {
+		color: var(--ink-soft);
+		font-size: 0.875rem;
+		font-variant-numeric: tabular-nums;
+	}
+	.hero-line a:hover .stop,
+	.hero-line a:focus-visible .stop {
+		transform: scale(1.15);
+	}
+	.hero-line a:hover .stop-name {
+		text-decoration: underline;
+		text-decoration-color: var(--line);
+		text-decoration-thickness: 3px;
+	}
+	.here .stop {
+		background: var(--now);
+		transform: scale(1.25);
+	}
+	.here a:hover .stop {
+		transform: scale(1.35);
+	}
+
+	/* ─── A1 Présentation ─── */
+	.about-body {
+		columns: 2 22rem;
+		column-gap: clamp(2rem, 5vw, 4rem);
+	}
+	.about-body p {
+		margin: 0 0 1.1rem;
+		max-width: 62ch;
+		break-inside: avoid;
+	}
+	.about-body .lead {
+		column-span: all;
+		max-width: 34ch;
+		margin-bottom: 2rem;
+		font-size: clamp(1.375rem, 2.6vw, 1.875rem);
+		font-weight: 700;
+		line-height: 1.35;
+		letter-spacing: -0.01em;
+	}
+
+	/* ─── A2 Parcours ─── */
+	.route {
+		--rail-x: calc(var(--dot) / 2);
+		position: relative;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	/* La ligne continue, du premier arrêt au terminus */
+	.route::before {
+		content: '';
+		position: absolute;
+		left: calc(var(--rail-x) - var(--track) / 2);
+		top: calc(var(--dot) / 2);
+		bottom: 0;
+		width: var(--track);
+		background: var(--line);
+		border-radius: var(--track);
+		transform-origin: top center;
+	}
+	.station {
+		position: relative;
+		display: grid;
+		grid-template-columns: var(--dot) minmax(0, 1fr);
+		column-gap: clamp(1.25rem, 3vw, 2.5rem);
+		padding-bottom: clamp(3rem, 7vw, 5rem);
+	}
+	.station:last-child {
+		padding-bottom: 0;
+	}
+	.dot {
+		position: relative;
+		z-index: 1;
+		width: var(--dot);
+		height: var(--dot);
+		border-radius: 50%;
+		background: #fff;
+		border: 6px solid var(--ink);
+	}
+	.station--now .dot {
+		background: var(--now);
+		transform: scale(1.2);
+	}
+	.station-body {
+		max-width: 68rem;
+	}
+	.period {
+		margin: 0.25rem 0 0.35rem;
+		font-weight: 800;
+		font-size: 0.9375rem;
+		letter-spacing: 0.02em;
+		font-variant-numeric: tabular-nums;
+		color: var(--line);
+	}
+	.station h3 {
+		margin: 0;
+		font-size: clamp(1.5rem, 3vw, 2.125rem);
+		font-weight: 800;
+	}
+	.place {
+		margin: 0.35rem 0 0.9rem;
+		font-weight: 700;
+		color: var(--ink-soft);
+	}
+	.desc {
+		max-width: 65ch;
+		margin: 0 0 0.9rem;
+	}
+	.takeaway {
+		max-width: 62ch;
+		margin: 0 0 1rem;
+		padding: 0.75rem 1rem 0.6rem;
+		border-radius: var(--radius);
+		background: var(--paper-deep);
+	}
+	.stack {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-weight: 700;
+		font-size: 0.875rem;
+	}
+	.stack li {
+		padding: 0.2rem 0.65rem 0.08rem;
+		border: 2px solid var(--ink);
+		border-radius: 999px;
+		background: #fff;
+	}
+
+	/* Les correspondances : les sites réalisés, branchés sur la station */
+	.interchange {
+		margin-top: 2rem;
+	}
+	.interchange-label {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin: 0 0 1.25rem;
+		font-weight: 800;
+		font-size: 0.9375rem;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+	}
+	/* Le petit embranchement qui part de la ligne vers les projets */
+	.branch {
+		position: absolute;
+		right: calc(100% + 0.6rem);
+		width: calc(clamp(1.25rem, 3vw, 2.5rem) + var(--dot) / 2 - 0.6rem);
+		height: 5px;
+		background: var(--ink);
+		border-radius: 5px;
+	}
+	.projects {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+		gap: 2rem 1.75rem;
+	}
+
+	/* ─── A3 Compétences : chaque famille est une petite ligne ─── */
+	.network {
+		display: grid;
+		gap: 2rem;
+	}
+	.branch-line {
+		display: grid;
+		grid-template-columns: minmax(9rem, 14rem) minmax(0, 1fr);
+		align-items: start;
+		gap: 0.75rem 2rem;
+		padding-top: 1.5rem;
+		border-top: 2px solid rgb(20 20 20 / 0.12);
+	}
+	.branch-line h3 {
+		margin: 0.2rem 0 0;
+		font-size: 1.25rem;
+		font-weight: 800;
+	}
+	.branch-line ul {
+		display: flex;
+		flex-wrap: wrap;
+		row-gap: 1.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.branch-line li {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding-right: 2.25rem;
+		font-weight: 700;
+		white-space: nowrap;
+	}
+	/* Le point de chaque compétence, relié au suivant par un trait de ligne */
+	.branch-line li::before {
+		content: '';
+		flex: none;
+		width: 1.1rem;
+		height: 1.1rem;
+		border-radius: 50%;
+		background: #fff;
+		border: 4px solid var(--ink);
+		position: relative;
+		z-index: 1;
+	}
+	.branch-line li::after {
+		content: '';
+		position: absolute;
+		right: 0.4rem;
+		width: 1.45rem;
+		top: 50%;
+		height: 6px;
+		margin-top: -3px;
+		border-radius: 3px;
+		background: var(--line);
+	}
+	.branch-line li:last-child {
+		padding-right: 0;
+	}
+	.branch-line li:last-child::after {
+		display: none;
+	}
+
+	/* ─── A4 Contact : le terminus ─── */
+	.terminus {
+		margin-top: clamp(3rem, 7vw, 5rem);
+		background: var(--line);
+		color: #fff;
+	}
+	.terminus-inner {
+		max-width: var(--max);
+		margin-inline: auto;
+		padding: clamp(3.5rem, 8vw, 6rem) var(--gutter);
+	}
+	.terminus .section-title {
+		font-size: clamp(2.25rem, 6vw, 4.25rem);
+		max-width: 18ch;
+	}
+	.code--light {
+		background: #fff;
+		color: var(--line);
+	}
+	.terminus p {
+		max-width: 52ch;
+		margin: 0 0 2rem;
+		font-size: 1.1875rem;
+		color: #e6ebf7;
+	}
+	.terminus-actions {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 1rem;
 	}
-	.projects-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-		gap: 2rem;
+
+	/* ─── Le mouvement : la ligne se trace ─── */
+	@media (prefers-reduced-motion: no-preference) {
+		.hero-line ol::before {
+			animation: draw-x 1.4s var(--ease-out) 0.2s both;
+		}
+		.hero-line li {
+			animation: stop-in 0.6s var(--ease-out) both;
+			animation-delay: calc(0.25s + var(--i, 0) * 0.12s);
+		}
+		/* La grande ligne suit le visiteur : sa pointe reste au milieu de l'écran.
+		   --progress est mis à jour par le petit script en bas de ce fichier ;
+		   sans JavaScript, la ligne reste entièrement tracée. */
+		.route.is-tracking::before {
+			transform: scaleY(var(--progress, 1));
+		}
 	}
-	.timeline {
-		padding-left: 1.25rem;
+	@keyframes draw-x {
+		from {
+			transform: scaleX(0);
+		}
 	}
-	.timeline li + li {
-		margin-top: 1.5rem;
+	.station .dot {
+		transition:
+			background-color 0.3s var(--ease-out),
+			transform 0.3s var(--ease-out);
 	}
-	.timeline h3,
-	.timeline p {
-		margin: 0.25rem 0;
+	/* Une station que la ligne n'a pas encore atteinte reste en attente */
+	.route.is-tracking .station:not(.is-reached) .dot {
+		border-color: #9aa39d;
 	}
-	.skills {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-		gap: 1.5rem;
+	@keyframes draw-y {
+		from {
+			transform: scaleY(0.04);
+		}
+	}
+	@keyframes stop-in {
+		from {
+			opacity: 0;
+			transform: translateY(0.5rem);
+		}
+	}
+
+	/* ─── Petits écrans ─── */
+	@media (max-width: 60rem) {
+		.hero-head {
+			grid-template-columns: 1fr;
+			align-items: start;
+		}
+	}
+	@media (max-width: 44rem) {
+		.hero {
+			min-height: auto;
+		}
+		/* La ligne du haut devient verticale */
+		.hero-line ol {
+			grid-auto-flow: row;
+			gap: 0.9rem;
+		}
+		.hero-line ol::before {
+			left: calc(var(--dot) / 2 - var(--track) / 2);
+			right: auto;
+			top: calc(var(--dot) / 2);
+			bottom: calc(var(--dot) / 2);
+			width: var(--track);
+			height: auto;
+			transform-origin: top center;
+		}
+		.hero-line a {
+			display: grid;
+			grid-template-columns: var(--dot) 1fr;
+			column-gap: 1rem;
+			align-items: center;
+		}
+		.stop {
+			grid-row: span 2;
+			margin: 0;
+		}
+		.branch-line {
+			grid-template-columns: 1fr;
+		}
+		@media (prefers-reduced-motion: no-preference) {
+			.hero-line ol::before {
+				animation-name: draw-y;
+			}
+		}
 	}
 </style>
+
+<script>
+	// La grande ligne du parcours se trace au fil du défilement :
+	// sa pointe suit le milieu de l'écran, et chaque station atteinte s'allume.
+	const route = document.querySelector<HTMLElement>('.route');
+	const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+	if (route && !calm.matches) {
+		const stationsEls = [...route.querySelectorAll<HTMLElement>('.station')];
+		let ticking = false;
+
+		const update = () => {
+			ticking = false;
+			const box = route.getBoundingClientRect();
+			const tip = window.innerHeight * 0.55 - box.top; // position de la pointe dans la ligne
+			const progress = Math.min(1, Math.max(0.02, tip / box.height));
+			route.style.setProperty('--progress', progress.toFixed(4));
+			for (const el of stationsEls) {
+				el.classList.toggle('is-reached', el.offsetTop <= tip);
+			}
+		};
+		const onScroll = () => {
+			if (!ticking) {
+				ticking = true;
+				requestAnimationFrame(update);
+			}
+		};
+
+		route.classList.add('is-tracking');
+		update();
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onScroll);
+	}
+</script>

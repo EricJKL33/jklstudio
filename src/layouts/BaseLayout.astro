@@ -1,10 +1,17 @@
 ---
 // La mise en page commune : tout ce qui est identique sur chaque page
-// (balise <head>, en-tête, pied de page). Chaque page n'écrit que son contenu,
-// qui vient se placer à l'endroit du <slot />.
+// (balise <head>, en-tête, pied de page, styles de base). Chaque page n'écrit
+// que son contenu, qui vient se placer à l'endroit du <slot />.
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { defaultLang, homeUrl, languages, useTranslations, type Lang } from '../i18n/ui';
+import {
+	defaultLang,
+	homeUrl,
+	languages,
+	locales,
+	useTranslations,
+	type Lang,
+} from '../i18n/ui';
 import { profile } from '../data/content';
 
 interface Props {
@@ -20,10 +27,8 @@ const pageDescription = description ?? t('site.description');
 
 // Adresse complète de la page courante (ex. https://jklstudio.cloud/en/).
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
-const ogLocale = lang === 'fr' ? 'fr_FR' : 'en_US';
 
-// Données structurées : décrivent Eric à Google sous une forme qu'il comprend
-// (une "Person" avec son métier et ses profils), ce qui aide l'affichage dans les résultats.
+// Données structurées : décrivent Eric à Google sous une forme qu'il comprend.
 const personSchema = {
 	'@context': 'https://schema.org',
 	'@type': 'Person',
@@ -32,6 +37,7 @@ const personSchema = {
 	url: new URL(homeUrl(lang), Astro.site).href,
 	sameAs: [profile.links.github, profile.links.linkedin],
 	knowsLanguage: ['fr', 'en', 'es'],
+	address: { '@type': 'PostalAddress', addressLocality: 'Bordeaux', addressCountry: 'FR' },
 };
 ---
 
@@ -42,39 +48,40 @@ const personSchema = {
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{pageTitle}</title>
 		<meta name="description" content={pageDescription} />
+		<meta name="author" content={profile.name} />
+		<meta name="theme-color" content="#1b3f94" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="author" content={profile.name} />
+
+		{/* Police de signalétique, servie depuis notre propre site */}
+		<link rel="preload" href="/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin />
 
 		{/* L'adresse "officielle" de cette page, pour éviter les doublons dans Google */}
 		<link rel="canonical" href={canonicalUrl} />
 
 		{/* Indique à Google qu'il existe une version de la page dans chaque langue */}
 		{
-			Object.keys(languages).map((code) => (
-				<link
-					rel="alternate"
-					hreflang={code}
-					href={new URL(homeUrl(code as Lang), Astro.site)}
-				/>
+			(Object.keys(languages) as Lang[]).map((code) => (
+				<link rel="alternate" hreflang={code} href={new URL(homeUrl(code), Astro.site)} />
 			))
 		}
 		<link rel="alternate" hreflang="x-default" href={new URL(homeUrl(defaultLang), Astro.site)} />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 
-		{/* Open Graph : l'aperçu affiché quand on partage le lien (LinkedIn, WhatsApp, Slack…) */}
-		<meta property="og:type" content="website" />
+		{/* Open Graph : l'aperçu affiché quand on partage le lien (LinkedIn, WhatsApp…) */}
+		<meta property="og:type" content="profile" />
 		<meta property="og:site_name" content={profile.name} />
 		<meta property="og:title" content={pageTitle} />
 		<meta property="og:description" content={pageDescription} />
 		<meta property="og:url" content={canonicalUrl} />
-		<meta property="og:locale" content={ogLocale} />
+		<meta property="og:locale" content={locales[lang].og} />
 		<meta name="twitter:card" content="summary" />
 
 		<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 	</head>
 	<body>
+		<a class="skip-link" href="#contenu">{t('skip')}</a>
 		<Header lang={lang} />
 		<main id="contenu">
 			<slot />
@@ -84,7 +91,51 @@ const personSchema = {
 </html>
 
 <style is:global>
-	/* Styles de base volontairement minimaux : le vrai design viendra avec impeccable. */
+	@font-face {
+		font-family: 'Overpass';
+		font-style: normal;
+		font-weight: 100 900;
+		font-display: swap;
+		src: url('/fonts/overpass-latin.woff2') format('woff2');
+		unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+			U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+			U+FEFF, U+FFFD;
+	}
+	@font-face {
+		font-family: 'Overpass';
+		font-style: normal;
+		font-weight: 100 900;
+		font-display: swap;
+		src: url('/fonts/overpass-latin-ext.woff2') format('woff2');
+		unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+			U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+			U+2113, U+2C60-2C7F, U+A720-A7FF;
+	}
+
+	/* Les couleurs du plan : chacune a un seul rôle. */
+	:root {
+		--paper: #f2f4f1; /* le papier du plan */
+		--paper-deep: #e4e8e3; /* zones calmes */
+		--ink: #141414; /* le texte */
+		--ink-soft: #424a45; /* texte secondaire */
+		--line: #1b3f94; /* la ligne et la navigation */
+		--line-deep: #12306f;
+		--action: #d01f17; /* les actions (boutons, liens vers l'extérieur) */
+		--action-deep: #a9180f;
+		--now: #ffcc1f; /* « maintenant », la position actuelle */
+
+		--track: 0.875rem; /* épaisseur de la ligne */
+		--dot: 2.25rem; /* diamètre d'une station */
+		--radius: 0.375rem;
+		--gutter: clamp(1.25rem, 4vw, 4rem);
+		--max: 78rem;
+
+		--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+		color-scheme: light;
+		scrollbar-color: var(--line) var(--paper-deep);
+	}
+
 	*,
 	*::before,
 	*::after {
@@ -92,21 +143,54 @@ const personSchema = {
 	}
 	html {
 		scroll-behavior: smooth;
+		scroll-padding-top: 5.5rem;
+		-webkit-text-size-adjust: 100%;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
 	}
 	body {
 		margin: 0;
-		font-family: system-ui, sans-serif;
+		background: var(--paper);
+		color: var(--ink);
+		font-family: 'Overpass', 'Helvetica Neue', Arial, sans-serif;
+		font-size: 1.0625rem;
 		line-height: 1.6;
+		font-feature-settings: 'kern' 1;
+		text-rendering: optimizeLegibility;
 	}
-	main {
-		max-width: 60rem;
-		margin-inline: auto;
-		padding-inline: 1.5rem;
+	h1,
+	h2,
+	h3 {
+		line-height: 1.1;
+		text-wrap: balance;
+		letter-spacing: -0.015em;
+	}
+	p {
+		text-wrap: pretty;
 	}
 	img {
+		display: block;
 		max-width: 100%;
 		height: auto;
 	}
+	a {
+		color: inherit;
+		text-underline-offset: 0.2em;
+		text-decoration-thickness: 0.08em;
+	}
+	::selection {
+		background: var(--now);
+		color: var(--ink);
+	}
+	:focus-visible {
+		outline: 3px solid var(--line);
+		outline-offset: 3px;
+		border-radius: 2px;
+	}
+
 	/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
 	.visually-hidden {
 		position: absolute;
@@ -115,5 +199,96 @@ const personSchema = {
 		overflow: hidden;
 		clip-path: inset(50%);
 		white-space: nowrap;
+	}
+
+	.skip-link {
+		position: absolute;
+		left: 1rem;
+		top: -4rem;
+		z-index: 100;
+		background: var(--ink);
+		color: #fff;
+		padding: 0.75rem 1rem;
+		border-radius: var(--radius);
+		font-weight: 700;
+	}
+	.skip-link:focus {
+		top: 1rem;
+	}
+
+	/* Le code de station (A1, A2…) : une adresse qu'on retrouve dans le menu */
+	.code {
+		display: inline-grid;
+		place-items: center;
+		min-width: 2.1em;
+		padding: 0.15em 0.4em 0.05em;
+		border-radius: 0.25em;
+		background: var(--line);
+		color: #fff;
+		font-weight: 800;
+		font-size: 0.8em;
+		line-height: 1.2;
+		letter-spacing: 0.02em;
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* Bouton d'action (rouge = action, partout sur le site) */
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6em;
+		padding: 0.85em 1.4em 0.75em;
+		border-radius: 999px;
+		border: 3px solid var(--action);
+		background: var(--action);
+		color: #fff;
+		font-weight: 800;
+		font-size: 1.0625rem;
+		line-height: 1.1;
+		text-decoration: none;
+		transition:
+			background-color 0.2s var(--ease-out),
+			border-color 0.2s var(--ease-out),
+			transform 0.2s var(--ease-out);
+	}
+	.btn:hover {
+		background: var(--action-deep);
+		border-color: var(--action-deep);
+	}
+	.btn:active {
+		transform: translateY(1px);
+	}
+	.btn svg {
+		width: 1.1em;
+		height: 1.1em;
+		flex: none;
+	}
+	.btn--ghost {
+		background: transparent;
+		border-color: currentColor;
+		color: inherit;
+	}
+	.btn--ghost:hover {
+		background: rgb(255 255 255 / 0.12);
+		border-color: currentColor;
+	}
+
+	/* Un titre de section : code de station + nom, sur la même ligne */
+	.section-title {
+		display: flex;
+		align-items: center;
+		gap: 0.5em;
+		margin: 0 0 0.5em;
+		font-size: clamp(2rem, 4.5vw, 3.25rem);
+		font-weight: 800;
+	}
+	.section-title .code {
+		font-size: 0.5em;
+	}
+	.section-intro {
+		max-width: 60ch;
+		margin: 0 0 2.5rem;
+		color: var(--ink-soft);
+		font-size: 1.1875rem;
 	}
 </style>

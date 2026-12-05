@@ -1,5 +1,6 @@
 ---
 import { useTranslations, type Lang } from '../i18n/ui';
+import { profile } from '../data/content';
 
 interface Props {
 	lang: Lang;
@@ -10,27 +11,37 @@ const t = useTranslations(lang);
 const year = new Date().getFullYear();
 ---
 
-<footer>
-	<p>© {year} Eric Gicquel. {t('footer.rights')}</p>
+<footer class="site-footer">
+	<p>© {year} {profile.name} · JKL Studio. {t('footer.rights')}</p>
 	<ul>
-		<li><a href="https://github.com/EricJKL33" rel="me">GitHub</a></li>
-		<li><a href="https://www.linkedin.com/in/eric-gicquel/" rel="me">LinkedIn</a></li>
+		<li><a href={profile.links.github} rel="me">GitHub</a></li>
+		<li><a href={profile.links.linkedin} rel="me">LinkedIn</a></li>
 	</ul>
 </footer>
 
 <style>
-	footer {
+	.site-footer {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: space-between;
 		gap: 1rem;
-		padding: 2rem 1.5rem;
+		padding: 1.5rem var(--gutter);
+		background: var(--ink);
+		color: #d9ddd9;
+		font-size: 0.9375rem;
+	}
+	p {
+		margin: 0;
 	}
 	ul {
 		display: flex;
-		gap: 1rem;
+		gap: 1.5rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
+	}
+	a {
+		color: #fff;
+		font-weight: 700;
 	}
 </style>

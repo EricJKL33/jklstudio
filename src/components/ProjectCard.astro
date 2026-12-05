@@ -1,5 +1,5 @@
 ---
-// Une carte projet, écrite une fois et réutilisée pour chaque projet.
+// Une "correspondance" : un site réalisé, branché sur la station où il a été fait.
 // <Image> est le composant d'Astro qui redimensionne et compresse
 // automatiquement l'image au moment de la construction du site.
 import { Image } from 'astro:assets';
@@ -16,22 +16,26 @@ const t = useTranslations(lang);
 ---
 
 <article class="project">
-	<Image
-		src={project.image}
-		alt={project.imageAlt[lang]}
-		widths={[400, 800]}
-		sizes="(min-width: 50rem) 28rem, 100vw"
-		format="webp"
-		quality={75}
-	/>
-	<h3>{project.title[lang]}</h3>
+	<a class="shot" href={project.url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+		<Image
+			src={project.image}
+			alt=""
+			widths={[360, 720]}
+			sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 90vw"
+			format="webp"
+			quality={78}
+			loading="lazy"
+		/>
+	</a>
+	<h4>{project.title[lang]}</h4>
 	<p>{project.description[lang]}</p>
 	<ul class="tags">
 		{project.tags.map((tag) => <li>{localize(tag, lang)}</li>)}
 	</ul>
-	<a href={project.url} target="_blank" rel="noopener">
+	<a class="visit" href={project.url} target="_blank" rel="noopener">
 		{t('projects.visit')}
 		<span class="visually-hidden">: {project.title[lang]} {t('projects.newTab')}</span>
+		<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13 13 7M8 7h5v5"></path></svg>
 	</a>
 </article>
 
@@ -39,19 +43,69 @@ const t = useTranslations(lang);
 	.project {
 		display: flex;
 		flex-direction: column;
-		gap: 0.5rem;
+		gap: 0.4rem;
 	}
-	h3,
+	.shot {
+		display: block;
+		margin-bottom: 0.5rem;
+		border: 3px solid var(--ink);
+		border-radius: var(--radius);
+		overflow: hidden;
+		background: var(--paper-deep);
+		aspect-ratio: 16 / 10;
+	}
+	.shot :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: top;
+		transition: transform 0.6s var(--ease-out);
+	}
+	.project:hover .shot :global(img) {
+		transform: scale(1.03);
+	}
+	h4 {
+		margin: 0;
+		font-size: 1.25rem;
+		font-weight: 800;
+		line-height: 1.2;
+	}
 	p {
 		margin: 0;
+		color: var(--ink-soft);
+		font-size: 0.975rem;
+		line-height: 1.5;
 	}
 	.tags {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.5rem;
-		margin: 0;
+		gap: 0.35rem;
+		margin: 0.25rem 0 0;
 		padding: 0;
 		list-style: none;
-		font-size: 0.875rem;
+		font-size: 0.8125rem;
+		font-weight: 700;
+	}
+	.tags li {
+		padding: 0.15rem 0.5rem 0.05rem;
+		border: 1.5px solid var(--ink);
+		border-radius: 999px;
+	}
+	.visit {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		align-self: flex-start;
+		margin-top: 0.35rem;
+		color: var(--action);
+		font-weight: 800;
+		text-decoration-thickness: 2px;
+	}
+	.visit:hover {
+		color: var(--action-deep);
+	}
+	.visit svg {
+		width: 1.1rem;
+		height: 1.1rem;
 	}
 </style>

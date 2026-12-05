@@ -1,4 +1,4 @@
-// Tout le contenu du portfolio, dans les deux langues, au même endroit.
+// Tout le contenu du portfolio, en français, anglais et espagnol, au même endroit.
 // Pour modifier un texte du site, c'est ici qu'il faut venir :
 // les composants se contentent d'afficher ces données.
 
@@ -11,31 +11,48 @@ import umen from '../assets/projects/umen.png';
 import ecoccinelle from '../assets/projects/ecoccinelle.png';
 import rohi from '../assets/projects/rohi-psy.png';
 
-/** Un texte écrit en français et en anglais. */
-type Bilingual = Record<Lang, string>;
+/** Un texte écrit dans les trois langues du site. */
+export type Localized = Record<Lang, string>;
 
-// ─── Accueil et présentation ────────────────────────────────────────────────
+/** Affiche un élément qui peut être un simple texte ou un texte traduit. */
+export function localize(value: string | Localized, lang: Lang): string {
+	return typeof value === 'string' ? value : value[lang];
+}
+
+// ─── Profil ─────────────────────────────────────────────────────────────────
 
 export const profile = {
 	name: 'Eric Gicquel',
 	role: {
 		fr: 'Développeur web full-stack',
 		en: 'Full-stack web developer',
-	} satisfies Bilingual,
+		es: 'Desarrollador web full-stack',
+	} satisfies Localized,
 	tagline: {
 		fr: 'Je conçois des sites rapides, clairs et faciles à faire vivre, du site vitrine WordPress à l’application JavaScript.',
 		en: 'I build fast, clear websites that are easy to maintain, from WordPress showcase sites to JavaScript applications.',
-	} satisfies Bilingual,
+		es: 'Creo sitios web rápidos, claros y fáciles de mantener, desde webs corporativas en WordPress hasta aplicaciones JavaScript.',
+	} satisfies Localized,
+	availability: {
+		fr: 'Ouvert aux opportunités, en France et en Espagne',
+		en: 'Open to opportunities in France and Spain',
+		es: 'Abierto a oportunidades en Francia y España',
+	} satisfies Localized,
 	bio: {
 		fr: [
-			'Après une dizaine d’années d’aventures en Angleterre et en Amérique latine, j’ai fait du développement web mon métier. Ce parcours, comme mon passé de musicien et d’ingénieur du son, m’a donné une grande capacité d’adaptation.',
-			'Ma passion pour la technologie et mon envie d’apprendre m’ont poussé vers le web. Formé à la Wild Code School puis sur le terrain, je suis devenu un développeur polyvalent et créatif.',
-			'Je parle couramment anglais et espagnol, ce qui me permet de travailler avec des équipes et des clients du monde entier. Comprendre un problème et lui trouver une solution, que ce soit en musique ou en code, est l’une de mes grandes forces.',
+			'Musicien et technicien son, volontaire en Amérique latine, téléconseiller à Bristol, moniteur de voile et électricien : j’ai exploré beaucoup de métiers avant d’arriver au code. Chacun m’a laissé quelque chose : l’oreille du détail, l’adaptabilité, le sens du service, la sécurité, le diagnostic.',
+			'En 2023, je me suis lancé dans le développement web à la Wild Code School, puis j’ai fait mes preuves au Département de la Gironde et en agence, où j’ai livré de vrais sites clients.',
+			'Je parle français, anglais et espagnol, et je cherche aujourd’hui à continuer en France ou en Espagne.',
 		],
 		en: [
-			'After a decade of adventures in England and Latin America, I made web development my profession. That journey, like my background as a musician and sound engineer, has given me a strong ability to adapt.',
-			'My passion for technology and my eagerness to learn drew me to the web. Trained at Wild Code School and then on the job, I have become a versatile and creative developer.',
-			'I am fluent in English and Spanish, which lets me work with teams and clients from all over the world. Understanding a problem and finding its solution, whether in music or in code, is one of my key strengths.',
+			'Musician and sound technician, volunteer in Latin America, customer advisor in Bristol, sailing instructor and electrician: I explored many trades before coming to code. Each one left me something: an ear for detail, adaptability, a sense of service, safety, fault finding.',
+			'In 2023 I moved into web development at Wild Code School, then proved myself at Gironde County Council and at an agency, where I shipped real client websites.',
+			'I speak French, English and Spanish, and I am now looking to continue in France or Spain.',
+		],
+		es: [
+			'Músico y técnico de sonido, voluntario en América Latina, teleoperador en Bristol, monitor de vela y electricista: exploré muchos oficios antes de llegar al código. Cada uno me dejó algo: el oído para el detalle, la adaptabilidad, el sentido del servicio, la seguridad, el diagnóstico.',
+			'En 2023 di el salto al desarrollo web en la Wild Code School, y después me puse a prueba en la Diputación de Gironda y en una agencia, donde entregué webs reales para clientes.',
+			'Hablo francés, inglés y español, y ahora busco seguir mi camino en Francia o en España.',
 		],
 	} satisfies Record<Lang, string[]>,
 	links: {
@@ -47,20 +64,23 @@ export const profile = {
 // ─── Projets ────────────────────────────────────────────────────────────────
 
 export interface Project {
-	title: Bilingual;
-	description: Bilingual;
-	tags: (string | Bilingual)[];
+	id: string;
+	title: Localized;
+	description: Localized;
+	tags: (string | Localized)[];
 	url: string;
 	image: ImageMetadata;
-	imageAlt: Bilingual;
+	imageAlt: Localized;
 }
 
-export const projects: Project[] = [
-	{
-		title: { fr: 'Wisp Campus', en: 'Wisp Campus' },
+const project = {
+	wisp: {
+		id: 'wisp',
+		title: { fr: 'Wisp Campus', en: 'Wisp Campus', es: 'Wisp Campus' },
 		description: {
-			fr: 'Site de présentation et de gestion des inscriptions pour Wisp Campus, réalisé chez Newp.',
-			en: 'Presentation and registration management website for Wisp Campus, built at Newp.',
+			fr: 'Site de présentation et de gestion des inscriptions.',
+			en: 'Presentation and registration management website.',
+			es: 'Web de presentación y gestión de inscripciones.',
 		},
 		tags: ['WordPress', 'Elementor', 'JavaScript'],
 		url: 'https://wisp-campus.com/',
@@ -68,13 +88,16 @@ export const projects: Project[] = [
 		imageAlt: {
 			fr: 'Page d’accueil du site Wisp Campus',
 			en: 'Wisp Campus website home page',
+			es: 'Página de inicio de la web de Wisp Campus',
 		},
 	},
-	{
-		title: { fr: 'uMEn mutuelles', en: 'uMEn mutuelles' },
+	umen: {
+		id: 'umen',
+		title: { fr: 'uMEn mutuelles', en: 'uMEn mutuelles', es: 'uMEn mutuelles' },
 		description: {
-			fr: 'Site de la mutuelle uMEn, réalisé chez Newp.',
-			en: 'Website for the uMEn mutual insurance company, built at Newp.',
+			fr: 'Site d’une mutuelle santé.',
+			en: 'Website for a health insurance company.',
+			es: 'Web de una mutua de salud.',
 		},
 		tags: ['WordPress', 'Elementor', 'PHP', 'JavaScript'],
 		url: 'https://www.umen-mutuelles.fr',
@@ -82,13 +105,16 @@ export const projects: Project[] = [
 		imageAlt: {
 			fr: 'Page d’accueil du site uMEn mutuelles',
 			en: 'uMEn mutuelles website home page',
+			es: 'Página de inicio de la web de uMEn mutuelles',
 		},
 	},
-	{
-		title: { fr: 'Ecoccinelle', en: 'Ecoccinelle' },
+	ecoccinelle: {
+		id: 'ecoccinelle',
+		title: { fr: 'Ecoccinelle', en: 'Ecoccinelle', es: 'Ecoccinelle' },
 		description: {
-			fr: 'Boutique en ligne pour le magasin Ecoccinelle, réalisée chez Newp.',
-			en: 'Online store for the Ecoccinelle shop, built at Newp.',
+			fr: 'Boutique en ligne d’un magasin.',
+			en: 'Online store for a shop.',
+			es: 'Tienda online de un comercio.',
 		},
 		tags: ['WordPress', 'Elementor', 'PHP', 'JavaScript'],
 		url: 'https://www.ecoccinelle.fr',
@@ -96,127 +122,314 @@ export const projects: Project[] = [
 		imageAlt: {
 			fr: 'Page d’accueil de la boutique en ligne Ecoccinelle',
 			en: 'Ecoccinelle online store home page',
+			es: 'Página de inicio de la tienda online Ecoccinelle',
 		},
 	},
-	{
-		title: { fr: 'RoHi Psychology', en: 'RoHi Psychology' },
+	rohi: {
+		id: 'rohi',
+		title: { fr: 'RoHi Psychology', en: 'RoHi Psychology', es: 'RoHi Psychology' },
 		description: {
 			fr: 'Site vitrine pour une psychologue, avec réservation de séances en ligne.',
 			en: 'Showcase website for a psychologist, with online session booking.',
+			es: 'Web corporativa para una psicóloga, con reserva de sesiones online.',
 		},
 		tags: [
-			{ fr: 'Site vitrine', en: 'Showcase site' },
-			{ fr: 'Réservation en ligne', en: 'Online booking' },
+			{ fr: 'Site vitrine', en: 'Showcase site', es: 'Web corporativa' },
+			{ fr: 'Réservation en ligne', en: 'Online booking', es: 'Reserva online' },
 		],
 		url: 'https://rohipsychology.com',
 		image: rohi,
 		imageAlt: {
 			fr: 'Page d’accueil du site RoHi Psychology',
 			en: 'RoHi Psychology website home page',
+			es: 'Página de inicio de la web de RoHi Psychology',
 		},
 	},
-	{
-		title: { fr: 'Voyages Mystiques', en: 'Mystic Trips' },
+	mystic: {
+		id: 'mystic',
+		title: { fr: 'Voyages Mystiques', en: 'Mystic Trips', es: 'Viajes Místicos' },
 		description: {
-			fr: 'Un site de voyage atypique, développé en équipe en 24 heures lors d’un hackathon de la Wild Code School.',
-			en: 'An unusual travel website, built as a team in 24 hours during a Wild Code School hackathon.',
+			fr: 'Site de voyage atypique, développé en équipe en 24 heures.',
+			en: 'An unusual travel website, built as a team in 24 hours.',
+			es: 'Una web de viajes atípica, desarrollada en equipo en 24 horas.',
 		},
-		tags: ['Hackathon', { fr: 'Travail en équipe', en: 'Teamwork' }],
+		tags: ['Hackathon', { fr: 'Travail en équipe', en: 'Teamwork', es: 'Trabajo en equipo' }],
 		url: 'https://hackathon1-wcs.vercel.app',
 		image: mystic,
 		imageAlt: {
 			fr: 'Page d’accueil du site Voyages Mystiques',
 			en: 'Mystic Trips website home page',
+			es: 'Página de inicio de la web Viajes Místicos',
 		},
 	},
-];
+} satisfies Record<string, Project>;
 
-// ─── Parcours ───────────────────────────────────────────────────────────────
+/** Projets qui ne sont rattachés à aucune étape précise du parcours. */
+export const otherProjects: Project[] = [project.rohi];
 
-export interface Experience {
-	period: Bilingual;
-	title: Bilingual;
-	place: string;
-	description: Bilingual;
+// ─── Parcours : les stations de la ligne, de la plus ancienne à la plus récente ──
+
+export interface Station {
+	/** Ancre de la station dans la page (ex. #station-newp). */
+	id: string;
+	/** Libellé court affiché sur la ligne du haut de page ; absent = station non affichée en haut. */
+	hero?: Localized;
+	period: Localized;
+	title: Localized;
+	place: Localized;
+	/** Ce que j'y ai fait, en une ou deux phrases. */
+	description: Localized;
+	/** Ce que cette étape m'a apporté pour le développement web. */
+	takeaway?: Localized;
+	/** Projets réalisés à cette étape : les « correspondances ». */
+	projects: Project[];
+	/** Outils ou savoir-faire de cette étape. */
+	stack: (string | Localized)[];
+	/** Vrai pour les étapes du métier de développeur. */
+	dev?: boolean;
 }
 
-export const experiences: Experience[] = [
+export const stations: Station[] = [
 	{
-		period: { fr: '2024 – 2025', en: '2024 – 2025' },
-		title: { fr: 'Développeur web', en: 'Web developer' },
-		place: 'Newp, agence web',
-		description: {
-			fr: 'Création et maintenance de sites sur mesure avec WordPress, Elementor, JavaScript et PHP, au plus près des besoins de chaque client.',
-			en: 'Building and maintaining custom websites with WordPress, Elementor, JavaScript and PHP, closely tailored to each client’s needs.',
-		},
-	},
-	{
-		period: { fr: '2023 – 2024', en: '2023 – 2024' },
-		title: { fr: 'Développeur web (stage)', en: 'Web developer (internship)' },
-		place: 'DSIN Gironde',
-		description: {
-			fr: 'Développement et maintenance d’applications web avec Grails, Java et React, au sein d’une équipe.',
-			en: 'Developing and maintaining web applications with Grails, Java and React, as part of a team.',
-		},
-	},
-	{
-		period: { fr: '2023', en: '2023' },
+		id: 'son',
+		hero: { fr: 'Musique et son', en: 'Music and sound', es: 'Música y sonido' },
+		period: { fr: '2010 – 2012', en: '2010 – 2012', es: '2010 – 2012' },
 		title: {
-			fr: 'Formation développeur web full-stack JavaScript',
-			en: 'Full-stack JavaScript web developer training',
+			fr: 'Musicien et technicien son',
+			en: 'Musician and sound technician',
+			es: 'Músico y técnico de sonido',
 		},
-		place: 'Wild Code School',
+		place: {
+			fr: 'CIAM et IREM, Bordeaux',
+			en: 'CIAM and IREM, Bordeaux',
+			es: 'CIAM e IREM, Burdeos',
+		},
 		description: {
-			fr: 'React, Node.js et méthode Agile : trois projets, deux hackathons, des sprints, des démos et une veille technologique régulière.',
-			en: 'React, Node.js and Agile methodology: three projects, two hackathons, sprints, demos and regular tech watch.',
+			fr: 'Après un bac pro en électrotechnique, formation de musicien professionnel et de technicien son : enregistrement en studio et sonorisation de concerts. Guitariste dans un groupe de jazz-funk, pianiste et compositeur.',
+			en: 'After a vocational diploma in electrical engineering, I trained as a professional musician and sound technician: studio recording and live concert sound. Guitarist in a jazz-funk band, pianist and composer.',
+			es: 'Tras un bachillerato profesional en electrotecnia, me formé como músico profesional y técnico de sonido: grabación en estudio y sonorización de conciertos. Guitarrista en un grupo de jazz-funk, pianista y compositor.',
 		},
+		takeaway: {
+			fr: 'L’oreille du détail et la patience du mixage : on règle, on écoute, on recommence.',
+			en: 'An ear for detail and the patience of mixing: adjust, listen, start again.',
+			es: 'El oído para el detalle y la paciencia de la mezcla: ajustar, escuchar, volver a empezar.',
+		},
+		projects: [],
+		stack: [
+			{ fr: 'Enregistrement studio', en: 'Studio recording', es: 'Grabación en estudio' },
+			{ fr: 'Sonorisation', en: 'Live sound', es: 'Sonorización' },
+			{ fr: 'Électrotechnique', en: 'Electrical engineering', es: 'Electrotecnia' },
+		],
 	},
 	{
-		period: { fr: 'Avant le code', en: 'Before code' },
-		title: { fr: 'Un profil couteau suisse', en: 'A Swiss Army knife profile' },
-		place: 'Angleterre, Amérique latine, France',
+		id: 'amerique-latine',
+		hero: { fr: 'Amérique latine', en: 'Latin America', es: 'América Latina' },
+		period: { fr: '2013 – 2014', en: '2013 – 2014', es: '2013 – 2014' },
+		title: {
+			fr: 'Voyage et volontariat',
+			en: 'Travel and volunteering',
+			es: 'Viaje y voluntariado',
+		},
+		place: {
+			fr: 'Pérou et Colombie',
+			en: 'Peru and Colombia',
+			es: 'Perú y Colombia',
+		},
 		description: {
-			fr: 'Musicien, ancien technicien son et moniteur de voile diplômé : ces métiers m’ont appris la précision, la discipline et l’adaptabilité que j’apporte aujourd’hui à chaque projet.',
-			en: 'Musician, former sound technician and certified sailing instructor: these jobs taught me the precision, discipline and adaptability I bring to every project today.',
+			fr: 'Près d’un an de volontariat : travaux agricoles dans une ferme près de Nazca, au Pérou, puis un chantier de construction de maison à Palomino, en Colombie.',
+			en: 'Almost a year of volunteering: farm work near Nazca, Peru, then a house-building site in Palomino, Colombia.',
+			es: 'Casi un año de voluntariado: trabajo en una granja cerca de Nazca, en Perú, y después en la obra de una casa en Palomino, Colombia.',
 		},
-	},
-];
-
-// ─── Compétences ────────────────────────────────────────────────────────────
-
-export interface SkillGroup {
-	title: Bilingual;
-	items: (string | Bilingual)[];
-}
-
-export const skillGroups: SkillGroup[] = [
-	{
-		title: { fr: 'Front-end', en: 'Front-end' },
-		items: ['HTML', 'CSS', 'JavaScript', 'React', 'Astro'],
+		takeaway: {
+			fr: 'L’espagnol au quotidien, et l’habitude de m’adapter vite à un nouvel environnement.',
+			en: 'Spanish every day, and the habit of adapting quickly to a new environment.',
+			es: 'El español en el día a día, y la costumbre de adaptarme rápido a un entorno nuevo.',
+		},
+		projects: [],
+		stack: [],
 	},
 	{
-		title: { fr: 'Back-end', en: 'Back-end' },
-		items: ['Node.js', 'PHP', 'Java (Grails)'],
+		id: 'bristol',
+		hero: { fr: 'Bristol', en: 'Bristol', es: 'Bristol' },
+		period: { fr: '2015 – 2018', en: '2015 – 2018', es: '2015 – 2018' },
+		title: {
+			fr: 'Service et support client',
+			en: 'Customer service and support',
+			es: 'Atención y soporte al cliente',
+		},
+		place: {
+			fr: 'Bristol, Royaume-Uni',
+			en: 'Bristol, United Kingdom',
+			es: 'Bristol, Reino Unido',
+		},
+		description: {
+			fr: 'Trois ans en Angleterre : la vente et le service en restauration, puis téléconseiller chez Teleperformance pour le site e-commerce de Marks & Spencer, à traiter les demandes et les tickets clients par téléphone et e-mail. En parallèle, technicien bénévole à Ujima Radio.',
+			en: 'Three years in England: sales and food service, then customer advisor at Teleperformance for the Marks & Spencer online store, handling customer requests and tickets by phone and email. Alongside, volunteer technician at Ujima Radio.',
+			es: 'Tres años en Inglaterra: venta y hostelería, y después teleoperador en Teleperformance para la tienda online de Marks & Spencer, gestionando solicitudes y tickets de clientes por teléfono y correo. En paralelo, técnico voluntario en Ujima Radio.',
+		},
+		takeaway: {
+			fr: 'Un anglais courant (C1) et le réflexe de partir du besoin de l’utilisateur.',
+			en: 'Fluent English (C1) and the reflex of starting from the user’s need.',
+			es: 'Un inglés fluido (C1) y el reflejo de partir de la necesidad del usuario.',
+		},
+		projects: [],
+		stack: [
+			{ fr: 'Relation client', en: 'Customer relations', es: 'Relación con el cliente' },
+			{ fr: 'Gestion de tickets', en: 'Ticket handling', es: 'Gestión de tickets' },
+			{ fr: 'Radio', en: 'Radio', es: 'Radio' },
+		],
 	},
 	{
-		title: { fr: 'CMS', en: 'CMS' },
-		items: ['WordPress', 'Elementor'],
+		id: 'voile',
+		hero: { fr: 'Voile et électricité', en: 'Sailing and electrics', es: 'Vela y electricidad' },
+		period: { fr: '2018 – 2023', en: '2018 – 2023', es: '2018 – 2023' },
+		title: {
+			fr: 'Moniteur de voile l’été, électricien l’hiver',
+			en: 'Sailing instructor in summer, electrician in winter',
+			es: 'Monitor de vela en verano, electricista en invierno',
+		},
+		place: {
+			fr: 'Hourtin et Bordeaux',
+			en: 'Hourtin and Bordeaux, France',
+			es: 'Hourtin y Burdeos',
+		},
+		description: {
+			fr: 'Diplômé du BPJEPS Voile, j’ai enseigné la voile légère à des groupes de tous âges et formé des moniteurs, comme formateur régional FFV. L’hiver, missions d’électricien en intérim pour INEO, Eiffage, SPIE ou ERS : câblage, installation et dépannage.',
+			en: 'With a state sailing instructor diploma (BPJEPS), I taught dinghy sailing to groups of all ages and trained new instructors as a regional trainer for the French Sailing Federation. In winter, temporary electrician assignments for INEO, Eiffage, SPIE and ERS: wiring, installation and troubleshooting.',
+			es: 'Con el título de monitor de vela (BPJEPS), enseñé vela ligera a grupos de todas las edades y formé a monitores como formador regional de la Federación Francesa de Vela. En invierno, misiones de electricista para INEO, Eiffage, SPIE o ERS: cableado, instalación y reparación.',
+		},
+		takeaway: {
+			fr: 'Préparer, sécuriser, transmettre : planifier selon la météo et diagnostiquer une panne, c’est déjà déboguer.',
+			en: 'Prepare, secure, teach: planning around the weather and diagnosing a fault is already debugging.',
+			es: 'Preparar, asegurar, enseñar: planificar según el tiempo y diagnosticar una avería ya es depurar.',
+		},
+		projects: [],
+		stack: [
+			{ fr: 'Pédagogie', en: 'Teaching', es: 'Pedagogía' },
+			{ fr: 'Sécurité', en: 'Safety', es: 'Seguridad' },
+			{ fr: 'Diagnostic de pannes', en: 'Fault finding', es: 'Diagnóstico de averías' },
+		],
 	},
 	{
-		title: { fr: 'Méthodes et outils', en: 'Methods and tools' },
-		items: ['Git', 'SEO', 'UI / UX', 'Agile / Scrum'],
+		id: 'wild-code-school',
+		hero: { fr: 'Code', en: 'Code', es: 'Código' },
+		dev: true,
+		period: { fr: '2023 – 2024', en: '2023 – 2024', es: '2023 – 2024' },
+		title: {
+			fr: 'Formation développeur web et mobile',
+			en: 'Web and mobile developer training',
+			es: 'Formación de desarrollador web y móvil',
+		},
+		place: { fr: 'Wild Code School', en: 'Wild Code School', es: 'Wild Code School' },
+		description: {
+			fr: 'Titre professionnel RNCP de niveau 5 en full-stack JavaScript : trois projets, deux hackathons, des sprints Agile, des démos et une veille technologique régulière.',
+			en: 'State-certified level 5 diploma (RNCP) in full-stack JavaScript: three projects, two hackathons, Agile sprints, demos and regular tech watch.',
+			es: 'Título profesional oficial (RNCP, nivel 5) en JavaScript full-stack: tres proyectos, dos hackathons, sprints ágiles, demos y vigilancia tecnológica constante.',
+		},
+		projects: [project.mystic],
+		stack: ['JavaScript', 'React', 'Node.js', 'SQL', 'Agile / Scrum'],
 	},
 	{
-		title: { fr: 'Langues', en: 'Languages' },
-		items: [
-			{ fr: 'Français', en: 'French' },
-			{ fr: 'Anglais', en: 'English' },
-			{ fr: 'Espagnol', en: 'Spanish' },
+		id: 'dsin-gironde',
+		dev: true,
+		period: { fr: 'Oct. 2023 – avr. 2024', en: 'Oct 2023 – Apr 2024', es: 'Oct. 2023 – abr. 2024' },
+		title: {
+			fr: 'Développeur web, stage de six mois',
+			en: 'Web developer, six-month internship',
+			es: 'Desarrollador web, prácticas de seis meses',
+		},
+		place: {
+			fr: 'DSIN, Département de la Gironde',
+			en: 'IT department, Gironde County Council',
+			es: 'Departamento de informática, Diputación de Gironda',
+		},
+		description: {
+			fr: 'Développement et maintenance des applications web du Département, avec un projet principal : migrer l’interface d’une application vers React en adaptant son back-end.',
+			en: 'Developing and maintaining the council’s web applications, with one main project: migrating an application’s interface to React and adapting its back end.',
+			es: 'Desarrollo y mantenimiento de las aplicaciones web de la Diputación, con un proyecto principal: migrar la interfaz de una aplicación a React adaptando su back-end.',
+		},
+		projects: [],
+		stack: ['React', 'JavaScript', 'Java', 'Grails'],
+	},
+	{
+		id: 'newp',
+		dev: true,
+		period: { fr: '2024 – 2025', en: '2024 – 2025', es: '2024 – 2025' },
+		title: { fr: 'Développeur web', en: 'Web developer', es: 'Desarrollador web' },
+		place: { fr: 'Newp, agence web', en: 'Newp, web agency', es: 'Newp, agencia web' },
+		description: {
+			fr: 'Création et maintenance de sites sur mesure pour les clients de l’agence, de la demande du client à la mise en ligne.',
+			en: 'Building and maintaining custom websites for the agency’s clients, from the client’s request to launch.',
+			es: 'Creación y mantenimiento de webs a medida para los clientes de la agencia, desde la petición del cliente hasta la puesta en línea.',
+		},
+		projects: [project.wisp, project.umen, project.ecoccinelle],
+		stack: ['WordPress', 'Elementor', 'PHP', 'JavaScript', 'jQuery'],
+	},
+	{
+		id: 'energia',
+		period: { fr: 'Janv. – juil. 2025', en: 'Jan – Jul 2025', es: 'Ene. – jul. 2025' },
+		title: {
+			fr: 'Technicien de maintenance multitechnique',
+			en: 'Multi-technical maintenance technician',
+			es: 'Técnico de mantenimiento multitécnico',
+		},
+		place: { fr: 'Energia', en: 'Energia', es: 'Energia' },
+		description: {
+			fr: 'Vérification des installations électriques et des systèmes de sécurité, gestion technique centralisée (GTC), maintenance préventive et corrective.',
+			en: 'Checking electrical installations and safety systems, building management systems (BMS), preventive and corrective maintenance.',
+			es: 'Verificación de instalaciones eléctricas y sistemas de seguridad, gestión técnica centralizada (GTC), mantenimiento preventivo y correctivo.',
+		},
+		takeaway: {
+			fr: 'Le lien entre le matériel et le logiciel : des systèmes pilotés par l’informatique, à faire tourner sans interruption.',
+			en: 'The link between hardware and software: computer-driven systems that must keep running.',
+			es: 'El vínculo entre hardware y software: sistemas controlados por ordenador que deben funcionar sin interrupción.',
+		},
+		projects: [],
+		stack: [
+			{ fr: 'GTC', en: 'BMS', es: 'GTC' },
+			{ fr: 'Maintenance', en: 'Maintenance', es: 'Mantenimiento' },
 		],
 	},
 ];
 
-/** Affiche un élément qui peut être un simple texte ou un texte bilingue. */
-export function localize(value: string | Bilingual, lang: Lang): string {
-	return typeof value === 'string' ? value : value[lang];
+// ─── Compétences : le plan du réseau ────────────────────────────────────────
+
+export interface SkillGroup {
+	title: Localized;
+	items: (string | Localized)[];
 }
+
+export const skillGroups: SkillGroup[] = [
+	{
+		title: { fr: 'Front-end', en: 'Front-end', es: 'Front-end' },
+		items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'jQuery', 'Astro'],
+	},
+	{
+		title: { fr: 'Back-end', en: 'Back-end', es: 'Back-end' },
+		items: ['Node.js', 'PHP', 'SQL', 'Java', 'Grails'],
+	},
+	{
+		title: { fr: 'CMS', en: 'CMS', es: 'CMS' },
+		items: ['WordPress', 'Elementor'],
+	},
+	{
+		title: { fr: 'Méthodes et outils', en: 'Methods and tools', es: 'Métodos y herramientas' },
+		items: ['Git', 'Figma', 'SEO', 'UI / UX', 'Agile / Scrum'],
+	},
+	{
+		title: { fr: 'Terrain', en: 'Hands-on', es: 'Terreno' },
+		items: [
+			{ fr: 'Maintenance de postes', en: 'Workstation maintenance', es: 'Mantenimiento de equipos' },
+			{ fr: 'Câblage', en: 'Wiring', es: 'Cableado' },
+			{ fr: 'Diagnostic de pannes', en: 'Fault finding', es: 'Diagnóstico de averías' },
+		],
+	},
+	{
+		title: { fr: 'Langues', en: 'Languages', es: 'Idiomas' },
+		items: [
+			{ fr: 'Français, langue maternelle', en: 'French, native', es: 'Francés, nativo' },
+			{ fr: 'Anglais, C1', en: 'English, C1', es: 'Inglés, C1' },
+			{ fr: 'Espagnol, C1', en: 'Spanish, C1', es: 'Español, C1' },
+		],
+	},
+];
