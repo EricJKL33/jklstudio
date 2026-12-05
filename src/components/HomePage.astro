@@ -1,0 +1,37 @@
+---
+// Le contenu de la page d'accueil, écrit une seule fois et partagé
+// par la version française et la version anglaise.
+// Pour l'instant ce sont des sections vides : les vrais textes arrivent à l'étape suivante.
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="accueil">
+	<h1>Eric Gicquel</h1>
+</section>
+
+<section id="presentation">
+	<h2>{t('nav.about')}</h2>
+</section>
+
+<section id="projets">
+	<h2>{t('nav.projects')}</h2>
+</section>
+
+<section id="parcours">
+	<h2>{t('nav.experience')}</h2>
+</section>
+
+<section id="competences">
+	<h2>{t('nav.skills')}</h2>
+</section>
+
+<section id="contact">
+	<h2>{t('nav.contact')}</h2>
+</section>

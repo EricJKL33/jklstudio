@@ -1,0 +1,61 @@
+---
+// En-tête : nom, menu de navigation vers les sections, et lien vers l'autre langue.
+import { homeUrl, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const otherLang: Lang = lang === 'fr' ? 'en' : 'fr';
+const home = homeUrl(lang);
+
+const links = [
+	{ id: 'presentation', label: t('nav.about') },
+	{ id: 'projets', label: t('nav.projects') },
+	{ id: 'parcours', label: t('nav.experience') },
+	{ id: 'competences', label: t('nav.skills') },
+	{ id: 'contact', label: t('nav.contact') },
+];
+---
+
+<header>
+	<a class="brand" href={home}>Eric Gicquel</a>
+	<nav aria-label={t('nav.label')}>
+		<ul>
+			{
+				links.map((link) => (
+					<li>
+						<a href={`${home}#${link.id}`}>{link.label}</a>
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+	<a class="lang" href={homeUrl(otherLang)} hreflang={otherLang} lang={otherLang}>
+		{t('lang.switch')}
+	</a>
+</header>
+
+<style>
+	header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 1rem 1.5rem;
+	}
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.brand {
+		font-weight: 700;
+	}
+</style>
