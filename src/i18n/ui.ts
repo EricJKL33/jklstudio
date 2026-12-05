@@ -30,8 +30,8 @@ export const ui = {
 		'journey.intro':
 			'Chaque station est une étape de mon parcours. Les correspondances sont les sites que j’y ai réalisés.',
 		'journey.takeaway': 'Ce que j’en garde',
-		'journey.interchange': 'Correspondance',
-		'journey.others': 'Autres réalisations',
+		'journey.interchange': 'Correspondance : sites réalisés ici',
+		'journey.others': 'Correspondance : autres réalisations',
 		'journey.now': 'Aujourd’hui',
 		'projects.visit': 'Voir le site',
 		'projects.newTab': '(nouvel onglet)',
@@ -60,8 +60,8 @@ export const ui = {
 		'journey.intro':
 			'Each station is a step in my journey. The interchanges are the websites I built there.',
 		'journey.takeaway': 'What I kept',
-		'journey.interchange': 'Interchange',
-		'journey.others': 'Other work',
+		'journey.interchange': 'Interchange: sites built here',
+		'journey.others': 'Interchange: other work',
 		'journey.now': 'Today',
 		'projects.visit': 'Visit the site',
 		'projects.newTab': '(new tab)',
@@ -90,8 +90,8 @@ export const ui = {
 		'journey.intro':
 			'Cada estación es una etapa de mi recorrido. Los transbordos son las webs que hice allí.',
 		'journey.takeaway': 'Lo que me llevo',
-		'journey.interchange': 'Transbordo',
-		'journey.others': 'Otros trabajos',
+		'journey.interchange': 'Transbordo: webs hechas aquí',
+		'journey.others': 'Transbordo: otros trabajos',
 		'journey.now': 'Hoy',
 		'projects.visit': 'Ver la web',
 		'projects.newTab': '(nueva pestaña)',

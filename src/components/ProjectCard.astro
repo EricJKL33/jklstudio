@@ -97,12 +97,13 @@ const t = useTranslations(lang);
 		gap: 0.25rem;
 		align-self: flex-start;
 		margin-top: 0.35rem;
-		color: var(--action);
+		/* Le rouge foncé : assez contrasté pour du texte sur le papier */
+		color: var(--action-deep);
 		font-weight: 800;
 		text-decoration-thickness: 2px;
 	}
 	.visit:hover {
-		color: var(--action-deep);
+		text-decoration-thickness: 3px;
 	}
 	.visit svg {
 		width: 1.1rem;

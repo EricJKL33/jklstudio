@@ -120,12 +120,15 @@ const personSchema = {
 		--ink-soft: #424a45; /* texte secondaire */
 		--line: #1b3f94; /* la ligne et la navigation */
 		--line-deep: #12306f;
-		--action: #d01f17; /* les actions (boutons, liens vers l'extérieur) */
+		--action: #e1251b; /* les actions (boutons, liens vers l'extérieur) */
 		--action-deep: #a9180f;
 		--now: #ffcc1f; /* « maintenant », la position actuelle */
+		--planned: #c4cbc5; /* la ligne pas encore parcourue */
 
-		--track: 0.875rem; /* épaisseur de la ligne */
-		--dot: 2.25rem; /* diamètre d'une station */
+		--track: 1.125rem; /* épaisseur de la ligne */
+		--branch: 0.5rem; /* épaisseur d'un embranchement */
+		--dot: 2.5rem; /* diamètre d'une station */
+		--rail-gap: clamp(1rem, 2.5vw, 2rem); /* espace entre la ligne et le texte */
 		--radius: 0.375rem;
 		--gutter: clamp(1.25rem, 4vw, 4rem);
 		--max: 78rem;

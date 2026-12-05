@@ -1,8 +1,10 @@
 ---
 // La page d'accueil, écrite une seule fois et partagée par les trois langues.
-// L'idée : le CV est une ligne de transport. Chaque étape du parcours est une
-// station, les sites réalisés sont des correspondances, et les compétences
-// forment le plan du réseau. Les textes viennent de src/data/content.ts.
+// L'idée : le CV est une ligne de transport. Une seule ligne part du haut de
+// la page, fait demi-tour sous les grandes époques, puis descend à travers
+// la présentation, le parcours et les compétences jusqu'au terminus (contact).
+// Les sites réalisés sont des correspondances, les compétences des embranchements.
+// Les textes viennent de src/data/content.ts.
 import ProjectCard from './ProjectCard.astro';
 import { localize, otherProjects, profile, skillGroups, stations } from '../data/content';
 import { homeUrl, useTranslations, type Lang } from '../i18n/ui';
@@ -21,135 +23,146 @@ const heroStops = stations.filter((s) => s.hero);
 const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5l5 5-5 5"/></svg>`;
 ---
 
-<!-- ─── Accueil : le panneau de station et la ligne du parcours ─── -->
-<section id="accueil" class="hero">
-	<div class="hero-head">
-		<h1 class="board">{profile.name}</h1>
-		<div class="hero-copy">
-			<p class="role">{profile.role[lang]}</p>
-			<p class="tagline">{profile.tagline[lang]}</p>
-			<div class="hero-actions">
-				<a class="btn" href={`${home}#contact`}>{t('hero.cta')}<Fragment set:html={arrow} /></a>
-				<p class="now"><span class="now-dot" aria-hidden="true"></span>{profile.availability[lang]}</p>
+<div class="line-world">
+	<!-- La ligne elle-même : tracée par le script en bas de ce fichier,
+	     à partir de la position réelle des stations dans la page. -->
+	<svg class="metro" aria-hidden="true" focusable="false">
+		<path class="metro-planned"></path>
+		<path class="metro-travelled"></path>
+	</svg>
+
+	<!-- ─── Accueil : le panneau de station et la ligne du parcours ─── -->
+	<section id="accueil" class="hero">
+		<div class="hero-head">
+			<h1 class="board">
+				<span class="board-role">{profile.role[lang]}</span>
+				{profile.name}
+			</h1>
+			<div class="hero-copy">
+				<p class="tagline">{profile.tagline[lang]}</p>
+				<div class="hero-actions">
+					<a class="btn" href={`${home}#contact`}>{t('hero.cta')}<Fragment set:html={arrow} /></a>
+					<p class="now"><span class="now-dot" aria-hidden="true"></span>{profile.availability[lang]}</p>
+				</div>
 			</div>
 		</div>
-	</div>
 
-	<nav class="hero-line" aria-label={t('hero.lineLabel')}>
-		<ol>
+		<nav class="hero-line" aria-label={t('hero.lineLabel')}>
+			<ol>
+				{
+					heroStops.map((s, i) => (
+						<li class:list={{ 'is-dev': s.dev }} style={`--i: ${i}`}>
+							<a href={`${home}#station-${s.id}`}>
+								<span class="stop" aria-hidden="true" />
+								<span class="stop-name">{s.hero?.[lang]}</span>
+								<span class="stop-period">{s.period[lang]}</span>
+							</a>
+						</li>
+					))
+				}
+				<li class="here is-dev" style={`--i: ${heroStops.length}`}>
+					<a href={`${home}#station-aujourdhui`}>
+						<span class="stop" aria-hidden="true" />
+						<span class="stop-name">{t('hero.here')}</span>
+						<span class="stop-period">{t('journey.now')}</span>
+					</a>
+				</li>
+			</ol>
+		</nav>
+	</section>
+
+	<!-- ─── A1 Présentation ─── -->
+	<section id="presentation" class="section about">
+		<h2 class="section-title"><span class="code">A1</span>{t('nav.about')}</h2>
+		<div class="about-body">
+			{profile.bio[lang].map((paragraph, i) => <p class={i === 0 ? 'lead' : undefined}>{paragraph}</p>)}
+		</div>
+	</section>
+
+	<!-- ─── A2 Parcours : la grande ligne ─── -->
+	<section id="parcours" class="section journey">
+		<h2 class="section-title"><span class="code">A2</span>{t('nav.journey')}</h2>
+		<p class="section-intro">{t('journey.intro')}</p>
+
+		<ol class="route">
 			{
-				heroStops.map((s, i) => (
-					<li style={`--i: ${i}`}>
-						<a href={`${home}#station-${s.id}`}>
-							<span class="stop" aria-hidden="true" />
-							<span class="stop-name">{s.hero?.[lang]}</span>
-							<span class="stop-period">{s.period[lang]}</span>
-						</a>
+				stations.map((s) => (
+					<li id={`station-${s.id}`} class:list={['station', { 'station--dev': s.dev }]}>
+						<span class="dot" aria-hidden="true" />
+						<div class="station-body">
+							<p class="period">{s.period[lang]}</p>
+							<h3>{s.title[lang]}</h3>
+							<p class="place">{s.place[lang]}</p>
+							<p class="desc">{s.description[lang]}</p>
+							{s.takeaway && (
+								<p class="takeaway">
+									<strong>{t('journey.takeaway')} :</strong> {s.takeaway[lang]}
+								</p>
+							)}
+							{s.stack.length > 0 && (
+								<ul class="stack">
+									{s.stack.map((item) => (
+										<li>{localize(item, lang)}</li>
+									))}
+								</ul>
+							)}
+							{s.projects.length > 0 && (
+								<div class="interchange">
+									<p class="interchange-label">
+										<span class="branch" aria-hidden="true" />
+										{t('journey.interchange')}
+									</p>
+									<div class="projects">
+										{s.projects.map((p) => (
+											<ProjectCard project={p} lang={lang} />
+										))}
+									</div>
+								</div>
+							)}
+						</div>
 					</li>
 				))
 			}
-			<li class="here" style={`--i: ${heroStops.length}`}>
-				<a href={`${home}#station-aujourdhui`}>
-					<span class="stop" aria-hidden="true" />
-					<span class="stop-name">{t('hero.here')}</span>
-					<span class="stop-period">{t('journey.now')}</span>
-				</a>
+			<li id="station-aujourdhui" class="station station--now">
+				<span class="dot" aria-hidden="true" />
+				<div class="station-body">
+					<p class="period">{t('journey.now')}</p>
+					<h3>{t('hero.here')}</h3>
+					<p class="desc">{profile.availability[lang]}.</p>
+					<div class="interchange">
+						<p class="interchange-label">
+							<span class="branch" aria-hidden="true" />
+							{t('journey.others')}
+						</p>
+						<div class="projects">
+							{otherProjects.map((p) => <ProjectCard project={p} lang={lang} />)}
+						</div>
+					</div>
+				</div>
 			</li>
 		</ol>
-	</nav>
-</section>
+	</section>
 
-<!-- ─── A1 Présentation ─── -->
-<section id="presentation" class="section about">
-	<h2 class="section-title"><span class="code">A1</span>{t('nav.about')}</h2>
-	<div class="about-body">
-		{profile.bio[lang].map((paragraph, i) => <p class={i === 0 ? 'lead' : undefined}>{paragraph}</p>)}
-	</div>
-</section>
-
-<!-- ─── A2 Parcours : la grande ligne ─── -->
-<section id="parcours" class="section journey">
-	<h2 class="section-title"><span class="code">A2</span>{t('nav.journey')}</h2>
-	<p class="section-intro">{t('journey.intro')}</p>
-
-	<ol class="route">
-		{
-			stations.map((s) => (
-				<li id={`station-${s.id}`} class:list={['station', { 'station--dev': s.dev }]}>
-					<span class="dot" aria-hidden="true" />
-					<div class="station-body">
-						<p class="period">{s.period[lang]}</p>
-						<h3>{s.title[lang]}</h3>
-						<p class="place">{s.place[lang]}</p>
-						<p class="desc">{s.description[lang]}</p>
-						{s.takeaway && (
-							<p class="takeaway">
-								<strong>{t('journey.takeaway')} :</strong> {s.takeaway[lang]}
-							</p>
-						)}
-						{s.stack.length > 0 && (
-							<ul class="stack">
-								{s.stack.map((item) => (
-									<li>{localize(item, lang)}</li>
-								))}
-							</ul>
-						)}
-						{s.projects.length > 0 && (
-							<div class="interchange">
-								<p class="interchange-label">
-									<span class="branch" aria-hidden="true" />
-									{t('journey.interchange')}
-								</p>
-								<div class="projects">
-									{s.projects.map((p) => (
-										<ProjectCard project={p} lang={lang} />
-									))}
-								</div>
-							</div>
-						)}
+	<!-- ─── A3 Compétences : les embranchements du réseau ─── -->
+	<section id="competences" class="section skills">
+		<h2 class="section-title"><span class="code">A3</span>{t('nav.skills')}</h2>
+		<p class="section-intro">{t('skills.intro')}</p>
+		<div class="network">
+			{
+				skillGroups.map((group) => (
+					<div class="branch-line">
+						<h3>{group.title[lang]}</h3>
+						<ul>
+							{group.items.map((item) => (
+								<li>{localize(item, lang)}</li>
+							))}
+						</ul>
 					</div>
-				</li>
-			))
-		}
-		<li id="station-aujourdhui" class="station station--now">
-			<span class="dot" aria-hidden="true" />
-			<div class="station-body">
-				<p class="period">{t('journey.now')}</p>
-				<h3>{t('hero.here')}</h3>
-				<p class="desc">{profile.availability[lang]}.</p>
-				<div class="interchange">
-					<p class="interchange-label">
-						<span class="branch" aria-hidden="true" />
-						{t('journey.others')}
-					</p>
-					<div class="projects">
-						{otherProjects.map((p) => <ProjectCard project={p} lang={lang} />)}
-					</div>
-				</div>
-			</div>
-		</li>
-	</ol>
-</section>
-
-<!-- ─── A3 Compétences : le plan du réseau ─── -->
-<section id="competences" class="section skills">
-	<h2 class="section-title"><span class="code">A3</span>{t('nav.skills')}</h2>
-	<p class="section-intro">{t('skills.intro')}</p>
-	<div class="network">
-		{
-			skillGroups.map((group) => (
-				<div class="branch-line">
-					<h3>{group.title[lang]}</h3>
-					<ul>
-						{group.items.map((item) => (
-							<li>{localize(item, lang)}</li>
-						))}
-					</ul>
-				</div>
-			))
-		}
-	</div>
-</section>
+				))
+			}
+		</div>
+	</section>
+</div>
 
 <!-- ─── A4 Contact : le terminus ─── -->
 <section id="contact" class="terminus">
@@ -168,11 +181,63 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 </section>
 
 <style>
+	/* ─── Le monde de la ligne ─── */
+	.line-world {
+		position: relative;
+		/* La ligne descend jusqu'au bandeau du terminus */
+		padding-bottom: clamp(3rem, 7vw, 5rem);
+	}
+	.metro {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		display: none;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+		pointer-events: none;
+	}
+	.has-metro .metro {
+		display: block;
+	}
+	.metro path {
+		fill: none;
+		stroke-width: var(--track);
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.metro-planned {
+		stroke: var(--planned);
+	}
+	.metro-travelled {
+		stroke: var(--line);
+	}
+
 	/* ─── Mise en page générale ─── */
 	.section {
 		max-width: var(--max);
 		margin-inline: auto;
-		padding: clamp(4rem, 9vw, 7rem) var(--gutter) clamp(2rem, 4vw, 3rem);
+		/* À gauche, la place de la ligne qui traverse toute la page */
+		padding: clamp(4rem, 9vw, 7rem) var(--gutter) clamp(2rem, 4vw, 3rem)
+			calc(var(--gutter) + var(--dot) + var(--rail-gap));
+	}
+	/* Chaque section est une grande station sur la ligne */
+	.section .section-title {
+		position: relative;
+	}
+	.section .section-title::before {
+		content: '';
+		position: absolute;
+		z-index: 1;
+		left: calc(-1 * (var(--dot) + var(--rail-gap)));
+		top: 50%;
+		width: var(--dot);
+		height: calc(var(--dot) * 1.5);
+		margin-top: calc(var(--dot) * -0.75);
+		border-radius: var(--dot);
+		background: #fff;
+		border: 6px solid var(--ink);
+		transition: border-color 0.3s var(--ease-out);
 	}
 
 	/* ─── Accueil ─── */
@@ -184,7 +249,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		min-height: calc(100svh - 4.25rem);
 		max-width: var(--max);
 		margin-inline: auto;
-		padding: clamp(2rem, 7vh, 5rem) var(--gutter) clamp(1.5rem, 4vh, 3rem);
+		padding: clamp(2rem, 7vh, 5rem) var(--gutter) clamp(3rem, 6vh, 4rem);
 	}
 	.hero-head {
 		display: grid;
@@ -193,12 +258,12 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		flex: 1;
 		gap: 2rem clamp(2rem, 5vw, 4.5rem);
 	}
-	/* Le panneau de station : le nom en blanc sur la bande bleue */
+	/* Le panneau de station : le métier, puis le nom, en blanc sur la bande bleue */
 	.board {
 		/* Le panneau part du bord gauche de l'écran, comme une bande de quai */
 		--bleed: calc(var(--gutter) + max(0px, (100vw - var(--max)) / 2));
 		margin: 0 0 0 calc(var(--bleed) * -1);
-		padding: 0.32em 0.4em 0.18em calc(var(--bleed) + 0.0em);
+		padding: 0.3em 0.4em 0.18em var(--bleed);
 		border-radius: 0 0.08em 0.08em 0;
 		background: var(--line);
 		color: #fff;
@@ -206,19 +271,21 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		font-weight: 900;
 		line-height: 0.95;
 		letter-spacing: -0.035em;
-		box-shadow: 0 1.5rem 2.5rem -1.5rem rgb(18 48 111 / 0.55);
 	}
-	.role {
-		margin: 0 0 0.5rem;
-		font-size: clamp(1.375rem, 2.4vw, 1.75rem);
-		font-weight: 800;
-		line-height: 1.2;
+	.board-role {
+		display: block;
+		margin-bottom: 0.75rem;
+		color: #dfe6f6;
+		font-size: clamp(1.0625rem, 1.9vw, 1.4375rem);
+		font-weight: 700;
+		line-height: 1.25;
+		letter-spacing: 0;
 	}
 	.tagline {
-		max-width: 38ch;
+		max-width: 36ch;
 		margin: 0 0 1.75rem;
-		color: var(--ink-soft);
-		font-size: 1.1875rem;
+		font-size: clamp(1.1875rem, 1.8vw, 1.375rem);
+		line-height: 1.45;
 	}
 	.hero-actions {
 		display: flex;
@@ -244,7 +311,8 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		border: 3px solid var(--ink);
 	}
 
-	/* La ligne du haut : les grandes époques, jusqu'à « Vous êtes ici » */
+	/* La ligne du haut : les grandes époques, jusqu'à « Vous êtes ici ».
+	   Depuis la reconversion (le code), la ligne passe un cran plus bas. */
 	.hero-line ol {
 		position: relative;
 		display: grid;
@@ -254,16 +322,26 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		padding: 0;
 		list-style: none;
 	}
-	.hero-line ol::before {
+	.hero-line li {
+		--lift: 0px;
+		position: relative;
+	}
+	.hero-line li.is-dev {
+		--lift: 1.75rem;
+	}
+	/* Sans JavaScript, chaque arrêt est relié au suivant par un trait simple */
+	.hero-line li::before {
 		content: '';
 		position: absolute;
-		left: 0;
-		right: calc(100% / 12);
-		top: calc(var(--dot) / 2 - var(--track) / 2);
+		left: calc(var(--dot) / 2);
+		right: calc(var(--dot) / -2);
+		top: calc(var(--lift) + var(--dot) / 2 - var(--track) / 2);
 		height: var(--track);
 		background: var(--line);
-		border-radius: var(--track);
-		transform-origin: left center;
+	}
+	.hero-line li:last-child::before,
+	.has-metro .hero-line li::before {
+		display: none;
 	}
 	.hero-line a {
 		position: relative;
@@ -271,6 +349,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		flex-direction: column;
 		align-items: flex-start;
 		gap: 0.15rem;
+		margin-top: var(--lift);
 		padding-right: 0.75rem;
 		text-decoration: none;
 	}
@@ -332,29 +411,30 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 
 	/* ─── A2 Parcours ─── */
 	.route {
-		--rail-x: calc(var(--dot) / 2);
 		position: relative;
-		margin: 0;
+		/* Les stations se posent sur la ligne, dans la marge de gauche */
+		margin: 0 0 0 calc(-1 * (var(--dot) + var(--rail-gap)));
 		padding: 0;
 		list-style: none;
 	}
-	/* La ligne continue, du premier arrêt au terminus */
+	/* Sans JavaScript, la ligne du parcours est un simple trait vertical */
 	.route::before {
 		content: '';
 		position: absolute;
-		left: calc(var(--rail-x) - var(--track) / 2);
+		left: calc(var(--dot) / 2 - var(--track) / 2);
 		top: calc(var(--dot) / 2);
 		bottom: 0;
 		width: var(--track);
 		background: var(--line);
-		border-radius: var(--track);
-		transform-origin: top center;
+	}
+	.has-metro .route::before {
+		display: none;
 	}
 	.station {
 		position: relative;
 		display: grid;
 		grid-template-columns: var(--dot) minmax(0, 1fr);
-		column-gap: clamp(1.25rem, 3vw, 2.5rem);
+		column-gap: var(--rail-gap);
 		padding-bottom: clamp(3rem, 7vw, 5rem);
 	}
 	.station:last-child {
@@ -368,6 +448,9 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		border-radius: 50%;
 		background: #fff;
 		border: 6px solid var(--ink);
+		transition:
+			border-color 0.3s var(--ease-out),
+			transform 0.3s var(--ease-out);
 	}
 	.station--now .dot {
 		background: var(--now);
@@ -377,7 +460,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		max-width: 68rem;
 	}
 	.period {
-		margin: 0.25rem 0 0.35rem;
+		margin: 0.4rem 0 0.35rem;
 		font-weight: 800;
 		font-size: 0.9375rem;
 		letter-spacing: 0.02em;
@@ -422,29 +505,31 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		background: #fff;
 	}
 
-	/* Les correspondances : les sites réalisés, branchés sur la station */
+	/* Les correspondances : une plaque bleue, reliée à la ligne par un embranchement */
 	.interchange {
 		margin-top: 2rem;
 	}
 	.interchange-label {
 		position: relative;
-		display: flex;
-		align-items: center;
-		gap: 0.6rem;
+		display: inline-block;
 		margin: 0 0 1.25rem;
+		padding: 0.45rem 0.9rem 0.3rem;
+		border-radius: var(--radius);
+		background: var(--line);
+		color: #fff;
 		font-weight: 800;
-		font-size: 0.9375rem;
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
+		font-size: 1rem;
+		line-height: 1.3;
 	}
-	/* Le petit embranchement qui part de la ligne vers les projets */
 	.branch {
 		position: absolute;
-		right: calc(100% + 0.6rem);
-		width: calc(clamp(1.25rem, 3vw, 2.5rem) + var(--dot) / 2 - 0.6rem);
-		height: 5px;
-		background: var(--ink);
-		border-radius: 5px;
+		right: 100%;
+		top: 50%;
+		width: calc(var(--rail-gap) + var(--dot) / 2);
+		height: var(--branch);
+		margin-top: calc(var(--branch) / -2);
+		background: var(--line);
+		transition: background-color 0.3s var(--ease-out);
 	}
 	.projects {
 		display: grid;
@@ -452,74 +537,96 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		gap: 2rem 1.75rem;
 	}
 
-	/* ─── A3 Compétences : chaque famille est une petite ligne ─── */
+	/* ─── A3 Compétences : chaque famille est un embranchement de la ligne ─── */
 	.network {
 		display: grid;
-		gap: 2rem;
+		gap: 1.75rem;
 	}
 	.branch-line {
-		display: grid;
-		grid-template-columns: minmax(9rem, 14rem) minmax(0, 1fr);
-		align-items: start;
-		gap: 0.75rem 2rem;
-		padding-top: 1.5rem;
-		border-top: 2px solid rgb(20 20 20 / 0.12);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		row-gap: 0.75rem;
 	}
+	/* La plaque de la famille, reliée à la grande ligne */
 	.branch-line h3 {
-		margin: 0.2rem 0 0;
-		font-size: 1.25rem;
+		position: relative;
+		flex: none;
+		display: flex;
+		align-items: center;
+		height: 2.25rem;
+		margin: 0;
+		padding: 0.2rem 0.85rem 0;
+		border-radius: var(--radius);
+		background: var(--line);
+		color: #fff;
+		font-size: 1.0625rem;
 		font-weight: 800;
+		white-space: nowrap;
+	}
+	.branch-line h3::before {
+		content: '';
+		position: absolute;
+		right: 100%;
+		top: 50%;
+		width: calc(var(--rail-gap) + var(--dot) / 2);
+		height: var(--branch);
+		margin-top: calc(var(--branch) / -2);
+		background: var(--line);
 	}
 	.branch-line ul {
 		display: flex;
+		flex: 1 1 20rem;
 		flex-wrap: wrap;
-		row-gap: 1.25rem;
+		row-gap: 1rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
+	/* Une compétence = un arrêt, son nom dessous ; la piste est continue sur la rangée */
 	.branch-line li {
 		position: relative;
 		display: flex;
+		flex-direction: column;
 		align-items: center;
-		gap: 0.5rem;
-		padding-right: 2.25rem;
+		gap: 0.4rem;
+		padding: 0.575rem 0.75rem 0;
 		font-weight: 700;
+		font-size: 0.9375rem;
+		line-height: 1.25;
 		white-space: nowrap;
 	}
-	/* Le point de chaque compétence, relié au suivant par un trait de ligne */
 	.branch-line li::before {
 		content: '';
-		flex: none;
+		position: relative;
+		z-index: 1;
 		width: 1.1rem;
 		height: 1.1rem;
 		border-radius: 50%;
 		background: #fff;
 		border: 4px solid var(--ink);
-		position: relative;
-		z-index: 1;
 	}
 	.branch-line li::after {
 		content: '';
 		position: absolute;
-		right: 0.4rem;
-		width: 1.45rem;
-		top: 50%;
-		height: 6px;
-		margin-top: -3px;
-		border-radius: 3px;
+		left: 0;
+		right: 0;
+		top: calc(1.125rem - var(--branch) / 2);
+		height: var(--branch);
 		background: var(--line);
 	}
-	.branch-line li:last-child {
-		padding-right: 0;
+	/* Pas de bout de piste qui pend en début ou en fin de rangée
+	   (row-start et row-end sont posées par le script) */
+	.branch-line li:last-child::after,
+	.branch-line li.row-end::after {
+		right: 50%;
 	}
-	.branch-line li:last-child::after {
-		display: none;
+	.branch-line li.row-start::after {
+		left: 50%;
 	}
 
 	/* ─── A4 Contact : le terminus ─── */
 	.terminus {
-		margin-top: clamp(3rem, 7vw, 5rem);
 		background: var(--line);
 		color: #fff;
 	}
@@ -548,46 +655,25 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		gap: 1rem;
 	}
 
-	/* ─── Le mouvement : la ligne se trace ─── */
+	/* ─── Le mouvement ─── */
 	@media (prefers-reduced-motion: no-preference) {
-		.hero-line ol::before {
-			animation: draw-x 1.4s var(--ease-out) 0.2s both;
-		}
 		.hero-line li {
 			animation: stop-in 0.6s var(--ease-out) both;
-			animation-delay: calc(0.25s + var(--i, 0) * 0.12s);
-		}
-		/* La grande ligne suit le visiteur : sa pointe reste au milieu de l'écran.
-		   --progress est mis à jour par le petit script en bas de ce fichier ;
-		   sans JavaScript, la ligne reste entièrement tracée. */
-		.route.is-tracking::before {
-			transform: scaleY(var(--progress, 1));
-		}
-	}
-	@keyframes draw-x {
-		from {
-			transform: scaleX(0);
-		}
-	}
-	.station .dot {
-		transition:
-			background-color 0.3s var(--ease-out),
-			transform 0.3s var(--ease-out);
-	}
-	/* Une station que la ligne n'a pas encore atteinte reste en attente */
-	.route.is-tracking .station:not(.is-reached) .dot {
-		border-color: #9aa39d;
-	}
-	@keyframes draw-y {
-		from {
-			transform: scaleY(0.04);
+			animation-delay: calc(0.2s + var(--i, 0) * 0.1s);
 		}
 	}
 	@keyframes stop-in {
 		from {
-			opacity: 0;
-			transform: translateY(0.5rem);
+			transform: translateY(0.4rem);
 		}
+	}
+	/* Une station que la ligne n'a pas encore atteinte reste en attente */
+	.is-tracking .dot:not(.is-reached),
+	.is-tracking .section-title:not(.is-reached)::before {
+		border-color: #8f9893;
+	}
+	.is-tracking .station:not(.is-reached) .branch {
+		background: var(--planned);
 	}
 
 	/* ─── Petits écrans ─── */
@@ -601,19 +687,21 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		.hero {
 			min-height: auto;
 		}
-		/* La ligne du haut devient verticale */
+		/* La ligne du haut devient verticale, et toute la ligne est droite */
 		.hero-line ol {
 			grid-auto-flow: row;
 			gap: 0.9rem;
 		}
-		.hero-line ol::before {
+		.hero-line li.is-dev {
+			--lift: 0px;
+		}
+		.hero-line li::before {
 			left: calc(var(--dot) / 2 - var(--track) / 2);
 			right: auto;
-			top: calc(var(--dot) / 2);
-			bottom: calc(var(--dot) / 2);
+			top: 50%;
+			bottom: calc(-50% - 0.9rem);
 			width: var(--track);
 			height: auto;
-			transform-origin: top center;
 		}
 		.hero-line a {
 			display: grid;
@@ -625,47 +713,153 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			grid-row: span 2;
 			margin: 0;
 		}
-		.branch-line {
-			grid-template-columns: 1fr;
-		}
-		@media (prefers-reduced-motion: no-preference) {
-			.hero-line ol::before {
-				animation-name: draw-y;
-			}
-		}
 	}
 </style>
 
 <script>
-	// La grande ligne du parcours se trace au fil du défilement :
-	// sa pointe suit le milieu de l'écran, et chaque station atteinte s'allume.
-	const route = document.querySelector<HTMLElement>('.route');
-	const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+	// La ligne est tracée en SVG à partir de la position réelle des stations :
+	// on mesure la page, on relie les points avec des coudes à 45°, puis on
+	// fait avancer le trait bleu au fil du défilement (le gris = pas encore parcouru).
+	type Point = [number, number];
 
-	if (route && !calm.matches) {
-		const stationsEls = [...route.querySelectorAll<HTMLElement>('.station')];
-		let ticking = false;
+	const world = document.querySelector<HTMLElement>('.line-world');
+	const svg = world?.querySelector<SVGSVGElement>('svg.metro');
+	const route = world?.querySelector<HTMLElement>('.route');
+	const heroOl = world?.querySelector<HTMLElement>('.hero-line ol');
 
-		const update = () => {
-			ticking = false;
-			const box = route.getBoundingClientRect();
-			const tip = window.innerHeight * 0.55 - box.top; // position de la pointe dans la ligne
-			const progress = Math.min(1, Math.max(0.02, tip / box.height));
-			route.style.setProperty('--progress', progress.toFixed(4));
-			for (const el of stationsEls) {
-				el.classList.toggle('is-reached', el.offsetTop <= tip);
+	if (world && svg && route && heroOl) {
+		const planned = svg.querySelector<SVGPathElement>('.metro-planned')!;
+		const travelled = svg.querySelector<SVGPathElement>('.metro-travelled')!;
+		const stops = [...heroOl.querySelectorAll<HTMLElement>('.stop')];
+		const hereLabels = [...heroOl.querySelectorAll<HTMLElement>('.here .stop-name, .here .stop-period')];
+		const firstDot = route.querySelector<HTMLElement>('.dot')!;
+		const stationEls = [...route.querySelectorAll<HTMLElement>('.station')];
+		const titles = [...world.querySelectorAll<HTMLElement>('.section .section-title')];
+		const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+		let fixedLength = 0; // la partie du haut, toujours tracée
+		let railTop = 0; // là où commence la grande descente
+		let total = 0;
+		let origin = world.getBoundingClientRect();
+
+		const centre = (el: Element): Point => {
+			const r = el.getBoundingClientRect();
+			return [r.left + r.width / 2 - origin.left, r.top + r.height / 2 - origin.top];
+		};
+		const lengthOf = (pts: Point[]) =>
+			pts.reduce((sum, p, i) => (i ? sum + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0), 0);
+
+		const draw = () => {
+			origin = world.getBoundingClientRect();
+			const w = world.clientWidth;
+			const h = world.clientHeight;
+			svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+			const pts = stops.map(centre);
+			const railX = centre(firstDot)[0];
+			const horizontal = Math.abs(pts[pts.length - 1][0] - pts[0][0]) > 8;
+			const path: Point[] = [pts[0]];
+
+			for (let i = 1; i < pts.length; i++) {
+				const [x0, y0] = pts[i - 1];
+				const [x1, y1] = pts[i];
+				// Changement de niveau : un coude à 45°, juste avant l'arrêt suivant,
+				// pour que la ligne ne passe pas sur le nom de l'arrêt précédent
+				if (horizontal && Math.abs(y1 - y0) > 1) {
+					const end = x1 - stops[i].offsetWidth / 2 - 6;
+					path.push([end - Math.abs(y1 - y0), y0], [end, y1]);
+				}
+				path.push([x1, y1]);
+			}
+
+			if (horizontal) {
+				// Après « Vous êtes ici » : demi-tour sous les arrêts, puis descente
+				const [, ly] = path[path.length - 1];
+				const ol = heroOl.getBoundingClientRect();
+				const labelsRight = Math.max(...hereLabels.map((el) => el.getBoundingClientRect().right));
+				const c = 24; // taille des coudes
+				const xR = Math.min(ol.right, labelsRight + 28) - origin.left;
+				const yB = ol.bottom - origin.top + 28;
+				path.push(
+					[xR - c, ly],
+					[xR, ly + c],
+					[xR, yB - c],
+					[xR - c, yB],
+					[railX + c, yB],
+					[railX, yB + c],
+				);
+			}
+
+			fixedLength = lengthOf(path);
+			railTop = path[path.length - 1][1];
+			path.push([railX, h]);
+			total = lengthOf(path);
+
+			const d = 'M' + path.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L');
+			planned.setAttribute('d', d);
+			travelled.setAttribute('d', d);
+			travelled.style.strokeDasharray = `${total} ${total}`;
+			follow();
+		};
+
+		// La pointe bleue suit le visiteur, un peu au-dessus du milieu de l'écran
+		const follow = () => {
+			origin = world.getBoundingClientRect();
+			const tracking = !calm.matches;
+			world.classList.toggle('is-tracking', tracking);
+			const tip = tracking ? window.innerHeight * 0.6 - origin.top : Infinity;
+			const drawn = Math.min(total, fixedLength + Math.max(0, tip - railTop));
+			travelled.style.strokeDashoffset = String(total - drawn);
+
+			for (const station of stationEls) {
+				const dot = station.querySelector('.dot')!;
+				const reached = centre(dot)[1] <= tip;
+				station.classList.toggle('is-reached', reached);
+				dot.classList.toggle('is-reached', reached);
+			}
+			for (const title of titles) {
+				title.classList.toggle('is-reached', centre(title)[1] <= tip);
 			}
 		};
-		const onScroll = () => {
-			if (!ticking) {
-				ticking = true;
-				requestAnimationFrame(update);
+
+		// Compétences : repérer le début et la fin de chaque rangée,
+		// pour que la piste ne dépasse jamais du premier ou du dernier arrêt
+		const markRows = () => {
+			for (const line of world.querySelectorAll<HTMLElement>('.branch-line')) {
+				const plaque = line.querySelector('h3')!.getBoundingClientRect();
+				const items = [...line.querySelectorAll<HTMLElement>('li')];
+				const tops = items.map((li) => Math.round(li.getBoundingClientRect().top));
+				items.forEach((li, i) => {
+					const start = i === 0 ? tops[0] > plaque.top + 4 : tops[i] > tops[i - 1] + 2;
+					const end = i === items.length - 1 || tops[i + 1] > tops[i] + 2;
+					li.classList.toggle('row-start', start);
+					li.classList.toggle('row-end', end);
+				});
 			}
 		};
 
-		route.classList.add('is-tracking');
-		update();
-		window.addEventListener('scroll', onScroll, { passive: true });
-		window.addEventListener('resize', onScroll);
+		let queued = false;
+		const schedule = (full: boolean) => {
+			if (queued && !full) return;
+			queued = true;
+			requestAnimationFrame(() => {
+				queued = false;
+				if (full) {
+					markRows();
+					draw();
+				} else {
+					follow();
+				}
+			});
+		};
+
+		world.classList.add('has-metro');
+		markRows();
+		draw();
+		window.addEventListener('scroll', () => schedule(false), { passive: true });
+		new ResizeObserver(() => schedule(true)).observe(world);
+		heroOl.addEventListener('animationend', () => schedule(true));
+		document.fonts?.ready.then(() => schedule(true));
+		calm.addEventListener('change', () => schedule(true));
 	}
 </script>

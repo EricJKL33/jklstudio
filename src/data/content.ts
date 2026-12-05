@@ -353,6 +353,7 @@ export const stations: Station[] = [
 	},
 	{
 		id: 'newp',
+		hero: { fr: 'Agence Newp', en: 'Newp agency', es: 'Agencia Newp' },
 		dev: true,
 		period: { fr: '2024 – 2025', en: '2024 – 2025', es: '2024 – 2025' },
 		title: { fr: 'Développeur web', en: 'Web developer', es: 'Desarrollador web' },

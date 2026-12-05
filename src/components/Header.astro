@@ -64,14 +64,8 @@ const sections = [
 		align-items: center;
 		gap: 1rem 2rem;
 		padding: 0.75rem var(--gutter);
-		background: rgb(242 244 241 / 0.94);
+		background: var(--paper);
 		border-bottom: 3px solid var(--ink);
-	}
-	@supports (backdrop-filter: blur(1px)) {
-		.site-header {
-			background: rgb(242 244 241 / 0.82);
-			backdrop-filter: blur(10px) saturate(1.2);
-		}
 	}
 	.brand {
 		flex: none;
@@ -133,22 +127,25 @@ const sections = [
 		color: #fff;
 	}
 
-	/* Sur petit écran : le menu passe sous le nom et défile horizontalement */
+	/* Sur petit écran : le menu passe sous le nom, et ses entrées
+	   reviennent à la ligne pour que les quatre restent visibles */
 	@media (max-width: 52rem) {
 		.site-header {
 			flex-wrap: wrap;
-			padding-block: 0.6rem 0;
+			padding-block: 0.6rem 0.35rem;
+			row-gap: 0.35rem;
 		}
 		nav {
 			order: 3;
 			flex-basis: 100%;
-			overflow-x: auto;
-			scrollbar-width: none;
-			margin-inline: calc(var(--gutter) * -1);
-			padding-inline: var(--gutter);
 		}
 		nav ul {
-			gap: 1.25rem;
+			flex-wrap: wrap;
+			gap: 0 1.1rem;
+		}
+		nav a {
+			padding-block: 0.3rem;
+			font-size: 0.9375rem;
 		}
 		.langs {
 			margin-left: auto;
