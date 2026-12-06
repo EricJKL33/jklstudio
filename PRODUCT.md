@@ -33,7 +33,7 @@ Visitors come from LinkedIn, job applications and GitHub (EricJKL33). The site i
 - All copy lives in `src/data/content.ts` (FR + EN + ES); UI strings in `src/i18n/ui.ts`.
 - Personal data: no postal address, phone number or e-mail address on the site. The source CVs are used for content only and are never copied into the repository.
 - Project screenshots in `src/assets/projects/`, optimised by Astro `<Image>`.
-- Contact today: LinkedIn and GitHub links. A contact form is planned; it must not expose API keys in client code.
+- Contact: a form in the terminus band (Netlify Forms, no API key; messages are emailed to Eric by Netlify), plus LinkedIn and GitHub links.
 - Skills are shown as a categorised list, never as percentage bars (decided with Eric).
 
 ## Brand Commitments

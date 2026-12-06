@@ -42,12 +42,19 @@ src/
     Header.astro          en-tête et sélecteur de langue
     Footer.astro          pied de page
     ProjectCard.astro     carte d'un projet livré (correspondance sur la ligne)
+    ContactForm.astro     formulaire de contact (Netlify Forms, aucune clé)
+    SimplePage.astro      page courte : « message envoyé », 404
   pages/
     index.astro           version française (/)
     en/index.astro        version anglaise (/en/)
     es/index.astro        version espagnole (/es/)
-  assets/projects/        captures des projets, optimisées par <Image> d'Astro
-public/                   fichiers servis tels quels : favicon, polices, robots.txt
+    merci.astro, en/thanks.astro, es/gracias.astro   après l'envoi du formulaire sans JavaScript
+    404.astro             page introuvable
+  assets/                 logo, portrait, fond tressé, captures des projets (optimisés par Astro)
+public/                   fichiers servis tels quels : favicon, icône iPhone, image de partage, polices, robots.txt
+netlify.toml              configuration de l'hébergement Netlify (build, en-têtes, redirection www)
+DEPLOIEMENT.md            la mise en ligne pas à pas
+DECISIONS.md              journal des décisions et liste des idées « plus tard »
 ```
 
 Règle pratique : un texte à modifier se change dans `src/data/content.ts` ou `src/i18n/ui.ts`, jamais en dur dans un composant, et **toujours dans les trois langues**.
@@ -57,7 +64,9 @@ Règle pratique : un texte à modifier se change dans `src/data/content.ts` ou `
 - **Claude écrit le code lui-même** et explique brièvement en français, à chaque étape, ce qu'il fait et pourquoi. Eric est développeur web junior et veut apprendre : ne pas lui faire taper le code ligne par ligne.
 - **Quand un besoin est flou**, poser la question avec un outil de question à choix (AskUserQuestion ou carte de décision) plutôt que deviner.
 - **Aucune donnée personnelle dans le site ni dans le dépôt** : pas d'adresse postale, de numéro de téléphone ni d'adresse e-mail. Les CV sources servent au contenu, ils ne sont jamais copiés dans le dépôt.
-- **Aucun secret dans le code envoyé au navigateur** : le futur formulaire de contact ne doit exposer aucune clé d'API. Les secrets vont dans `.env` (ignoré par git).
+- **Aucun secret dans le code envoyé au navigateur** : le formulaire de contact passe par Netlify Forms, sans clé d'API. Si un secret devient un jour nécessaire, il va dans `.env` (ignoré par git) ou dans les variables d'environnement de Netlify.
+- **Garder Eric concentré** : une tâche par session. Une nouvelle idée en cours de route n'est jamais jetée : la noter dans la liste « plus tard » de DECISIONS.md, proposer d'en faire un sujet à part, puis revenir à la tâche en cours.
+- **Noter chaque décision** importante (et chaque idée écartée) dans DECISIONS.md.
 - **Ne rien inventer** : pas de témoignages, logos clients, chiffres ou années d'expérience qui ne figurent pas dans PRODUCT.md.
 - Compétences présentées en liste par catégories, **jamais en barres de pourcentage**.
 - Le style suit DESIGN.md ; le skill `impeccable` sert pour le travail de design.
@@ -65,6 +74,6 @@ Règle pratique : un texte à modifier se change dans `src/data/content.ts` ou `
 
 ## Étapes prévues
 
-1. Formulaire de contact, sans clé exposée côté navigateur.
-2. Mise en ligne sur jklstudio.cloud.
-3. Logo JKL (`src/assets/jkl-logo.svg`, dans l'en-tête) et photo (`src/assets/portrait.jpg`) : faits.
+1. Fait : structure, trois langues, hero animé, logo, photo, formulaire de contact, image de partage, config Netlify.
+2. Mise en ligne sur jklstudio.cloud : suivre DEPLOIEMENT.md (compte Netlify et DNS à faire par Eric).
+3. Janvier : CV PDF aligné sur le site, LinkedIn en trois langues.

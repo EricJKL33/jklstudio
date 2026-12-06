@@ -1,0 +1,36 @@
+# Journal des décisions
+
+Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
+
+## Nuit du 6 au 7 décembre 2026 (travail en autonomie)
+
+### Décisions
+
+- **Hébergement : Netlify (offre gratuite).** Pourquoi : il construit le site Astro tout seul à chaque `git push`, le HTTPS est gratuit, et il fournit le formulaire de contact sans serveur ni clé. Écarté : Cloudflare Pages (bande passante illimitée, mais le formulaire aurait demandé un deuxième service d'e-mail et une clé secrète à configurer) et GitHub Pages (pas de formulaire).
+- **Formulaire de contact : Netlify Forms.** Pourquoi : aucune clé d'API, ni dans le code ni ailleurs. Netlify enregistre les messages et les envoie par e-mail à Eric. Écarté : Formspree et Web3Forms (un deuxième compte à créer, et un identifiant visible dans le code).
+- **Formulaire accessible et robuste.** Il fonctionne sans JavaScript (il mène alors à une page « merci ») et avec JavaScript (envoi sans recharger, message lu par les lecteurs d'écran). Champs : nom, e-mail, sujet (un poste, un projet, autre chose), message. Un champ piège invisible arrête les robots.
+- **LinkedIn reste visible à côté du formulaire.** Les recruteurs y sont habitués. Le bouton LinkedIn passe en contour blanc, et le formulaire porte l'action principale en rouge.
+- **Pages « merci » (`/merci/`, `/en/thanks/`, `/es/gracias/`) et page 404**, exclues de Google (`noindex`) et du plan du site.
+- **Compétences réordonnées** : d'abord « Technique de terrain » et « IA », puis le web, puis une nouvelle ligne « Transmettre » (pédagogie, formation de moniteurs, relation client). Pourquoi : suivre le positionnement factotum et ne pas réduire le profil au développement web. Rien n'a été inventé : tout vient du parcours déjà présent sur le site.
+- **Typographie française** : espaces insécables avant « : ? ! » dans tous les textes français, pour éviter qu'un signe se retrouve seul en début de ligne. En anglais et en espagnol, les deux-points sont collés au mot, comme il se doit.
+- **Image d'aperçu de partage** (`public/og-image.jpg`, 1200 × 630) : nom, rôle, photo, logo et domaine. C'est elle qui s'affiche quand le lien est partagé sur LinkedIn ou WhatsApp.
+- **Icône pour iPhone** (`public/apple-touch-icon.png`) à partir du logo JKL.
+- **Accessibilité** : le contour de focus (navigation au clavier) passe en jaune sur les fonds bleu et noir, où le bleu habituel était invisible. Les contrastes des textes ont été vérifiés (tous au-dessus de 4,5:1).
+- **En-têtes de sécurité et de cache** dans `netlify.toml`, et redirection de `www.jklstudio.cloud` vers `jklstudio.cloud`.
+- **README** réécrit en français pour le dépôt public.
+
+### Idées mises de côté (liste « plus tard »)
+
+- **Un espace créatif** (musique, photos de voyage, ambiance sonore) : déjà noté dans `idee-espace-creatif.md`, à traiter après la mise en ligne.
+- **Un CV en PDF téléchargeable**, aligné sur le site : prévu en janvier dans le plan.
+- **Masquer le menu en défilant sur mobile** : l'en-tête prend un peu de place sur petit écran. À regarder si ça gêne en vrai.
+- **Mesure d'audience respectueuse** (Plausible ou Netlify Analytics) : pas indispensable pour l'instant, et les offres gratuites sont limitées.
+- **Un titre et une description de page par langue mieux ciblés** une fois les postes visés choisis (janvier).
+
+## Avant le 6 décembre
+
+- Astro sans React, CSS simple, trois langues (FR par défaut, EN, ES).
+- Design « La ligne » : le CV dessiné comme une ligne de métro (voir `DESIGN.md`).
+- Positionnement « factotum technique » plutôt que « développeur full-stack ».
+- Logo : le logo JKL d'origine redessiné en SVG. Pistes de nouveaux logos écartées par Eric, et pas de métro dans le logo.
+- Dépôt GitHub public `EricJKL33/jklstudio`, avec l'adresse e-mail anonyme de GitHub dans l'historique.

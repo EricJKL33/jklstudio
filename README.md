@@ -1,43 +1,30 @@
-# Astro Starter Kit: Minimal
+# JKL Studio · Eric Gicquel
 
-```sh
-npm create astro@latest -- --template minimal
+Mon portfolio-CV en ligne, en français, anglais et espagnol : **https://jklstudio.cloud**
+
+Mon parcours est dessiné comme une ligne de métro : chaque métier est une station, les sites que j'ai réalisés sont des correspondances, et les compétences sont des embranchements.
+
+## Technique
+
+- [Astro](https://astro.build), site statique, sans framework d'interface
+- CSS écrit à la main, animations en CSS et un peu de JavaScript (désactivées si l'appareil demande moins de mouvement)
+- Trois langues avec l'i18n d'Astro
+- Formulaire de contact avec Netlify Forms (aucune clé d'API)
+- Hébergement Netlify
+
+## Lancer le projet
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # construit le site dans dist/
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Documents
 
-## 🚀 Project Structure
+- `PRODUCT.md` : à qui s'adresse le site et ce qu'il doit faire
+- `DESIGN.md` : le système visuel « La ligne »
+- `DEPLOIEMENT.md` : la mise en ligne pas à pas
+- `DECISIONS.md` : les choix faits et les idées mises de côté
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Construit avec l'aide de Claude Code.
