@@ -245,6 +245,12 @@ The h1: a line-blue band bleeding from the screen edge, the role in pale blue ab
 ### Terminus Band
 Full-bleed line-blue band closing the page, where the line ends. White station code (inverted), large headline, pale text, red primary and white ghost buttons.
 
+### Contact Form
+Sits on the terminus band, to the right of the headline (stacked below it under 60rem). No card: white fields directly on line blue, with a 3px line-blue-deep border and the plaque radius, labels in white 700 above each field. Focus on fields and buttons is a 3px platform-yellow outline (the usual line-blue outline would vanish on blue). The submit is the red primary pill; LinkedIn and GitHub become white ghost pills beside the headline. Status messages: platform-yellow plaque with ink text for success, white plaque with signal-red-deep text for errors, announced through `role="status"`.
+
+### Short Pages
+"Message sent" and 404 reuse the terminus band full height: a yellow "now" station dot, a large white headline, pale text, a red pill back to the home page.
+
 ## Do's and Don'ts
 
 ### Do:
