@@ -65,4 +65,4 @@ Règle pratique : un texte à modifier se change dans `src/data/content.ts` ou `
 
 1. Formulaire de contact, sans clé exposée côté navigateur.
 2. Mise en ligne sur jklstudio.cloud.
-3. Intégrer le logo JKL (fichier `JKL-logo.png` de l'ancien dépôt EricJKL33/PortfolioJKL). La photo est faite (`src/assets/portrait.jpg`).
+3. Logo JKL (`src/assets/jkl-logo.png`, dans l'en-tête) et photo (`src/assets/portrait.jpg`) : faits.

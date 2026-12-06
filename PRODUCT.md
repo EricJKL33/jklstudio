@@ -46,7 +46,7 @@ Visitors come from LinkedIn, job applications and GitHub (EricJKL33). The site i
 - Five shipped projects with screenshots and live URLs: Wisp Campus, uMEn mutuelles, Ecoccinelle (built at Newp), RoHi Psychology, Mystic Trips (24 h hackathon).
 - Experience, told as eight stations: sound engineering and music (2010–2012), Peru and Colombia (2013–2014), Bristol (2015–2018), sailing instructor and electrician (2018–2023), Wild Code School (2023–2024), DSIN Gironde internship (2023–2024), Newp web agency (2024–2025), Energia (2025).
 - Portrait photo: `src/assets/portrait.jpg` (from the old repo). Hero background: the woven pattern `Home.jpg` from the old repo.
-- To be supplied by Eric: the JKL logo.
+- JKL logo: `src/assets/jkl-logo.png`, shown in the header.
 - Absent, never fabricate: testimonials, client logos, metrics, years of experience beyond the above.
 
 ## Product Principles
