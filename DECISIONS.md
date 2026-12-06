@@ -2,6 +2,20 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+## Nuit du 6 au 7 décembre 2026, suite (CV et LinkedIn)
+
+### Décisions
+
+- **CV d'une page en FR, EN et ES**, fabriqué à partir des textes du site (`src/data/content.ts`) : mêmes couleurs, même police, petite ligne de métro pour le parcours. Les descriptions sont raccourcies pour tenir sur une page ; le site garde les versions longues.
+- **CV et brouillons LinkedIn rangés hors du dépôt**, dans `DevIA/documents-carriere/` : le dépôt est public, et ces documents n'ont pas à y être tant qu'Eric ne les a pas validés. Ils ne contiennent ni e-mail ni téléphone.
+- **Brouillons LinkedIn** : deux titres au choix par langue, avec des mots-clés que les recruteurs cherchent vraiment (technicien polyvalent, support, IA, web) en plus de « factotum », qui est peu recherché.
+- **Titre anglais de la ligne « Transmettre »** : « Sharing knowledge », pour éviter le doublon avec la compétence « Teaching ».
+- **Données structurées** : ajout de la description et de l'image de partage dans la fiche « Person » lue par Google.
+
+### Idées mises de côté (liste « plus tard »)
+
+- **Un bouton « Télécharger mon CV » sur le site** : utile aux recruteurs, mais cela publie le PDF. À décider par Eric après relecture du CV.
+
 ## Nuit du 6 au 7 décembre 2026 (travail en autonomie)
 
 ### Décisions

@@ -36,6 +36,8 @@ const personSchema = {
 	'@type': 'Person',
 	name: profile.name,
 	jobTitle: profile.role[lang],
+	description: t('site.description'),
+	image: new URL('/og-image.jpg', Astro.site).href,
 	url: new URL(homeUrl(lang), Astro.site).href,
 	sameAs: [profile.links.github, profile.links.linkedin],
 	knowsLanguage: ['fr', 'en', 'es'],
