@@ -1,7 +1,7 @@
 ---
 // En-tête : panneau au nom d'Eric, menu avec les codes de station, choix de la langue.
 import { Image } from 'astro:assets';
-import logo from '../assets/jkl-logo.png';
+import logo from '../assets/jkl-logo.svg';
 import { homeUrl, languages, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -24,7 +24,7 @@ const sections = [
 <header class="site-header">
 	<a class="brand-link" href={home}>
 		<!-- Le logo JKL (la marque perso d'Eric), puis le panneau à son nom -->
-		<Image class="logo" src={logo} alt="" width={44} height={42} />
+		<Image class="logo" src={logo} alt="" width={44} height={44} />
 		<span class="brand">Eric Gicquel</span>
 	</a>
 	<nav aria-label={t('nav.label')}>
