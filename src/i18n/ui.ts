@@ -16,7 +16,7 @@ export const ui = {
 	fr: {
 		'site.title': 'Eric Gicquel, factotum technique',
 		'site.description':
-			'Le parcours d’Eric Gicquel, factotum technique : musique, voile, électricité, développement web et IA. Un profil qui apprend vite et s’adapte.',
+			'Le parcours d’Eric Gicquel, factotum technique : musique, voile, électricité, développement web et IA. Un profil qui apprend vite et s’adapte.',
 		'nav.label': 'Navigation principale',
 		'nav.about': 'Présentation',
 		'nav.journey': 'Parcours',
@@ -30,16 +30,16 @@ export const ui = {
 		'hero.lineLabel': 'Mon parcours en un coup d’œil',
 		'journey.intro':
 			'Chaque station est une étape de mon parcours. Les correspondances sont les sites que j’y ai réalisés.',
-		'journey.takeaway': 'Ce que j’en garde',
-		'journey.interchange': 'Correspondance : sites réalisés ici',
-		'journey.others': 'Correspondance : autres réalisations',
+		'journey.takeaway': 'Ce que j’en garde :',
+		'journey.interchange': 'Correspondance : sites réalisés ici',
+		'journey.others': 'Correspondance : autres réalisations',
 		'journey.now': 'Aujourd’hui',
 		'projects.visit': 'Voir le site',
 		'projects.newTab': '(nouvel onglet)',
-		'skills.intro': 'Le plan du réseau : tout ce que j’ai appris, ligne par ligne.',
-		'contact.title': 'Terminus : on se parle ?',
+		'skills.intro': 'Le plan du réseau : tout ce que j’ai appris, ligne par ligne.',
+		'contact.title': 'Terminus : on se parle ?',
 		'contact.text':
-			'Un poste à pourvoir, un projet de site ou simplement une question : laissez-moi un message ici, je réponds rapidement. Vous pouvez aussi m’écrire sur LinkedIn.',
+			'Un poste à pourvoir, un projet de site ou simplement une question : laissez-moi un message ici, je réponds rapidement. Vous pouvez aussi m’écrire sur LinkedIn.',
 		'contact.linkedin': 'M’écrire sur LinkedIn',
 		'contact.github': 'Voir mon GitHub',
 		'form.name': 'Votre nom',
@@ -78,7 +78,7 @@ export const ui = {
 		'hero.lineLabel': 'My journey at a glance',
 		'journey.intro':
 			'Each station is a step in my journey. The interchanges are the websites I built there.',
-		'journey.takeaway': 'What I kept',
+		'journey.takeaway': 'What I kept:',
 		'journey.interchange': 'Interchange: sites built here',
 		'journey.others': 'Interchange: other work',
 		'journey.now': 'Today',
@@ -126,7 +126,7 @@ export const ui = {
 		'hero.lineLabel': 'Mi recorrido de un vistazo',
 		'journey.intro':
 			'Cada estación es una etapa de mi recorrido. Los transbordos son las webs que hice allí.',
-		'journey.takeaway': 'Lo que me llevo',
+		'journey.takeaway': 'Lo que me llevo:',
 		'journey.interchange': 'Transbordo: webs hechas aquí',
 		'journey.others': 'Transbordo: otros trabajos',
 		'journey.now': 'Hoy',

@@ -39,7 +39,7 @@ export const profile = {
 		{ fr: 'Développeur web', en: 'Web developer', es: 'Desarrollador web' },
 	] satisfies Localized[],
 	tagline: {
-		fr: 'J’ai changé souvent de métier, et à chaque fois j’ai appris vite. Le fil rouge : la technique, et l’envie de comprendre comment ça marche.',
+		fr: 'J’ai changé souvent de métier, et à chaque fois j’ai appris vite. Le fil rouge : la technique, et l’envie de comprendre comment ça marche.',
 		en: 'I have changed trades many times, and each time I learned fast. The common thread: technology, and wanting to understand how things work.',
 		es: 'He cambiado de oficio muchas veces, y cada vez aprendí rápido. El hilo conductor: la técnica y las ganas de entender cómo funcionan las cosas.',
 	} satisfies Localized,
@@ -50,9 +50,9 @@ export const profile = {
 	} satisfies Localized,
 	bio: {
 		fr: [
-			'Musicien et technicien son, volontaire en Amérique latine, téléconseiller à Bristol, moniteur de voile, électricien, développeur web : je m’adapte, j’apprends, et je repars.',
-			'Ce qui revient toujours, c’est la technique : régler une console, câbler un tableau, diagnostiquer une panne, livrer un site. Chaque métier m’a laissé quelque chose : l’oreille du détail, le sens du service, la sécurité, le diagnostic.',
-			'En 2023, je me suis formé au développement web à la Wild Code School, puis j’ai livré de vrais sites clients en agence. Aujourd’hui, j’ajoute une corde à mon arc : travailler avec l’IA pour apprendre et construire plus vite. Ce site en est un exemple.',
+			'Musicien et technicien son, volontaire en Amérique latine, téléconseiller à Bristol, moniteur de voile, électricien, développeur web : je m’adapte, j’apprends, et je repars.',
+			'Ce qui revient toujours, c’est la technique : régler une console, câbler un tableau, diagnostiquer une panne, livrer un site. Chaque métier m’a laissé quelque chose : l’oreille du détail, le sens du service, la sécurité, le diagnostic.',
+			'En 2023, je me suis formé au développement web à la Wild Code School, puis j’ai livré de vrais sites clients en agence. Aujourd’hui, j’ajoute une corde à mon arc : travailler avec l’IA pour apprendre et construire plus vite. Ce site en est un exemple.',
 			'Je parle français, anglais et espagnol, et je cherche à continuer en France ou en Espagne.',
 		],
 		en: [
@@ -218,12 +218,12 @@ export const stations: Station[] = [
 			es: 'CIAM e IREM, Burdeos',
 		},
 		description: {
-			fr: 'Après un bac pro en électrotechnique, formation de musicien professionnel et de technicien son : enregistrement en studio et sonorisation de concerts. Guitariste dans un groupe de jazz-funk, pianiste et compositeur.',
+			fr: 'Après un bac pro en électrotechnique, formation de musicien professionnel et de technicien son : enregistrement en studio et sonorisation de concerts. Guitariste dans un groupe de jazz-funk, pianiste et compositeur.',
 			en: 'After a vocational diploma in electrical engineering, I trained as a professional musician and sound technician: studio recording and live concert sound. Guitarist in a jazz-funk band, pianist and composer.',
 			es: 'Tras un bachillerato profesional en electrotecnia, me formé como músico profesional y técnico de sonido: grabación en estudio y sonorización de conciertos. Guitarrista en un grupo de jazz-funk, pianista y compositor.',
 		},
 		takeaway: {
-			fr: 'L’oreille du détail et la patience du mixage : on règle, on écoute, on recommence.',
+			fr: 'L’oreille du détail et la patience du mixage : on règle, on écoute, on recommence.',
 			en: 'An ear for detail and the patience of mixing: adjust, listen, start again.',
 			es: 'El oído para el detalle y la paciencia de la mezcla: ajustar, escuchar, volver a empezar.',
 		},
@@ -249,7 +249,7 @@ export const stations: Station[] = [
 			es: 'Perú y Colombia',
 		},
 		description: {
-			fr: 'Près d’un an de volontariat : travaux agricoles dans une ferme près de Nazca, au Pérou, puis un chantier de construction de maison à Palomino, en Colombie.',
+			fr: 'Près d’un an de volontariat : travaux agricoles dans une ferme près de Nazca, au Pérou, puis un chantier de construction de maison à Palomino, en Colombie.',
 			en: 'Almost a year of volunteering: farm work near Nazca, Peru, then a house-building site in Palomino, Colombia.',
 			es: 'Casi un año de voluntariado: trabajo en una granja cerca de Nazca, en Perú, y después en la obra de una casa en Palomino, Colombia.',
 		},
@@ -276,7 +276,7 @@ export const stations: Station[] = [
 			es: 'Bristol, Reino Unido',
 		},
 		description: {
-			fr: 'Trois ans en Angleterre : la vente et le service en restauration, puis téléconseiller chez Teleperformance pour le site e-commerce de Marks & Spencer, à traiter les demandes et les tickets clients par téléphone et e-mail. En parallèle, technicien bénévole à Ujima Radio.',
+			fr: 'Trois ans en Angleterre : la vente et le service en restauration, puis téléconseiller chez Teleperformance pour le site e-commerce de Marks & Spencer, à traiter les demandes et les tickets clients par téléphone et e-mail. En parallèle, technicien bénévole à Ujima Radio.',
 			en: 'Three years in England: sales and food service, then customer advisor at Teleperformance for the Marks & Spencer online store, handling customer requests and tickets by phone and email. Alongside, volunteer technician at Ujima Radio.',
 			es: 'Tres años en Inglaterra: venta y hostelería, y después teleoperador en Teleperformance para la tienda online de Marks & Spencer, gestionando solicitudes y tickets de clientes por teléfono y correo. En paralelo, técnico voluntario en Ujima Radio.',
 		},
@@ -307,12 +307,12 @@ export const stations: Station[] = [
 			es: 'Hourtin y Burdeos',
 		},
 		description: {
-			fr: 'Diplômé du BPJEPS Voile, j’ai enseigné la voile légère à des groupes de tous âges et formé des moniteurs, comme formateur régional FFV. L’hiver, missions d’électricien en intérim pour INEO, Eiffage, SPIE ou ERS : câblage, installation et dépannage.',
+			fr: 'Diplômé du BPJEPS Voile, j’ai enseigné la voile légère à des groupes de tous âges et formé des moniteurs, comme formateur régional FFV. L’hiver, missions d’électricien en intérim pour INEO, Eiffage, SPIE ou ERS : câblage, installation et dépannage.',
 			en: 'With a state sailing instructor diploma (BPJEPS), I taught dinghy sailing to groups of all ages and trained new instructors as a regional trainer for the French Sailing Federation. In winter, temporary electrician assignments for INEO, Eiffage, SPIE and ERS: wiring, installation and troubleshooting.',
 			es: 'Con el título de monitor de vela (BPJEPS), enseñé vela ligera a grupos de todas las edades y formé a monitores como formador regional de la Federación Francesa de Vela. En invierno, misiones de electricista para INEO, Eiffage, SPIE o ERS: cableado, instalación y reparación.',
 		},
 		takeaway: {
-			fr: 'Préparer, sécuriser, transmettre : planifier selon la météo et diagnostiquer une panne, c’est déjà déboguer.',
+			fr: 'Préparer, sécuriser, transmettre : planifier selon la météo et diagnostiquer une panne, c’est déjà déboguer.',
 			en: 'Prepare, secure, teach: planning around the weather and diagnosing a fault is already debugging.',
 			es: 'Preparar, asegurar, enseñar: planificar según el tiempo y diagnosticar una avería ya es depurar.',
 		},
@@ -335,7 +335,7 @@ export const stations: Station[] = [
 		},
 		place: { fr: 'Wild Code School', en: 'Wild Code School', es: 'Wild Code School' },
 		description: {
-			fr: 'Titre professionnel RNCP de niveau 5 en full-stack JavaScript : trois projets, deux hackathons, des sprints Agile, des démos et une veille technologique régulière.',
+			fr: 'Titre professionnel RNCP de niveau 5 en full-stack JavaScript : trois projets, deux hackathons, des sprints Agile, des démos et une veille technologique régulière.',
 			en: 'State-certified level 5 diploma (RNCP) in full-stack JavaScript: three projects, two hackathons, Agile sprints, demos and regular tech watch.',
 			es: 'Título profesional oficial (RNCP, nivel 5) en JavaScript full-stack: tres proyectos, dos hackathons, sprints ágiles, demos y vigilancia tecnológica constante.',
 		},
@@ -357,7 +357,7 @@ export const stations: Station[] = [
 			es: 'Departamento de informática, Diputación de Gironda',
 		},
 		description: {
-			fr: 'Développement et maintenance des applications web du Département, avec un projet principal : migrer l’interface d’une application vers React en adaptant son back-end.',
+			fr: 'Développement et maintenance des applications web du Département, avec un projet principal : migrer l’interface d’une application vers React en adaptant son back-end.',
 			en: 'Developing and maintaining the council’s web applications, with one main project: migrating an application’s interface to React and adapting its back end.',
 			es: 'Desarrollo y mantenimiento de las aplicaciones web de la Diputación, con un proyecto principal: migrar la interfaz de una aplicación a React adaptando su back-end.',
 		},
@@ -394,7 +394,7 @@ export const stations: Station[] = [
 			es: 'Verificación de instalaciones eléctricas y sistemas de seguridad, gestión técnica centralizada (GTC), mantenimiento preventivo y correctivo.',
 		},
 		takeaway: {
-			fr: 'Le lien entre le matériel et le logiciel : des systèmes pilotés par l’informatique, à faire tourner sans interruption.',
+			fr: 'Le lien entre le matériel et le logiciel : des systèmes pilotés par l’informatique, à faire tourner sans interruption.',
 			en: 'The link between hardware and software: computer-driven systems that must keep running.',
 			es: 'El vínculo entre hardware y software: sistemas controlados por ordenador que deben funcionar sin interrupción.',
 		},
@@ -414,9 +414,31 @@ export interface SkillGroup {
 }
 
 export const skillGroups: SkillGroup[] = [
+	// L'ordre compte : d'abord ce qui fait la polyvalence (technique de terrain, IA),
+	// puis le web, pour ne pas réduire le profil au seul développement.
+	{
+		title: { fr: 'Technique de terrain', en: 'Hands-on technical', es: 'Técnica de terreno' },
+		items: [
+			{ fr: 'Électricité', en: 'Electrics', es: 'Electricidad' },
+			{ fr: 'Câblage', en: 'Wiring', es: 'Cableado' },
+			{ fr: 'Diagnostic de pannes', en: 'Fault finding', es: 'Diagnóstico de averías' },
+			{ fr: 'GTC', en: 'BMS', es: 'GTC' },
+			{ fr: 'Maintenance de postes', en: 'Workstation maintenance', es: 'Mantenimiento de equipos' },
+			{ fr: 'Son et enregistrement', en: 'Sound and recording', es: 'Sonido y grabación' },
+		],
+	},
+	{
+		title: { fr: 'IA', en: 'AI', es: 'IA' },
+		items: [
+			'Claude Code',
+			{ fr: 'Piloter des agents IA', en: 'Guiding AI agents', es: 'Dirigir agentes de IA' },
+			{ fr: 'Rédiger des consignes claires', en: 'Writing clear prompts', es: 'Redactar instrucciones claras' },
+			{ fr: 'Vérifier le travail produit', en: 'Reviewing the output', es: 'Revisar el resultado' },
+		],
+	},
 	{
 		title: { fr: 'Front-end', en: 'Front-end', es: 'Front-end' },
-		items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'jQuery', 'Astro'],
+		items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Astro', 'jQuery'],
 	},
 	{
 		title: { fr: 'Back-end', en: 'Back-end', es: 'Back-end' },
@@ -431,18 +453,11 @@ export const skillGroups: SkillGroup[] = [
 		items: ['Git', 'Figma', 'SEO', 'UI / UX', 'Agile / Scrum'],
 	},
 	{
-		title: { fr: 'IA', en: 'AI', es: 'IA' },
+		title: { fr: 'Transmettre', en: 'Teaching', es: 'Transmitir' },
 		items: [
-			'Claude Code',
-			{ fr: 'Travail guidé avec des agents IA', en: 'Guiding AI agents', es: 'Trabajo guiado con agentes IA' },
-		],
-	},
-	{
-		title: { fr: 'Terrain', en: 'Hands-on', es: 'Terreno' },
-		items: [
-			{ fr: 'Maintenance de postes', en: 'Workstation maintenance', es: 'Mantenimiento de equipos' },
-			{ fr: 'Câblage', en: 'Wiring', es: 'Cableado' },
-			{ fr: 'Diagnostic de pannes', en: 'Fault finding', es: 'Diagnóstico de averías' },
+			{ fr: 'Pédagogie', en: 'Teaching', es: 'Pedagogía' },
+			{ fr: 'Formation de moniteurs', en: 'Training instructors', es: 'Formación de monitores' },
+			{ fr: 'Relation client', en: 'Customer relations', es: 'Relación con el cliente' },
 		],
 	},
 	{
