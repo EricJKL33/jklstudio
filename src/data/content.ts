@@ -453,7 +453,7 @@ export const skillGroups: SkillGroup[] = [
 		items: ['Git', 'Figma', 'SEO', 'UI / UX', 'Agile / Scrum'],
 	},
 	{
-		title: { fr: 'Transmettre', en: 'Teaching', es: 'Transmitir' },
+		title: { fr: 'Transmettre', en: 'Sharing knowledge', es: 'Transmitir' },
 		items: [
 			{ fr: 'Pédagogie', en: 'Teaching', es: 'Pedagogía' },
 			{ fr: 'Formation de moniteurs', en: 'Training instructors', es: 'Formación de monitores' },
