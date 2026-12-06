@@ -14,9 +14,9 @@ export const defaultLang: Lang = 'fr';
 
 export const ui = {
 	fr: {
-		'site.title': 'Eric Gicquel, développeur web',
+		'site.title': 'Eric Gicquel, factotum technique',
 		'site.description':
-			'Le parcours d’Eric Gicquel, développeur web full-stack : de la musique, la voile et l’électricité jusqu’aux sites web livrés en agence.',
+			'Le parcours d’Eric Gicquel, factotum technique : musique, voile, électricité, développement web et IA. Un profil qui apprend vite et s’adapte.',
 		'nav.label': 'Navigation principale',
 		'nav.about': 'Présentation',
 		'nav.journey': 'Parcours',
@@ -26,6 +26,7 @@ export const ui = {
 		'skip': 'Aller au contenu',
 		'hero.cta': 'Me contacter',
 		'hero.here': 'Vous êtes ici',
+		'hero.portrait': 'Portrait d’Eric Gicquel',
 		'hero.lineLabel': 'Mon parcours en un coup d’œil',
 		'journey.intro':
 			'Chaque station est une étape de mon parcours. Les correspondances sont les sites que j’y ai réalisés.',
@@ -44,9 +45,9 @@ export const ui = {
 		'footer.rights': 'Tous droits réservés.',
 	},
 	en: {
-		'site.title': 'Eric Gicquel, web developer',
+		'site.title': 'Eric Gicquel, technical all-rounder',
 		'site.description':
-			'The journey of Eric Gicquel, full-stack web developer: from music, sailing and electrics to client websites shipped at an agency.',
+			'The journey of Eric Gicquel, technical all-rounder: music, sailing, electrics, web development and AI. Someone who learns fast and adapts.',
 		'nav.label': 'Main navigation',
 		'nav.about': 'About',
 		'nav.journey': 'Journey',
@@ -56,6 +57,7 @@ export const ui = {
 		'skip': 'Skip to content',
 		'hero.cta': 'Get in touch',
 		'hero.here': 'You are here',
+		'hero.portrait': 'Portrait of Eric Gicquel',
 		'hero.lineLabel': 'My journey at a glance',
 		'journey.intro':
 			'Each station is a step in my journey. The interchanges are the websites I built there.',
@@ -74,9 +76,9 @@ export const ui = {
 		'footer.rights': 'All rights reserved.',
 	},
 	es: {
-		'site.title': 'Eric Gicquel, desarrollador web',
+		'site.title': 'Eric Gicquel, factótum técnico',
 		'site.description':
-			'El recorrido de Eric Gicquel, desarrollador web full-stack: de la música, la vela y la electricidad a las webs entregadas en agencia.',
+			'El recorrido de Eric Gicquel, factótum técnico: música, vela, electricidad, desarrollo web e IA. Un perfil que aprende rápido y se adapta.',
 		'nav.label': 'Navegación principal',
 		'nav.about': 'Presentación',
 		'nav.journey': 'Recorrido',
@@ -86,6 +88,7 @@ export const ui = {
 		'skip': 'Ir al contenido',
 		'hero.cta': 'Contactar',
 		'hero.here': 'Usted está aquí',
+		'hero.portrait': 'Retrato de Eric Gicquel',
 		'hero.lineLabel': 'Mi recorrido de un vistazo',
 		'journey.intro':
 			'Cada estación es una etapa de mi recorrido. Los transbordos son las webs que hice allí.',

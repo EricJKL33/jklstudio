@@ -17,11 +17,11 @@ Astro (static output), no React or other UI framework. Plain CSS scoped in compo
 
 ## Product Purpose
 
-The personal portfolio of Eric Gicquel, full-stack web developer, conceived as a large, spectacular CV: his whole journey and the skills he gained along it. It exists to turn a visit into a contact: an interview request first, a client inquiry second. Success means a recruiter understands his profile and sees real shipped work within the first screens, and contacting him takes one click.
+The personal portfolio of Eric Gicquel, technical all-rounder ("factotum technique"; he does not want to be called a full-stack developer), conceived as a large, spectacular CV: his whole journey and the skills he gained along it. It exists to turn a visit into a contact: an interview request first, a client inquiry second. Success means a recruiter understands his profile and sees real shipped work within the first screens, and contacting him takes one click.
 
 ## Positioning
 
-A developer with real client sites in production (built at the Newp agency) and an unusual background: musician, sound engineer, certified sailing instructor, a decade living in England and Latin America. Trilingual French / English / Spanish. Range from fast WordPress delivery to custom JavaScript.
+Lead with adaptability and fast learning across very different trades, with technical work as the common thread. Web development is one station, not the whole identity; working with AI is a new skill he is building. A developer with real client sites in production (built at the Newp agency) and an unusual background: musician, sound engineer, certified sailing instructor, a decade living in England and Latin America. Trilingual French / English / Spanish. Range from fast WordPress delivery to custom JavaScript.
 
 ## Operating Context
 
@@ -45,7 +45,8 @@ Visitors come from LinkedIn, job applications and GitHub (EricJKL33). The site i
 
 - Five shipped projects with screenshots and live URLs: Wisp Campus, uMEn mutuelles, Ecoccinelle (built at Newp), RoHi Psychology, Mystic Trips (24 h hackathon).
 - Experience, told as eight stations: sound engineering and music (2010–2012), Peru and Colombia (2013–2014), Bristol (2015–2018), sailing instructor and electrician (2018–2023), Wild Code School (2023–2024), DSIN Gironde internship (2023–2024), Newp web agency (2024–2025), Energia (2025).
-- To be supplied by Eric: a portrait photo, the JKL logo.
+- Portrait photo: `src/assets/portrait.jpg` (from the old repo). Hero background: the woven pattern `Home.jpg` from the old repo.
+- To be supplied by Eric: the JKL logo.
 - Absent, never fabricate: testimonials, client logos, metrics, years of experience beyond the above.
 
 ## Product Principles

@@ -24,14 +24,24 @@ export function localize(value: string | Localized, lang: Lang): string {
 export const profile = {
 	name: 'Eric Gicquel',
 	role: {
-		fr: 'Développeur web full-stack',
-		en: 'Full-stack web developer',
-		es: 'Desarrollador web full-stack',
+		fr: 'Factotum technique',
+		en: 'Technical all-rounder',
+		es: 'Factótum técnico',
 	} satisfies Localized,
+	// Les métiers qui défilent sur le panneau du haut, avant de s'arrêter sur le rôle
+	trades: [
+		{ fr: 'Musicien', en: 'Musician', es: 'Músico' },
+		{ fr: 'Technicien son', en: 'Sound technician', es: 'Técnico de sonido' },
+		{ fr: 'Volontaire', en: 'Volunteer', es: 'Voluntario' },
+		{ fr: 'Téléconseiller', en: 'Customer advisor', es: 'Teleoperador' },
+		{ fr: 'Moniteur de voile', en: 'Sailing instructor', es: 'Monitor de vela' },
+		{ fr: 'Électricien', en: 'Electrician', es: 'Electricista' },
+		{ fr: 'Développeur web', en: 'Web developer', es: 'Desarrollador web' },
+	] satisfies Localized[],
 	tagline: {
-		fr: 'Je conçois des sites rapides, clairs et faciles à faire vivre, du site vitrine WordPress à l’application JavaScript.',
-		en: 'I build fast, clear websites that are easy to maintain, from WordPress showcase sites to JavaScript applications.',
-		es: 'Creo sitios web rápidos, claros y fáciles de mantener, desde webs corporativas en WordPress hasta aplicaciones JavaScript.',
+		fr: 'J’ai changé souvent de métier, et à chaque fois j’ai appris vite. Le fil rouge : la technique, et l’envie de comprendre comment ça marche.',
+		en: 'I have changed trades many times, and each time I learned fast. The common thread: technology, and wanting to understand how things work.',
+		es: 'He cambiado de oficio muchas veces, y cada vez aprendí rápido. El hilo conductor: la técnica y las ganas de entender cómo funcionan las cosas.',
 	} satisfies Localized,
 	availability: {
 		fr: 'Ouvert aux opportunités, en France et en Espagne',
@@ -40,19 +50,22 @@ export const profile = {
 	} satisfies Localized,
 	bio: {
 		fr: [
-			'Musicien et technicien son, volontaire en Amérique latine, téléconseiller à Bristol, moniteur de voile et électricien : j’ai exploré beaucoup de métiers avant d’arriver au code. Chacun m’a laissé quelque chose : l’oreille du détail, l’adaptabilité, le sens du service, la sécurité, le diagnostic.',
-			'En 2023, je me suis lancé dans le développement web à la Wild Code School, puis j’ai fait mes preuves au Département de la Gironde et en agence, où j’ai livré de vrais sites clients.',
-			'Je parle français, anglais et espagnol, et je cherche aujourd’hui à continuer en France ou en Espagne.',
+			'Musicien et technicien son, volontaire en Amérique latine, téléconseiller à Bristol, moniteur de voile, électricien, développeur web : je m’adapte, j’apprends, et je repars.',
+			'Ce qui revient toujours, c’est la technique : régler une console, câbler un tableau, diagnostiquer une panne, livrer un site. Chaque métier m’a laissé quelque chose : l’oreille du détail, le sens du service, la sécurité, le diagnostic.',
+			'En 2023, je me suis formé au développement web à la Wild Code School, puis j’ai livré de vrais sites clients en agence. Aujourd’hui, j’ajoute une corde à mon arc : travailler avec l’IA pour apprendre et construire plus vite. Ce site en est un exemple.',
+			'Je parle français, anglais et espagnol, et je cherche à continuer en France ou en Espagne.',
 		],
 		en: [
-			'Musician and sound technician, volunteer in Latin America, customer advisor in Bristol, sailing instructor and electrician: I explored many trades before coming to code. Each one left me something: an ear for detail, adaptability, a sense of service, safety, fault finding.',
-			'In 2023 I moved into web development at Wild Code School, then proved myself at Gironde County Council and at an agency, where I shipped real client websites.',
-			'I speak French, English and Spanish, and I am now looking to continue in France or Spain.',
+			'Musician and sound technician, volunteer in Latin America, customer advisor in Bristol, sailing instructor, electrician, web developer: I adapt, I learn, and I move on.',
+			'What always comes back is the technical side: setting up a mixing desk, wiring a switchboard, finding a fault, shipping a website. Each trade left me something: an ear for detail, a sense of service, safety, fault finding.',
+			'In 2023 I trained as a web developer at Wild Code School, then shipped real client websites at an agency. Today I am adding a new string to my bow: working with AI to learn and build faster. This site is one example.',
+			'I speak French, English and Spanish, and I am looking to continue in France or Spain.',
 		],
 		es: [
-			'Músico y técnico de sonido, voluntario en América Latina, teleoperador en Bristol, monitor de vela y electricista: exploré muchos oficios antes de llegar al código. Cada uno me dejó algo: el oído para el detalle, la adaptabilidad, el sentido del servicio, la seguridad, el diagnóstico.',
-			'En 2023 di el salto al desarrollo web en la Wild Code School, y después me puse a prueba en la Diputación de Gironda y en una agencia, donde entregué webs reales para clientes.',
-			'Hablo francés, inglés y español, y ahora busco seguir mi camino en Francia o en España.',
+			'Músico y técnico de sonido, voluntario en América Latina, teleoperador en Bristol, monitor de vela, electricista, desarrollador web: me adapto, aprendo y sigo adelante.',
+			'Lo que siempre vuelve es la técnica: ajustar una mesa de mezclas, cablear un cuadro, diagnosticar una avería, entregar una web. Cada oficio me dejó algo: el oído para el detalle, el sentido del servicio, la seguridad, el diagnóstico.',
+			'En 2023 me formé en desarrollo web en la Wild Code School, y después entregué webs reales para clientes en una agencia. Hoy añado una nueva cuerda a mi arco: trabajar con la IA para aprender y construir más rápido. Esta web es un ejemplo.',
+			'Hablo francés, inglés y español, y busco seguir mi camino en Francia o en España.',
 		],
 	} satisfies Record<Lang, string[]>,
 	links: {
@@ -416,6 +429,13 @@ export const skillGroups: SkillGroup[] = [
 	{
 		title: { fr: 'Méthodes et outils', en: 'Methods and tools', es: 'Métodos y herramientas' },
 		items: ['Git', 'Figma', 'SEO', 'UI / UX', 'Agile / Scrum'],
+	},
+	{
+		title: { fr: 'IA', en: 'AI', es: 'IA' },
+		items: [
+			'Claude Code',
+			{ fr: 'Travail guidé avec des agents IA', en: 'Guiding AI agents', es: 'Trabajo guiado con agentes IA' },
+		],
 	},
 	{
 		title: { fr: 'Terrain', en: 'Hands-on', es: 'Terreno' },

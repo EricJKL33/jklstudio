@@ -5,7 +5,10 @@
 // la présentation, le parcours et les compétences jusqu'au terminus (contact).
 // Les sites réalisés sont des correspondances, les compétences des embranchements.
 // Les textes viennent de src/data/content.ts.
+import { Image, getImage } from 'astro:assets';
 import ProjectCard from './ProjectCard.astro';
+import portrait from '../assets/portrait.jpg';
+import pattern from '../assets/hero-pattern.jpg';
 import { localize, otherProjects, profile, skillGroups, stations } from '../data/content';
 import { homeUrl, useTranslations, type Lang } from '../i18n/ui';
 
@@ -20,6 +23,12 @@ const home = homeUrl(lang);
 // Les stations affichées sur la ligne du haut de page
 const heroStops = stations.filter((s) => s.hero);
 
+// Le fond du haut de page, converti en WebP léger par Astro
+const patternImg = await getImage({ src: pattern, width: 1600, format: 'webp', quality: 70 });
+
+// Les métiers qui défilent sur le panneau, avant de s'arrêter sur le rôle actuel
+const trades = [...profile.trades.map((trade) => trade[lang]), profile.role[lang]];
+
 const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5l5 5-5 5"/></svg>`;
 ---
 
@@ -29,16 +38,32 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	<svg class="metro" aria-hidden="true" focusable="false">
 		<path class="metro-planned"></path>
 		<path class="metro-travelled"></path>
+		<!-- La rame qui parcourt la ligne à l'ouverture de la page -->
+		<g class="train">
+			<rect class="train-body" x="-26" y="-15" width="52" height="30" rx="10" />
+			<rect class="train-window" x="-15" y="-7" width="18" height="14" rx="3" />
+			<circle class="train-light" cx="15" cy="0" r="5" />
+		</g>
 	</svg>
 
 	<!-- ─── Accueil : le panneau de station et la ligne du parcours ─── -->
 	<section id="accueil" class="hero">
+		<!-- Le motif tressé de l'ancien portfolio, en fond -->
+		<div class="hero-bg" aria-hidden="true" style={`--pattern: url(${patternImg.src})`}></div>
 		<div class="hero-head">
 			<h1 class="board">
-				<span class="board-role">{profile.role[lang]}</span>
+				<span class="board-role">
+					<!-- Le vrai texte pour les lecteurs d'écran ; le volet qui défile est décoratif -->
+					<span class="visually-hidden">{profile.role[lang]}</span>
+					<span class="flap" aria-hidden="true" data-words={JSON.stringify(trades)}>{profile.role[lang]}</span>
+				</span>
 				{profile.name}
 			</h1>
 			<div class="hero-copy">
+				<div class="portrait">
+					<Image src={portrait} alt={t('hero.portrait')} width={320} height={320} loading="eager" />
+					<span class="portrait-dot" aria-hidden="true"></span>
+				</div>
 				<p class="tagline">{profile.tagline[lang]}</p>
 				<div class="hero-actions">
 					<a class="btn" href={`${home}#contact`}>{t('hero.cta')}<Fragment set:html={arrow} /></a>
@@ -184,6 +209,9 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	/* ─── Le monde de la ligne ─── */
 	.line-world {
 		position: relative;
+		/* Le fond du haut de page reste derrière le contenu, sans déborder sur les côtés */
+		isolation: isolate;
+		overflow-x: clip;
 		/* La ligne descend jusqu'au bandeau du terminus */
 		padding-bottom: clamp(3rem, 7vw, 5rem);
 	}
@@ -242,6 +270,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 
 	/* ─── Accueil ─── */
 	.hero {
+		position: relative;
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
@@ -250,6 +279,18 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		max-width: var(--max);
 		margin-inline: auto;
 		padding: clamp(2rem, 7vh, 5rem) var(--gutter) clamp(3rem, 6vh, 4rem);
+	}
+	/* Le motif tressé, sur toute la largeur, qui s'efface vers le bas */
+	.hero-bg {
+		position: absolute;
+		z-index: -1;
+		top: 0;
+		bottom: -6rem;
+		left: calc(50% - 50vw);
+		width: 100vw;
+		background: var(--pattern) center / cover;
+		opacity: 0.45;
+		mask-image: linear-gradient(to bottom, #000 35%, transparent 95%);
 	}
 	.hero-head {
 		display: grid;
@@ -280,6 +321,49 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		font-weight: 700;
 		line-height: 1.25;
 		letter-spacing: 0;
+	}
+	/* Le volet du panneau : les métiers défilent comme sur un afficheur de quai */
+	.flap {
+		display: inline-block;
+		min-height: 1.25em;
+	}
+	.flap.is-flipping {
+		animation: flap 0.32s var(--ease-out);
+	}
+	@keyframes flap {
+		from {
+			opacity: 0;
+			transform: translateY(-0.6em) rotateX(70deg);
+		}
+	}
+
+	/* Le portrait, encadré comme une station */
+	.portrait {
+		position: relative;
+		width: clamp(8rem, 14vw, 11rem);
+		aspect-ratio: 1;
+		margin-bottom: 1.5rem;
+	}
+	.portrait img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 50%;
+		border: 6px solid var(--ink);
+		box-shadow: 0 0 0 0.6rem var(--line);
+		background: var(--paper-deep);
+	}
+	/* Le point jaune « maintenant », posé sur le cadre */
+	.portrait-dot {
+		position: absolute;
+		right: 0.2rem;
+		bottom: 0.2rem;
+		width: 1.6rem;
+		height: 1.6rem;
+		border-radius: 50%;
+		background: var(--now);
+		border: 4px solid var(--ink);
 	}
 	.tagline {
 		max-width: 36ch;
@@ -656,10 +740,113 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	}
 
 	/* ─── Le mouvement ─── */
+	/* La rame : cachée par défaut, le script la montre pendant le trajet d'ouverture */
+	.train {
+		opacity: 0;
+		transition: opacity 0.4s var(--ease-out);
+	}
+	.train.is-running {
+		opacity: 1;
+	}
+	.train-body {
+		fill: #fff;
+		stroke: var(--ink);
+		stroke-width: 4;
+	}
+	.train-window {
+		fill: var(--line);
+	}
+	.train-light {
+		fill: var(--now);
+		stroke: var(--ink);
+		stroke-width: 2;
+	}
+
 	@media (prefers-reduced-motion: no-preference) {
 		.hero-line li {
 			animation: stop-in 0.6s var(--ease-out) both;
 			animation-delay: calc(0.2s + var(--i, 0) * 0.1s);
+		}
+		/* Le panneau glisse depuis le bord, le reste apparaît en douceur */
+		.board {
+			animation: board-in 0.9s var(--ease-out) both;
+		}
+		.hero-copy > * {
+			animation: rise-in 0.8s var(--ease-out) both;
+		}
+		.hero-copy > :nth-child(1) {
+			animation-delay: 0.25s;
+		}
+		.hero-copy > :nth-child(2) {
+			animation-delay: 0.4s;
+		}
+		.hero-copy > :nth-child(3) {
+			animation-delay: 0.55s;
+		}
+		/* Le fond respire très lentement */
+		.hero-bg {
+			animation: drift 40s ease-in-out infinite alternate;
+		}
+		/* Un arrêt s'illumine au passage de la rame */
+		.stop.is-lit {
+			animation: lit 0.6s var(--ease-out);
+		}
+		/* « Vous êtes ici » : un anneau qui pulse doucement */
+		.here .stop {
+			position: relative;
+		}
+		.here .stop::after {
+			content: '';
+			position: absolute;
+			inset: -6px;
+			border-radius: 50%;
+			border: 3px solid var(--now);
+			opacity: 0;
+		}
+		.has-arrived .here .stop::after {
+			animation: ripple 2.4s ease-out infinite;
+		}
+		.portrait-dot {
+			animation: blink 2.4s ease-in-out infinite;
+		}
+	}
+	@keyframes board-in {
+		from {
+			transform: translateX(-12%);
+			opacity: 0;
+		}
+	}
+	@keyframes rise-in {
+		from {
+			transform: translateY(1rem);
+			opacity: 0;
+		}
+	}
+	@keyframes drift {
+		to {
+			background-position: 40% 60%;
+			transform: scale(1.04);
+		}
+	}
+	@keyframes lit {
+		40% {
+			transform: scale(1.35);
+			background: var(--now);
+		}
+	}
+	@keyframes ripple {
+		0% {
+			transform: scale(1);
+			opacity: 0.9;
+		}
+		100% {
+			transform: scale(2);
+			opacity: 0;
+		}
+	}
+	@keyframes blink {
+		50% {
+			box-shadow: 0 0 0 0.35rem rgb(255 204 31 / 0.45);
 		}
 	}
 	@keyframes stop-in {
@@ -737,7 +924,10 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		const titles = [...world.querySelectorAll<HTMLElement>('.section .section-title')];
 		const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+		const train = svg.querySelector<SVGGElement>('.train')!;
 		let fixedLength = 0; // la partie du haut, toujours tracée
+		let stopLengths: number[] = []; // distance de chaque arrêt depuis le début de la ligne
+		let introDrawn: number | null = null; // pendant le trajet d'ouverture : longueur déjà tracée
 		let railTop = 0; // là où commence la grande descente
 		let total = 0;
 		let origin = world.getBoundingClientRect();
@@ -770,7 +960,9 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 					path.push([end - Math.abs(y1 - y0), y0], [end, y1]);
 				}
 				path.push([x1, y1]);
+				stopLengths[i] = lengthOf(path);
 			}
+			stopLengths[0] = 0;
 
 			if (horizontal) {
 				// Après « Vous êtes ici » : demi-tour sous les arrêts, puis descente
@@ -808,7 +1000,8 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			const tracking = !calm.matches;
 			world.classList.toggle('is-tracking', tracking);
 			const tip = tracking ? window.innerHeight * 0.6 - origin.top : Infinity;
-			const drawn = Math.min(total, fixedLength + Math.max(0, tip - railTop));
+			const drawn =
+				introDrawn ?? Math.min(total, fixedLength + Math.max(0, tip - railTop));
 			travelled.style.strokeDashoffset = String(total - drawn);
 
 			for (const station of stationEls) {
@@ -853,6 +1046,50 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			});
 		};
 
+		// Le trajet d'ouverture : la ligne se trace, une rame la parcourt
+		// jusqu'à « Vous êtes ici », et chaque arrêt s'allume à son passage
+		const intro = () => {
+			const duration = 3400;
+			const hereLength = stopLengths[stopLengths.length - 1];
+			const lit = new Set<number>();
+			// Démarrage et freinage en douceur, comme une vraie rame
+			const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+			let start = 0;
+			train.classList.add('is-running');
+
+			const frame = (now: number) => {
+				start ||= now;
+				const progress = Math.min(1, (now - start) / duration);
+				introDrawn = ease(progress) * fixedLength;
+				follow();
+
+				// La rame se place sur la ligne et s'oriente dans le sens du trajet
+				const at = Math.min(introDrawn, hereLength);
+				const p = travelled.getPointAtLength(at);
+				const q = travelled.getPointAtLength(Math.min(at + 2, total));
+				const o = travelled.getPointAtLength(Math.max(at - 2, 0));
+				const angle = (Math.atan2(q.y - o.y, q.x - o.x) * 180) / Math.PI;
+				train.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${angle})`);
+
+				stopLengths.forEach((len, i) => {
+					if (introDrawn! >= len && !lit.has(i)) {
+						lit.add(i);
+						stops[i].classList.add('is-lit');
+					}
+				});
+				if (introDrawn >= hereLength) train.classList.remove('is-running');
+
+				if (progress < 1) {
+					requestAnimationFrame(frame);
+				} else {
+					introDrawn = null;
+					world.classList.add('has-arrived');
+					follow();
+				}
+			};
+			requestAnimationFrame(frame);
+		};
+
 		world.classList.add('has-metro');
 		markRows();
 		draw();
@@ -861,5 +1098,33 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		heroOl.addEventListener('animationend', () => schedule(true));
 		document.fonts?.ready.then(() => schedule(true));
 		calm.addEventListener('change', () => schedule(true));
+
+		if (calm.matches) {
+			world.classList.add('has-arrived');
+		} else {
+			// Avant le départ, la ligne bleue est vide ; la rame part une fois la page posée
+			introDrawn = 0;
+			follow();
+			Promise.all([document.fonts?.ready, new Promise((ok) => setTimeout(ok, 700))]).then(() => {
+				draw();
+				intro();
+			});
+		}
+	}
+
+	// Le panneau : les anciens métiers défilent, puis le rôle actuel s'affiche
+	const flap = document.querySelector<HTMLElement>('.flap');
+	if (flap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		const words: string[] = JSON.parse(flap.dataset.words ?? '[]');
+		let index = 0;
+		const show = () => {
+			flap.textContent = words[index];
+			flap.classList.remove('is-flipping');
+			void flap.offsetWidth; // relance l'animation
+			flap.classList.add('is-flipping');
+			index++;
+			if (index < words.length) setTimeout(show, index === words.length - 1 ? 650 : 380);
+		};
+		setTimeout(show, 400);
 	}
 </script>

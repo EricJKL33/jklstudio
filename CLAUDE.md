@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Portfolio personnel d'Eric Gicquel, développeur web full-stack : un grand CV dessiné comme une ligne de métro (design « La ligne »). Site vitrine trilingue, destiné d'abord aux recruteurs (France, puis Espagne en 2027), ensuite aux clients potentiels. Domaine de production prévu : https://jklstudio.cloud.
+Portfolio personnel d'Eric Gicquel, « factotum technique » (pas « développeur full-stack », choix d'Eric : mettre en avant l'adaptation, l'apprentissage et le fil technique de son parcours, plus l'IA) : un grand CV dessiné comme une ligne de métro (design « La ligne »). Site vitrine trilingue, destiné d'abord aux recruteurs (France, puis Espagne en 2027), ensuite aux clients potentiels. Domaine de production prévu : https://jklstudio.cloud.
 
 Avant de toucher au contenu ou au style, lire :
 
@@ -65,4 +65,4 @@ Règle pratique : un texte à modifier se change dans `src/data/content.ts` ou `
 
 1. Formulaire de contact, sans clé exposée côté navigateur.
 2. Mise en ligne sur jklstudio.cloud.
-3. Intégrer le logo JKL (fichier `JKL-logo.png` de l'ancien dépôt EricJKL33/PortfolioJKL) et la photo d'Eric quand il l'enverra.
+3. Intégrer le logo JKL (fichier `JKL-logo.png` de l'ancien dépôt EricJKL33/PortfolioJKL). La photo est faite (`src/assets/portrait.jpg`).
