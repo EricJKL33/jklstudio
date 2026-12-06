@@ -39,9 +39,26 @@ export const ui = {
 		'skills.intro': 'Le plan du réseau : tout ce que j’ai appris, ligne par ligne.',
 		'contact.title': 'Terminus : on se parle ?',
 		'contact.text':
-			'Un poste à pourvoir, un projet de site ou simplement une question : écrivez-moi sur LinkedIn, je réponds rapidement.',
+			'Un poste à pourvoir, un projet de site ou simplement une question : laissez-moi un message ici, je réponds rapidement. Vous pouvez aussi m’écrire sur LinkedIn.',
 		'contact.linkedin': 'M’écrire sur LinkedIn',
 		'contact.github': 'Voir mon GitHub',
+		'form.name': 'Votre nom',
+		'form.email': 'Votre e-mail',
+		'form.subject': 'C’est à propos de',
+		'form.subject.job': 'Un poste',
+		'form.subject.project': 'Un projet de site',
+		'form.subject.other': 'Autre chose',
+		'form.message': 'Votre message',
+		'form.send': 'Envoyer le message',
+		'form.sending': 'Envoi en cours…',
+		'form.success': 'Merci, votre message est bien parti. Je vous réponds dès que possible.',
+		'form.error': 'Le message n’a pas pu partir. Réessayez dans un instant, ou écrivez-moi sur LinkedIn.',
+		'form.privacy': 'Votre adresse sert seulement à vous répondre. Elle n’est ni publiée ni partagée.',
+		'thanks.title': 'Message envoyé',
+		'thanks.text': 'Merci pour votre message. Je vous réponds dès que possible.',
+		'thanks.back': 'Revenir à l’accueil',
+		'notfound.title': 'Cette station n’existe pas',
+		'notfound.text': 'La page demandée est introuvable. Elle a peut-être changé d’adresse.',
 		'footer.rights': 'Tous droits réservés.',
 	},
 	en: {
@@ -70,9 +87,26 @@ export const ui = {
 		'skills.intro': 'The network map: everything I have learned, line by line.',
 		'contact.title': 'Last stop: shall we talk?',
 		'contact.text':
-			'An open position, a website project or just a question: message me on LinkedIn, I reply quickly.',
+			'An open position, a website project or just a question: leave me a message here, I reply quickly. You can also message me on LinkedIn.',
 		'contact.linkedin': 'Message me on LinkedIn',
 		'contact.github': 'See my GitHub',
+		'form.name': 'Your name',
+		'form.email': 'Your email',
+		'form.subject': 'It is about',
+		'form.subject.job': 'A job',
+		'form.subject.project': 'A website project',
+		'form.subject.other': 'Something else',
+		'form.message': 'Your message',
+		'form.send': 'Send message',
+		'form.sending': 'Sending…',
+		'form.success': 'Thank you, your message is on its way. I will get back to you as soon as I can.',
+		'form.error': 'Your message could not be sent. Please try again in a moment, or message me on LinkedIn.',
+		'form.privacy': 'Your address is only used to reply to you. It is never published or shared.',
+		'thanks.title': 'Message sent',
+		'thanks.text': 'Thank you for your message. I will get back to you as soon as I can.',
+		'thanks.back': 'Back to the home page',
+		'notfound.title': 'This station does not exist',
+		'notfound.text': 'The page you are looking for cannot be found. It may have moved.',
 		'footer.rights': 'All rights reserved.',
 	},
 	es: {
@@ -101,9 +135,26 @@ export const ui = {
 		'skills.intro': 'El plano de la red: todo lo que he aprendido, línea a línea.',
 		'contact.title': 'Fin de trayecto: ¿hablamos?',
 		'contact.text':
-			'Un puesto vacante, un proyecto web o simplemente una pregunta: escríbame en LinkedIn, respondo rápido.',
+			'Un puesto vacante, un proyecto web o simplemente una pregunta: déjeme un mensaje aquí, respondo rápido. También puede escribirme en LinkedIn.',
 		'contact.linkedin': 'Escribirme en LinkedIn',
 		'contact.github': 'Ver mi GitHub',
+		'form.name': 'Su nombre',
+		'form.email': 'Su correo electrónico',
+		'form.subject': 'Es sobre',
+		'form.subject.job': 'Un puesto',
+		'form.subject.project': 'Un proyecto web',
+		'form.subject.other': 'Otra cosa',
+		'form.message': 'Su mensaje',
+		'form.send': 'Enviar el mensaje',
+		'form.sending': 'Enviando…',
+		'form.success': 'Gracias, su mensaje se ha enviado. Le respondo lo antes posible.',
+		'form.error': 'No se ha podido enviar el mensaje. Inténtelo de nuevo en un momento, o escríbame en LinkedIn.',
+		'form.privacy': 'Su dirección solo sirve para responderle. No se publica ni se comparte.',
+		'thanks.title': 'Mensaje enviado',
+		'thanks.text': 'Gracias por su mensaje. Le respondo lo antes posible.',
+		'thanks.back': 'Volver al inicio',
+		'notfound.title': 'Esta estación no existe',
+		'notfound.text': 'No se encuentra la página solicitada. Puede que haya cambiado de dirección.',
 		'footer.rights': 'Todos los derechos reservados.',
 	},
 } as const;
@@ -120,6 +171,12 @@ export function useTranslations(lang: Lang) {
 /** Adresse de la page d'accueil dans une langue donnée. */
 export function homeUrl(lang: Lang): string {
 	return lang === defaultLang ? '/' : `/${lang}/`;
+}
+
+/** Adresse de la page « merci » affichée après l'envoi du formulaire (sans JavaScript). */
+export function thanksUrl(lang: Lang): string {
+	const slug = { fr: 'merci', en: 'thanks', es: 'gracias' }[lang];
+	return `${homeUrl(lang)}${slug}/`;
 }
 
 /** Codes de langue complets, pour l'attribut lang et Open Graph. */

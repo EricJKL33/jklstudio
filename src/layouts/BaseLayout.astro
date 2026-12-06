@@ -18,9 +18,11 @@ interface Props {
 	lang: Lang;
 	title?: string;
 	description?: string;
+	/** Page à ne pas montrer dans Google (merci, 404) */
+	noindex?: boolean;
 }
 
-const { lang, title, description } = Astro.props;
+const { lang, title, description, noindex = false } = Astro.props;
 const t = useTranslations(lang);
 const pageTitle = title ?? t('site.title');
 const pageDescription = description ?? t('site.description');
@@ -56,16 +58,19 @@ const personSchema = {
 		{/* Police de signalétique, servie depuis notre propre site */}
 		<link rel="preload" href="/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin />
 
+		{noindex && <meta name="robots" content="noindex" />}
+
 		{/* L'adresse "officielle" de cette page, pour éviter les doublons dans Google */}
-		<link rel="canonical" href={canonicalUrl} />
+		{!noindex && <link rel="canonical" href={canonicalUrl} />}
 
 		{/* Indique à Google qu'il existe une version de la page dans chaque langue */}
 		{
-			(Object.keys(languages) as Lang[]).map((code) => (
-				<link rel="alternate" hreflang={code} href={new URL(homeUrl(code), Astro.site)} />
-			))
+			!noindex &&
+				(Object.keys(languages) as Lang[]).map((code) => (
+					<link rel="alternate" hreflang={code} href={new URL(homeUrl(code), Astro.site)} />
+				))
 		}
-		<link rel="alternate" hreflang="x-default" href={new URL(homeUrl(defaultLang), Astro.site)} />
+		{!noindex && <link rel="alternate" hreflang="x-default" href={new URL(homeUrl(defaultLang), Astro.site)} />}
 		<link rel="sitemap" href="/sitemap-index.xml" />
 
 		{/* Open Graph : l'aperçu affiché quand on partage le lien (LinkedIn, WhatsApp…) */}

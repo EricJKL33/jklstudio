@@ -1,0 +1,198 @@
+---
+// Formulaire de contact, posé sur le bandeau bleu du terminus.
+// Il fonctionne grâce à Netlify Forms : au moment de la mise en ligne, Netlify
+// repère le formulaire dans le HTML (attribut data-netlify) et enregistre
+// lui-même les messages, puis prévient Eric par e-mail. Aucune clé d'API,
+// aucun secret : rien de sensible n'est envoyé au navigateur.
+// Sans JavaScript, le formulaire s'envoie normalement et mène à la page « merci ».
+// Avec JavaScript, il s'envoie sans recharger la page et affiche la réponse ici.
+import { thanksUrl, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<form
+	class="contact-form"
+	name="contact"
+	method="POST"
+	action={thanksUrl(lang)}
+	data-netlify="true"
+	netlify-honeypot="bot-field"
+	data-sending={t('form.sending')}
+	data-success={t('form.success')}
+	data-error={t('form.error')}
+>
+	<!-- Indique à Netlify quel formulaire reçoit le message -->
+	<input type="hidden" name="form-name" value="contact" />
+	<input type="hidden" name="langue" value={lang} />
+
+	<!-- Piège à robots : invisible pour les humains, les robots le remplissent -->
+	<p class="trap" aria-hidden="true">
+		<label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+	</p>
+
+	<div class="field">
+		<label for="contact-name">{t('form.name')}</label>
+		<input id="contact-name" name="nom" type="text" required autocomplete="name" maxlength="120" />
+	</div>
+	<div class="field">
+		<label for="contact-email">{t('form.email')}</label>
+		<input id="contact-email" name="email" type="email" required autocomplete="email" maxlength="200" />
+	</div>
+	<div class="field field--wide">
+		<label for="contact-subject">{t('form.subject')}</label>
+		<select id="contact-subject" name="sujet">
+			<option value="poste">{t('form.subject.job')}</option>
+			<option value="projet">{t('form.subject.project')}</option>
+			<option value="autre">{t('form.subject.other')}</option>
+		</select>
+	</div>
+	<div class="field field--wide">
+		<label for="contact-message">{t('form.message')}</label>
+		<textarea id="contact-message" name="message" rows="5" required maxlength="5000"></textarea>
+	</div>
+
+	<div class="form-footer">
+		<button class="btn" type="submit">{t('form.send')}</button>
+		<p class="form-note">{t('form.privacy')}</p>
+	</div>
+	<p class="form-status" role="status" aria-live="polite"></p>
+</form>
+
+<style>
+	.contact-form {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1.25rem 1.5rem;
+	}
+	.field {
+		display: grid;
+		gap: 0.4rem;
+	}
+	.field--wide,
+	.form-footer,
+	.form-status {
+		grid-column: 1 / -1;
+	}
+	label {
+		font-weight: 700;
+		color: #fff;
+	}
+	input,
+	select,
+	textarea {
+		width: 100%;
+		padding: 0.75rem 0.9rem 0.65rem;
+		border: 3px solid var(--line-deep);
+		border-radius: var(--radius);
+		background: #fff;
+		color: var(--ink);
+		font: inherit;
+		line-height: 1.4;
+	}
+	textarea {
+		resize: vertical;
+		min-height: 8rem;
+	}
+	input:focus-visible,
+	select:focus-visible,
+	textarea:focus-visible {
+		outline: 3px solid var(--now);
+		outline-offset: 2px;
+		border-color: var(--ink);
+	}
+	/* Sur le fond bleu, le contour de focus du bouton passe en jaune pour rester visible */
+	.btn:focus-visible {
+		outline-color: var(--now);
+	}
+	.form-footer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem 1.5rem;
+	}
+	.btn {
+		cursor: pointer;
+		font-family: inherit;
+	}
+	.btn[disabled] {
+		opacity: 0.7;
+		cursor: progress;
+	}
+	.form-note {
+		margin: 0;
+		max-width: 38ch;
+		font-size: 0.9375rem;
+		color: #d4dcf0;
+	}
+	.form-status {
+		margin: 0;
+		font-weight: 700;
+		color: #fff;
+	}
+	.form-status:empty {
+		display: none;
+	}
+	.form-status.is-ok {
+		padding: 0.75rem 1rem;
+		border-radius: var(--radius);
+		background: var(--now);
+		color: var(--ink);
+	}
+	.form-status.is-error {
+		padding: 0.75rem 1rem;
+		border-radius: var(--radius);
+		background: #fff;
+		color: var(--action-deep);
+	}
+	.trap {
+		position: absolute;
+		left: -9999px;
+	}
+	@media (max-width: 36rem) {
+		.contact-form {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
+
+<script>
+	// Envoi sans rechargement : on poste les champs à Netlify, puis on affiche
+	// un message de réussite ou d'erreur dans la zone prévue (lue par les lecteurs d'écran).
+	for (const form of document.querySelectorAll<HTMLFormElement>('form.contact-form')) {
+		const status = form.querySelector<HTMLElement>('.form-status')!;
+		const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+		const label = button.textContent ?? '';
+
+		form.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			button.disabled = true;
+			button.textContent = form.dataset.sending ?? label;
+			status.className = 'form-status';
+			status.textContent = '';
+			try {
+				const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>);
+				const response = await fetch('/', {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+					body: body.toString(),
+				});
+				if (!response.ok) throw new Error(String(response.status));
+				form.reset();
+				status.classList.add('is-ok');
+				status.textContent = form.dataset.success ?? '';
+			} catch {
+				status.classList.add('is-error');
+				status.textContent = form.dataset.error ?? '';
+			} finally {
+				button.disabled = false;
+				button.textContent = label;
+			}
+		});
+	}
+</script>

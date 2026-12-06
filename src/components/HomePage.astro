@@ -7,6 +7,7 @@
 // Les textes viennent de src/data/content.ts.
 import { Image, getImage } from 'astro:assets';
 import ProjectCard from './ProjectCard.astro';
+import ContactForm from './ContactForm.astro';
 import portrait from '../assets/portrait.jpg';
 import pattern from '../assets/hero-pattern.jpg';
 import { localize, otherProjects, profile, skillGroups, stations } from '../data/content';
@@ -192,16 +193,19 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 <!-- ─── A4 Contact : le terminus ─── -->
 <section id="contact" class="terminus">
 	<div class="terminus-inner">
-		<h2 class="section-title"><span class="code code--light">A4</span>{t('contact.title')}</h2>
-		<p>{t('contact.text')}</p>
-		<div class="terminus-actions">
-			<a class="btn" href={profile.links.linkedin} target="_blank" rel="noopener">
-				{t('contact.linkedin')}<Fragment set:html={arrow} />
-			</a>
-			<a class="btn btn--ghost" href={profile.links.github} target="_blank" rel="noopener">
-				{t('contact.github')}
-			</a>
+		<div class="terminus-intro">
+			<h2 class="section-title"><span class="code code--light">A4</span>{t('contact.title')}</h2>
+			<p>{t('contact.text')}</p>
+			<div class="terminus-actions">
+				<a class="btn btn--ghost" href={profile.links.linkedin} target="_blank" rel="noopener">
+					{t('contact.linkedin')}<Fragment set:html={arrow} />
+				</a>
+				<a class="btn btn--ghost" href={profile.links.github} target="_blank" rel="noopener">
+					{t('contact.github')}
+				</a>
+			</div>
 		</div>
+		<ContactForm lang={lang} />
 	</div>
 </section>
 
@@ -718,6 +722,15 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		max-width: var(--max);
 		margin-inline: auto;
 		padding: clamp(3.5rem, 8vw, 6rem) var(--gutter);
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+		gap: clamp(2.5rem, 6vw, 5rem);
+		align-items: start;
+	}
+	@media (max-width: 60rem) {
+		.terminus-inner {
+			grid-template-columns: 1fr;
+		}
 	}
 	.terminus .section-title {
 		font-size: clamp(2.25rem, 6vw, 4.25rem);

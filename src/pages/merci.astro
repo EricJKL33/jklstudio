@@ -1,0 +1,12 @@
+---
+// Page affichée après l'envoi du formulaire de contact quand JavaScript est désactivé.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SimplePage from '../components/SimplePage.astro';
+import { useTranslations } from '../i18n/ui';
+
+const t = useTranslations('fr');
+---
+
+<BaseLayout lang="fr" title={t('thanks.title')} noindex>
+	<SimplePage lang="fr" title={t('thanks.title')} text={t('thanks.text')} />
+</BaseLayout>

@@ -1,0 +1,31 @@
+---
+// Page introuvable. Netlify sert automatiquement ce fichier (404.html)
+// pour toute adresse qui n'existe pas. En français, avec un lien vers les autres langues.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SimplePage from '../components/SimplePage.astro';
+import { homeUrl, useTranslations } from '../i18n/ui';
+
+const t = useTranslations('fr');
+const en = useTranslations('en');
+const es = useTranslations('es');
+---
+
+<BaseLayout lang="fr" title={t('notfound.title')} noindex>
+	<SimplePage lang="fr" title={t('notfound.title')} text={t('notfound.text')}>
+		<p class="other">
+			<a href={homeUrl('en')} lang="en">{en('notfound.title')} · {en('thanks.back')}</a><br />
+			<a href={homeUrl('es')} lang="es">{es('notfound.title')} · {es('thanks.back')}</a>
+		</p>
+	</SimplePage>
+</BaseLayout>
+
+<style>
+	.other {
+		margin: 2rem 0 0;
+		font-size: 0.9375rem;
+		line-height: 2;
+	}
+	.other a {
+		color: #fff;
+	}
+</style>

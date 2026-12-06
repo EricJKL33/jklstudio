@@ -1,0 +1,38 @@
+# Configuration de l'hébergement sur Netlify.
+# Netlify lit ce fichier à chaque mise en ligne : il construit le site
+# avec la commande indiquée, puis publie le dossier dist/.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# En-têtes de sécurité envoyés avec chaque page
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Les fichiers générés par Astro ont un nom qui change à chaque modification :
+# le navigateur peut donc les garder en cache très longtemps.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# L'adresse sans « www » est l'adresse principale
+[[redirects]]
+  from = "https://www.jklstudio.cloud/*"
+  to = "https://jklstudio.cloud/:splat"
+  status = 301
+  force = true
