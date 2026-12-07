@@ -4,7 +4,7 @@ Le site est hébergé gratuitement chez **Netlify**. Le code est déjà prêt : 
 
 À chaque `git push` sur la branche `main`, Netlify reconstruit et republie le site tout seul.
 
-Temps estimé : 20 à 30 minutes, plus l'attente de la propagation du domaine (de quelques minutes à 24 heures).
+Temps estimé : 30 à 40 minutes, plus l'attente de la propagation du domaine (de quelques minutes à 24 heures).
 
 ## 1. Créer le compte et importer le dépôt (10 min)
 
@@ -22,21 +22,56 @@ Temps estimé : 20 à 30 minutes, plus l'attente de la propagation du domaine (d
 
 Les messages de robots détectés par le piège anti-spam (champ invisible) et par le filtre de Netlify sont rangés à part, dans **Spam submissions**.
 
-## 3. Brancher le domaine jklstudio.cloud (10 min, puis attente)
+## 3. Brancher le domaine jklstudio.cloud chez Hostinger (10 min, puis attente)
 
-1. Dans Netlify : **Domain management > Add a domain**, saisir `jklstudio.cloud`, valider. Netlify propose aussi `www.jklstudio.cloud` : accepter.
-2. Chez le bureau d'enregistrement où tu as acheté le domaine (Hostinger, OVH, Gandi…), ouvrir la **zone DNS** du domaine et :
-   - **supprimer** les anciens enregistrements `A` et `AAAA` qui ont pour nom `@` (ou vide) et `www` ;
-   - **ajouter** un enregistrement `A`, nom `@`, valeur `75.2.60.5` ;
-   - **ajouter** un enregistrement `CNAME`, nom `www`, valeur `jklstudio.netlify.app` (ou l'adresse provisoire de l'étape 1).
-3. Attendre la propagation (souvent moins d'une heure, parfois jusqu'à 24 heures). Netlify affiche ensuite le domaine comme vérifié.
-4. Le **HTTPS** (le cadenas) se met en place tout seul avec un certificat gratuit Let's Encrypt. Si besoin : **Domain management > HTTPS > Verify DNS configuration**, puis **Provision certificate**.
+Le domaine reste chez Hostinger : on ne change **pas** les serveurs de noms (nameservers). On modifie seulement deux enregistrements de la zone DNS, pour que le site pointe vers Netlify. Les enregistrements d'e-mail (`MX`, `TXT`) restent tels quels, ce qui garde la redirection `cv@` de la section 4 fonctionnelle.
 
-Les valeurs ci-dessus viennent de la documentation Netlify (« Configure external DNS ») : vérifie-les dans l'interface Netlify, qui affiche les valeurs exactes à utiliser pour ton projet.
+### Côté Netlify
 
-`netlify.toml` redirige déjà `www.jklstudio.cloud` vers `jklstudio.cloud`, l'adresse principale.
+1. Dans le projet : **Domain management > Add a domain**, saisir `jklstudio.cloud`, valider.
+2. Netlify propose aussi `www.jklstudio.cloud` : accepter. Il affiche alors « Awaiting External DNS » et les valeurs à mettre chez Hostinger. Garde cet onglet ouvert.
 
-## 4. Après la mise en ligne
+### Côté Hostinger (hPanel)
+
+1. Se connecter sur https://hpanel.hostinger.com.
+2. Ouvrir la zone DNS :
+   - si tu n'as que le domaine : **Domaines** > `jklstudio.cloud` > **DNS / Serveurs de noms** ;
+   - si tu as aussi un hébergement Hostinger : **Sites web** > ton site > **Avancé** > **Éditeur de zone DNS**.
+
+   Si Hostinger dit que la zone n'est pas modifiable, c'est que le domaine n'utilise pas ses serveurs de noms : dis-le-moi avant d'aller plus loin.
+3. Si un **CDN Hostinger** est activé sur le site, le désactiver d'abord (Hostinger le demande avant de modifier l'enregistrement `A` de `@`).
+4. Dans la liste des enregistrements, **supprimer** (icône corbeille) :
+   - les enregistrements `A` dont le nom est `@` ;
+   - les enregistrements `AAAA` dont le nom est `@` ou `www` ;
+   - l'enregistrement `CNAME` (ou `A`) dont le nom est `www`.
+
+   **Ne touche pas** aux `MX`, `TXT`, `CAA` ni aux autres noms : ils servent à l'e-mail et à la sécurité.
+5. **Ajouter** un enregistrement :
+   - Type `A`, Nom `@`, Pointe vers `75.2.60.5`, TTL laissé par défaut (14400). Cliquer **Ajouter un enregistrement**.
+6. **Ajouter** un deuxième enregistrement :
+   - Type `CNAME`, Nom `www`, Cible `jklstudio.netlify.app` (ou l'adresse provisoire de l'étape 1), TTL par défaut. Cliquer **Ajouter un enregistrement**.
+
+### Ensuite
+
+1. Attendre la propagation : souvent moins d'une heure, parfois jusqu'à 24 heures. Dans Netlify, le domaine passe de « Awaiting External DNS » à vérifié.
+2. Le **HTTPS** (le cadenas) se met en place tout seul avec un certificat gratuit Let's Encrypt. S'il tarde : **Domain management > HTTPS > Verify DNS configuration**, puis **Provision certificate**.
+3. Vérifier : https://jklstudio.cloud affiche le site, et https://www.jklstudio.cloud redirige vers https://jklstudio.cloud (règle déjà prévue dans `netlify.toml`).
+
+Les valeurs `75.2.60.5` et `jklstudio.netlify.app` viennent de la documentation Netlify (« Configure external DNS ») : si l'interface Netlify affiche d'autres valeurs pour ton projet, ce sont elles qui comptent.
+
+## 4. L'adresse cv@jklstudio.cloud (facultatif)
+
+Idée : une adresse à ton nom de domaine, à mettre sur le CV, qui renvoie les messages vers ta boîte habituelle. Elle se crée chez Hostinger, pas chez Netlify.
+
+1. Dans hPanel : **E-mails** (menu de gauche), choisir `jklstudio.cloud`.
+2. **Vérifier d'abord ce que propose ton offre.** Chez Hostinger, les redirections (« Forwarders ») font partie d'une offre e-mail. Si hPanel propose seulement d'acheter une offre, arrête-toi là et dis-le-moi : on choisira ensemble (offre Hostinger payante, ou service de redirection gratuit séparé). Rien à payer sans décision.
+3. Si la redirection est disponible : **Redirections** (ou **Forwarders**) > **Créer une redirection**. Adresse : `cv@jklstudio.cloud`. Destination : ta boîte mail personnelle.
+4. Hostinger envoie un e-mail de confirmation à la boîte de destination : cliquer le lien pour activer la redirection.
+5. Tester en écrivant à `cv@jklstudio.cloud` depuis une autre adresse. Regarder aussi dans les indésirables.
+
+L'adresse `cv@jklstudio.cloud` n'est **pas** affichée sur le site (le formulaire suffit) : elle sert pour le CV PDF et LinkedIn.
+
+## 5. Après la mise en ligne
 
 - Tester le site sur téléphone, dans les trois langues.
 - Tester l'aperçu de partage : coller `https://jklstudio.cloud` dans le Post Inspector de LinkedIn (https://www.linkedin.com/post-inspector/). L'image `og-image.jpg` doit apparaître.

@@ -2,6 +2,13 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+## 7 décembre 2026 (domaine chez Hostinger)
+
+### Décisions
+
+- **Le domaine reste chez Hostinger, avec ses serveurs de noms.** On change seulement l'enregistrement `A` de `@` et le `CNAME` de `www` pour pointer vers Netlify. Pourquoi : passer les serveurs de noms chez Netlify déplacerait toute la zone DNS et risquerait de casser l'e-mail (`MX`).
+- **Adresse cv@jklstudio.cloud** : une redirection chez Hostinger vers la boîte d'Eric, pour le CV et LinkedIn. Elle n'est pas affichée sur le site. Si Hostinger demande une offre e-mail payante, Eric décide avant tout achat.
+
 ## Nuit du 6 au 7 décembre 2026, suite (CV et LinkedIn)
 
 ### Décisions
