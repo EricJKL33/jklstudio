@@ -9,6 +9,10 @@ Les choix faits sur le projet, avec leur raison, et les idées mises de côté p
 - **Le domaine reste chez Hostinger, avec ses serveurs de noms.** On change seulement l'enregistrement `A` de `@` et le `CNAME` de `www` pour pointer vers Netlify. Pourquoi : passer les serveurs de noms chez Netlify déplacerait toute la zone DNS et risquerait de casser l'e-mail (`MX`).
 - **Adresse cv@jklstudio.cloud** : une redirection chez Hostinger vers la boîte d'Eric, pour le CV et LinkedIn. Elle n'est pas affichée sur le site. Si Hostinger demande une offre e-mail payante, Eric décide avant tout achat.
 
+### Idées mises de côté (liste « plus tard »)
+
+- **jklstudio.cloud gardé pour l'espace créatif** (choix d'Eric, 9 décembre) : le nom « JKL Studio » colle à la musique et aux voyages. Le portfolio passera sur un nouveau domaine au nom d'Eric (conseil : `ericgicquel.com`, neutre pour la France et l'Espagne), à acheter par Eric chez Hostinger. Écartés : un sous-domaine pour le créatif, ou `cv.jklstudio.cloud` pour le portfolio.
+
 ## Nuit du 6 au 7 décembre 2026, suite (CV et LinkedIn)
 
 ### Décisions
