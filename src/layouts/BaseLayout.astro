@@ -127,13 +127,17 @@ const personSchema = {
 	/* Les couleurs du plan : chacune a un seul rôle. */
 	:root {
 		--paper: #f2f4f1; /* le papier du plan */
-		--paper-deep: #e4e8e3; /* zones calmes */
-		--ink: #141414; /* le texte */
-		--ink-soft: #424a45; /* texte secondaire */
+		--paper-deep: #e6eaf2; /* zones calmes, légèrement bleutées */
+		--tint: #e8eefa; /* fond clair tiré du bleu de la ligne (tags, encadrés) */
+		--stroke: var(--line-deep); /* contour des stations : bleu foncé plutôt que noir */
+		--hairline: rgb(18 48 111 / 0.14); /* trait fin de séparation */
+		--shadow: 0 1px 2px rgb(18 48 111 / 0.08), 0 8px 24px -8px rgb(18 48 111 / 0.18);
+		--ink: #1c2333; /* le texte : un bleu nuit très foncé, moins brutal que le noir */
+		--ink-soft: #4a5263; /* texte secondaire */
 		--line: #1b3f94; /* la ligne et la navigation */
 		--line-deep: #12306f;
-		--action: #e1251b; /* les actions (boutons, liens vers l'extérieur) */
-		--action-deep: #a9180f;
+		--action: #d23a2c; /* les actions (boutons, liens vers l'extérieur) */
+		--action-deep: #a5251a;
 		--now: #ffcc1f; /* « maintenant », la position actuelle */
 		--planned: #c4cbc5; /* la ligne pas encore parcourue */
 
@@ -141,7 +145,7 @@ const personSchema = {
 		--branch: 0.5rem; /* épaisseur d'un embranchement */
 		--dot: 2.5rem; /* diamètre d'une station */
 		--rail-gap: clamp(1rem, 2.5vw, 2rem); /* espace entre la ligne et le texte */
-		--radius: 0.375rem;
+		--radius: 0.75rem;
 		--gutter: clamp(1.25rem, 4vw, 4rem);
 		--max: 78rem;
 
@@ -254,10 +258,10 @@ const personSchema = {
 		gap: 0.6em;
 		padding: 0.85em 1.4em 0.75em;
 		border-radius: 999px;
-		border: 3px solid var(--action);
+		border: 2px solid var(--action);
 		background: var(--action);
 		color: #fff;
-		font-weight: 800;
+		font-weight: 700;
 		font-size: 1.0625rem;
 		line-height: 1.1;
 		text-decoration: none;

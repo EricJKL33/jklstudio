@@ -48,8 +48,8 @@ const t = useTranslations(lang);
 	.shot {
 		display: block;
 		margin-bottom: 0.5rem;
-		border: 3px solid var(--ink);
 		border-radius: var(--radius);
+		box-shadow: var(--shadow);
 		overflow: hidden;
 		background: var(--paper-deep);
 		aspect-ratio: 16 / 10;
@@ -67,7 +67,7 @@ const t = useTranslations(lang);
 	h4 {
 		margin: 0;
 		font-size: 1.25rem;
-		font-weight: 800;
+		font-weight: 700;
 		line-height: 1.2;
 	}
 	p {
@@ -84,11 +84,12 @@ const t = useTranslations(lang);
 		padding: 0;
 		list-style: none;
 		font-size: 0.8125rem;
-		font-weight: 700;
+		font-weight: 600;
 	}
 	.tags li {
 		padding: 0.15rem 0.5rem 0.05rem;
-		border: 1.5px solid var(--ink);
+		background: var(--tint);
+		color: var(--line-deep);
 		border-radius: 999px;
 	}
 	.visit {
@@ -99,7 +100,7 @@ const t = useTranslations(lang);
 		margin-top: 0.35rem;
 		/* Le rouge foncé : assez contrasté pour du texte sur le papier */
 		color: var(--action-deep);
-		font-weight: 800;
+		font-weight: 700;
 		text-decoration-thickness: 2px;
 	}
 	.visit:hover {

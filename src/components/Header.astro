@@ -71,7 +71,9 @@ const sections = [
 		gap: 1rem 2rem;
 		padding: 0.75rem var(--gutter);
 		background: var(--paper);
-		border-bottom: 3px solid var(--ink);
+		border-bottom: 1px solid var(--hairline);
+		background: rgb(242 244 241 / 0.88);
+		backdrop-filter: blur(10px);
 	}
 	.brand-link {
 		flex: none;
@@ -90,7 +92,7 @@ const sections = [
 		border-radius: var(--radius);
 		background: var(--line);
 		color: #fff;
-		font-weight: 800;
+		font-weight: 700;
 		font-size: 1.125rem;
 		letter-spacing: -0.01em;
 		text-decoration: none;
@@ -111,28 +113,29 @@ const sections = [
 		align-items: center;
 		gap: 0.45rem;
 		padding-block: 0.4rem;
-		font-weight: 700;
+		font-weight: 600;
 		text-decoration: none;
 		white-space: nowrap;
 	}
 	nav a:hover {
 		text-decoration: underline;
 		text-decoration-color: var(--line);
-		text-decoration-thickness: 3px;
+		text-decoration-thickness: 2px;
 	}
 	.langs {
 		display: flex;
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		border: 2px solid var(--ink);
+		border: 1px solid var(--hairline);
 		border-radius: 999px;
+		background: #fff;
 		overflow: hidden;
 	}
 	.langs a {
 		display: block;
 		padding: 0.3rem 0.65rem 0.15rem;
-		font-weight: 800;
+		font-weight: 600;
 		font-size: 0.875rem;
 		text-decoration: none;
 	}
@@ -140,7 +143,7 @@ const sections = [
 		background: var(--paper-deep);
 	}
 	.langs a[aria-current='page'] {
-		background: var(--ink);
+		background: var(--line);
 		color: #fff;
 	}
 
