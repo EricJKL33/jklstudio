@@ -313,7 +313,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		background: var(--line);
 		color: #fff;
 		font-size: clamp(3.25rem, 9.2vw, 6rem);
-		font-weight: 900;
+		font-weight: 800;
 		line-height: 0.95;
 		letter-spacing: -0.035em;
 	}
@@ -558,7 +558,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	.station h3 {
 		margin: 0;
 		font-size: clamp(1.5rem, 3vw, 2.125rem);
-		font-weight: 800;
+		font-weight: 700;
 	}
 	.place {
 		margin: 0.35rem 0 0.9rem;
@@ -824,7 +824,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			animation: ripple 2.4s ease-out infinite;
 		}
 		.portrait-dot {
-			animation: blink 2.4s ease-in-out infinite;
+			animation: blink 2.4s ease-in-out 3; /* clignote 3 fois puis se calme */
 		}
 	}
 	@keyframes board-in {
