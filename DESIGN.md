@@ -4,14 +4,16 @@ description: A web developer's CV drawn as one transit line, from first job to "
 colors:
   line-blue: "#1b3f94"
   line-blue-deep: "#12306f"
-  signal-red: "#e1251b"
-  signal-red-deep: "#a9180f"
+  signal-red: "#c4402f"
+  signal-red-deep: "#a5251a"
   platform-yellow: "#ffcc1f"
   map-paper: "#f2f4f1"
-  map-paper-deep: "#e4e8e3"
+  map-paper-deep: "#e6eaf2"
+  tint: "#e8eefa"
+  stroke: "#141414"
   planned-grey: "#c4cbc5"
-  ink: "#141414"
-  ink-soft: "#424a45"
+  ink: "#1c2333"
+  ink-soft: "#4a5263"
   white: "#ffffff"
 typography:
   display:
@@ -121,16 +123,16 @@ components:
 
 The CV is a metro line drawn on map paper. One thick line runs the whole page: it leaves the hero as a horizontal route through the eras of a life, turns back with 45-degree chamfers, and descends the left margin through every section to a blue terminus band. Jobs are stations, shipped sites are interchanges branched off the station where they were built, skills are short branch lines of stops. Everything sits on the line; nothing floats on a card.
 
-The system is wayfinding signage, not editorial decoration. Colour is strictly economical: each hue has one job and is never borrowed for another. Type is a single signage face (Overpass) used heavy for boards and plaques and plain for reading. Depth comes from ink rings, thick strokes and solid colour blocks, never from shadows.
+The system is wayfinding signage, not editorial decoration. Colour is strictly economical: each hue has one job and is never borrowed for another. Type is a single signage face (Overpass) used heavy for boards and plaques and plain for reading. Depth comes from black rings, thick strokes and solid colour blocks; one soft shadow is allowed on photos only.
 
-The line is alive with scroll: the full route is laid in planned grey, and the blue travelled stroke advances to a point 60% down the viewport, ringing stations dark as it reaches them. With reduced motion the line is fully drawn and blue; without JavaScript, CSS rails draw a straight blue line.
+The line is alive with scroll: the full route is laid in planned grey, and the blue travelled stroke advances to a point 60% down the viewport; stations keep their black ring throughout, only the line colour shows progress. With reduced motion the line is fully drawn and blue; without JavaScript, CSS rails draw a straight blue line.
 
 **Key Characteristics:**
 - One continuous line, 1.125rem thick, built from straight runs and 45-degree chamfers, drawn from real DOM positions.
-- White station dots ringed in 6px ink; the current position alone is platform yellow.
+- White station dots ringed in 4px black (Eric's choice); the current position alone is platform yellow.
 - Line-blue plaques and boards carry white wayfinding type; station codes (A1-A4) are addresses shared by the nav and the section titles.
 - Signal red means "act": buttons and outbound links only.
-- Flat map paper; no shadows anywhere.
+- Flat map paper; one soft shadow on photos (portrait, project screenshots), nothing else lifts.
 
 ## Colors
 
@@ -141,18 +143,19 @@ A map palette: pale paper, near-black ink, and three signal colours that each me
 - **Line Blue Deep** (#12306f): reserved darker step of the line blue; defined but not yet used on the shipped page.
 
 ### Secondary
-- **Signal Red** (#e1251b): filled action buttons ("Me contacter", "M'écrire sur LinkedIn"). Nothing else.
-- **Signal Red Deep** (#a9180f): button hover, and the text colour of outbound "Voir le site" links on paper, where the brighter red is too light for small text.
+- **Signal Red** (#c4402f, desaturated in the « quieter » pass): filled action buttons ("Me contacter", "M'écrire sur LinkedIn"). Nothing else.
+- **Signal Red Deep** (#a5251a): button hover, and the text colour of outbound "Voir le site" links on paper, where the brighter red is too light for small text.
 
 ### Tertiary
 - **Platform Yellow** (#ffcc1f): "now". The "Vous êtes ici" stop in the hero, the current station dot, the availability dot, and text selection. Never decoration.
 
 ### Neutral
 - **Map Paper** (#f2f4f1): page ground and the sticky header.
-- **Map Paper Deep** (#e4e8e3): quiet zones: takeaway notes, image placeholders, language-switch hover.
+- **Map Paper Deep** (#e6eaf2): quiet zones: takeaway notes, image placeholders, language-switch hover.
 - **Planned Grey** (#c4cbc5): the stretch of line not yet travelled, and unreached branch connectors.
-- **Ink** (#141414): text, station rings, chip outlines, header rule, footer ground, active language.
-- **Ink Soft** (#424a45): secondary text: places, periods under hero stops, section intros, project descriptions.
+- **Ink** (#1c2333): text, a very dark night blue, softer than black.
+- **Stroke** (#141414): the black ring of every station, skill stop and the yellow dots.
+- **Ink Soft** (#4a5263): secondary text: places, periods under hero stops, section intros, project descriptions.
 - **White** (#ffffff): station dot fills, chip fills, and all type on blue or red.
 
 ### Named Rules
@@ -187,25 +190,25 @@ A single column hung off a left rail. Content max width 78rem, side gutter clamp
 
 The hero fills the first viewport (100svh minus the header): a two-column head (name board 1.35fr, tagline and actions 1fr) above a horizontal line of era stops in equal grid columns. Stops from the coding years onward drop 1.75rem, and the line chamfers down to meet them. The name board bleeds to the left edge of the screen like a platform band.
 
-The presentation runs as two text columns (min 22rem). Interchanges lay out projects in an auto-fill grid (min 17rem). Skill families are one row each: plaque, then a continuous track of stops that wraps, with track ends trimmed at each row's first and last stop.
+The presentation runs as two text columns (min 22rem). Interchanges lay out projects in an auto-fill grid (min 17rem). Skill families are one row each on wide screens: plaque, then a continuous track of stops. Below 60rem each family becomes a short vertical branch: the plaque, then its stops one under the other on a vertical track, so no stop is ever left without a track.
 
-Breakpoints: below 60rem the hero head stacks; below 52rem the header nav wraps under the brand; below 44rem the hero line turns vertical, lifted stops flatten, and the whole line runs straight down.
+Breakpoints: below 60rem the hero head stacks (portrait left, tagline and button right on tablet; no forced full-height hero) and skills turn vertical; below 52rem the header nav becomes one horizontally scrolling row under the brand; below 44rem the hero line turns vertical with 2rem stops, name and period on one line, and the whole line runs straight down; below 36rem the brand row scrolls away and only the nav row stays pinned.
 
 ### Named Rules
 **The Lane Rule.** The left lane (gutter + dot + rail gap) belongs to the line. No content, image or band crosses it inside the line world.
 
 ## Elevation & Depth
 
-Flat. There are no box-shadows anywhere in the system. Depth and grouping come from solid colour blocks (blue plaques and bands on paper), thick ink strokes (3px header rule, 3px image frames, 6px station rings), and the layering of the line under its dots. The one z-order rule: dots and section capsules sit above the line.
+Flat, with one exception: a single soft shadow (`--shadow`) under photos (portrait, project screenshots). Depth and grouping come from solid colour blocks (blue plaques and bands on paper), thick ink strokes (1px hairline header rule, 4px station rings), and the layering of the line under its dots. The one z-order rule: dots and section capsules sit above the line.
 
 ### Named Rules
-**The Printed Map Rule.** Nothing lifts off the paper. If an element needs emphasis, give it a plaque or an ink ring, not a shadow.
+**The Printed Map Rule.** Nothing lifts off the paper except photos, by one soft shadow. If an element needs emphasis, give it a plaque or an ink ring, not a shadow.
 
 ## Shapes
 
 Three shape families: the round stop (station dots and skill stops are circles; section-title stations are vertical capsules 1.5 dots tall), the pill (buttons, chips, tags, language switch, 999px), and the plaque (blue labels and quiet notes with a small 0.375rem corner; station codes at 0.25em). The name board is square on the bleed side and barely rounded (0.08em) on its free end. Lines are round-capped and round-joined; every change of direction in the line is a 45-degree chamfer, never a curve or a right angle.
 
-Strokes have a fixed scale: line 1.125rem, branch 0.5rem, station ring 6px, skill-stop ring 4px, image frame and header rule 3px, chip outline 2px, tag outline 1.5px.
+Strokes have a fixed scale: line 1.125rem, branch 0.5rem, station ring 4px, skill-stop ring 3px, header hairline 1px, chip outline 2px, tag outline 1.5px.
 
 ## Components
 
@@ -225,19 +228,19 @@ Round signal pills, confident and loud.
 There are no cards. A project ("interchange") is an unframed column: a 16:10 screenshot in a 3px ink frame with the plaque radius, name, description in ink soft, tags, and a "Voir le site" link in signal red deep with an outbound arrow. Hover scales the screenshot 1.03 over 0.6s inside its frame. The takeaway note is the only filled container: map paper deep, plaque radius, no border.
 
 ### Navigation
-- **Header:** sticky on map paper with a 3px ink bottom rule. Brand as a small line-blue plaque; four nav entries each led by its station code (A1-A4) in 700 ink, hover underline 3px line blue.
-- **Language switch:** a pill segmented control with a 2px ink outline; the current language is ink-filled with white text; hover is map paper deep.
-- **Mobile:** nav wraps onto a second row under the brand; all entries stay visible.
-- **Footer:** ink ground, pale grey text, white bold links.
+- **Header:** sticky on map paper with a 1px hairline bottom rule. The entry of the section being read is underlined in line blue (aria-current). Brand as a small line-blue plaque; four nav entries each led by its station code (A1-A4) in 700 ink, hover underline 3px line blue.
+- **Language switch:** a pill segmented control with a 2px ink outline; the current language is line-blue-filled with white text; hover is map paper deep.
+- **Mobile:** nav is one row under the brand that scrolls sideways, with a fade on the right; the active entry scrolls into view. Tap targets about 40px.
+- **Footer:** line-blue-deep ground, pale blue text (#d4dcf0), white bold links. Always at the bottom of the screen, even on short pages.
 
 ### The Line (signature)
-One SVG path behind the content, computed from real stop and dot positions: straight runs and 45-degree chamfers, 1.125rem stroke, round caps. Drawn twice: planned grey underneath, line blue on top, advancing with scroll to 60% of the viewport. Stations not yet reached have mid-grey rings and grey branches; reached ones ring in ink. Reduced motion: fully drawn, no tracking. No JavaScript: CSS pseudo-element rails draw straight blue segments. Hero stops enter with a 0.4rem rise, staggered 0.1s, ease-out cubic-bezier(0.16, 1, 0.3, 1).
+One SVG path behind the content, computed from real stop and dot positions: straight runs and 45-degree chamfers, 1.125rem stroke, round caps. Drawn twice: planned grey underneath, line blue on top, advancing with scroll to 60% of the viewport. Stations keep their black ring whether reached or not; unreached branch connectors (interchanges and skill plaques) are planned grey. Reduced motion: fully drawn, no tracking. No JavaScript: CSS pseudo-element rails draw straight blue segments. Hero stops enter with a 0.4rem rise, staggered 0.1s, ease-out cubic-bezier(0.16, 1, 0.3, 1).
 
 ### Station Dot and Section Station
-White disc, 2.5rem, 6px ink ring. The current station is platform yellow, scaled 1.2. Section titles are stations too: a white capsule 2.5rem by 3.75rem with the same ring, centred on the rail beside the title.
+White disc, 2.5rem, 4px black ring. The current station is platform yellow, scaled 1.2. Section titles are stations too: a white capsule 2.5rem by 3.75rem with the same ring, centred on the rail beside the title.
 
 ### Interchange and Skill Plaques
-Line-blue plaques with white 800 type, joined to the rail by a 0.5rem branch connector that spans the rail gap. Skill plaques are 2.25rem tall and lead a continuous 0.5rem track of small stops (1.1rem white discs, 4px ink ring), each skill name under its stop.
+Line-blue plaques with white 800 type, joined to the rail by a 0.5rem branch connector that spans the rail gap. Skill plaques are 2.25rem tall and lead a continuous 0.5rem track of small stops (1.1rem white discs, 3px black ring), each skill name under its stop (beside it in the vertical small-screen form).
 
 ### Name Board
 The h1: a line-blue band bleeding from the screen edge, the role in pale blue above the name in white 900 display type.
@@ -258,7 +261,7 @@ Sits on the terminus band, to the right of the headline (stacked below it under 
 - **Do** keep the left lane (gutter + 2.5rem dot + rail gap) clear for the line in every section.
 - **Do** turn the line only at 45 degrees, with round caps and joins, 1.125rem thick.
 - **Do** lead section titles and nav entries with their station code (A1, A2...).
-- **Do** use signal red deep (#a9180f) for red text on paper; reserve bright signal red for filled buttons.
+- **Do** use signal red deep (#a5251a) for red text on paper; reserve bright signal red for filled buttons.
 - **Do** provide the no-JS rail and the reduced-motion fully-drawn line for any new stretch of line.
 
 ### Don't:

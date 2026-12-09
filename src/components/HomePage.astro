@@ -484,7 +484,8 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	}
 	.about-body p {
 		margin: 0 0 1.1rem;
-		max-width: 62ch;
+		/* Overpass a des lettres larges et étroites : une largeur fixe garde ~75 signes par ligne */
+		max-width: 34rem;
 		break-inside: avoid;
 	}
 	.about-body .lead {
@@ -492,8 +493,8 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		max-width: 34ch;
 		margin-bottom: 2rem;
 		font-size: clamp(1.375rem, 2.6vw, 1.875rem);
-		font-weight: 700;
-		line-height: 1.35;
+		font-weight: 600;
+		line-height: 1.4;
 		letter-spacing: -0.01em;
 	}
 
@@ -566,11 +567,13 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		color: var(--ink-soft);
 	}
 	.desc {
-		max-width: 65ch;
+		/* Overpass a des lettres larges et étroites : une largeur fixe garde ~75 signes par ligne */
+		max-width: 34rem;
 		margin: 0 0 0.9rem;
 	}
 	.takeaway {
-		max-width: 62ch;
+		/* Overpass a des lettres larges et étroites : une largeur fixe garde ~75 signes par ligne */
+		max-width: 34rem;
 		margin: 0 0 1rem;
 		padding: 0.75rem 1rem 0.6rem;
 		border-radius: var(--radius);
@@ -661,6 +664,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		height: var(--branch);
 		margin-top: calc(var(--branch) / -2);
 		background: var(--line);
+		transition: background-color 0.3s var(--ease-out);
 	}
 	.branch-line ul {
 		display: flex;
@@ -886,20 +890,83 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			animation: lit 0.6s var(--ease-out);
 		}
 	}
-	/* Une station que la ligne n'a pas encore atteinte reste en attente */
-	.is-tracking .dot:not(.is-reached),
-	.is-tracking .section-title:not(.is-reached)::before {
-		border-color: #8f9893;
-	}
-	.is-tracking .station:not(.is-reached) .branch {
+	/* Une station que la ligne n'a pas encore atteinte garde son contour noir :
+	   seul le trait (gris, puis bleu) montre l'avancée. Les embranchements suivent. */
+	.is-tracking .station:not(.is-reached) .branch,
+	.is-tracking .branch-line:not(.is-reached) h3::before {
 		background: var(--planned);
 	}
 
 	/* ─── Petits écrans ─── */
 	@media (max-width: 60rem) {
+		.hero {
+			/* Plus de hauteur forcée : elle créait un grand vide entre le panneau et la photo */
+			min-height: auto;
+			justify-content: flex-start;
+		}
 		.hero-head {
 			grid-template-columns: 1fr;
 			align-items: start;
+		}
+		/* Tablette : la photo à gauche, le texte et le bouton à droite */
+		.hero-copy {
+			display: grid;
+			grid-template-columns: auto minmax(0, 1fr);
+			column-gap: clamp(1.5rem, 4vw, 2.5rem);
+			align-items: center;
+		}
+		.portrait {
+			grid-row: span 2;
+			margin: 0;
+		}
+		.tagline {
+			margin-bottom: 1.25rem;
+		}
+
+		/* Compétences : chaque famille devient un petit embranchement vertical,
+		   la plaque en haut et les arrêts les uns sous les autres.
+		   Fini les rangées coupées et les arrêts isolés. */
+		.network {
+			gap: 1.5rem;
+		}
+		.branch-line {
+			flex-direction: column;
+			row-gap: 0;
+		}
+		.branch-line ul {
+			flex: none;
+			flex-direction: column;
+			row-gap: 0;
+			/* La piste part du milieu du premier arrêt, sous la plaque */
+			margin-left: 0.85rem;
+			padding-top: 0.4rem;
+		}
+		.branch-line li,
+		.branch-line li.row-start,
+		.branch-line li.row-end {
+			flex-direction: row;
+			gap: 0.75rem;
+			padding: 0.3rem 0;
+			white-space: normal;
+		}
+		.branch-line li::before {
+			flex: none;
+		}
+		.branch-line li::after,
+		.branch-line li.row-start::after,
+		.branch-line li.row-end::after {
+			left: calc(0.55rem - var(--branch) / 2);
+			right: auto;
+			top: 0;
+			bottom: 0;
+			width: var(--branch);
+			height: auto;
+		}
+		.branch-line li:first-child::after {
+			top: -0.4rem;
+		}
+		.branch-line li:last-child::after {
+			bottom: 50%;
 		}
 	}
 	@media (max-width: 44rem) {
@@ -924,13 +991,37 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		}
 		.hero-line a {
 			display: grid;
-			grid-template-columns: var(--dot) 1fr;
+			grid-template-columns: var(--dot) auto 1fr;
 			column-gap: 1rem;
 			align-items: center;
 		}
 		.stop {
-			grid-row: span 2;
 			margin: 0;
+		}
+		.stop-period {
+			justify-self: end;
+		}
+		.hero-copy {
+			grid-template-columns: 1fr;
+		}
+		.portrait {
+			grid-row: auto;
+			margin-bottom: 1.5rem;
+		}
+	}
+	@media (max-width: 44rem) {
+		/* Téléphone : des arrêts plus petits et plus serrés, pour arriver plus vite
+		   aux sites réalisés. Le décalage garde leur centre sur l'axe de la grande ligne. */
+		.hero-line {
+			/* 2rem : assez pour cacher la rame (30 px de large) quand elle s'arrête */
+			--dot: 2rem;
+		}
+		.hero-line ol {
+			gap: 0.5rem;
+			padding-left: 0.25rem;
+		}
+		.hero-line li::before {
+			bottom: calc(-50% - 0.5rem);
 		}
 	}
 </style>
@@ -953,7 +1044,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		const hereLabels = [...heroOl.querySelectorAll<HTMLElement>('.here .stop-name, .here .stop-period')];
 		const firstDot = route.querySelector<HTMLElement>('.dot')!;
 		const stationEls = [...route.querySelectorAll<HTMLElement>('.station')];
-		const titles = [...world.querySelectorAll<HTMLElement>('.section .section-title')];
+		const branchLines = [...world.querySelectorAll<HTMLElement>('.branch-line')];
 		const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 		const train = svg.querySelector<SVGGElement>('.train')!;
@@ -1044,8 +1135,8 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 				// Une fois atteinte, la station reste dévoilée (pas de clignotement en remontant)
 				if (reached) station.classList.add('is-seen');
 			}
-			for (const title of titles) {
-				title.classList.toggle('is-reached', centre(title)[1] <= tip);
+			for (const line of branchLines) {
+				line.classList.toggle('is-reached', centre(line.querySelector('h3')!)[1] <= tip);
 			}
 		};
 
@@ -1084,7 +1175,6 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		// jusqu'à « Vous êtes ici », et chaque arrêt s'allume à son passage
 		const intro = () => {
 			const duration = 3400;
-			const hereLength = stopLengths[stopLengths.length - 1];
 			const lit = new Set<number>();
 			// Démarrage et freinage en douceur, comme une vraie rame
 			const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
@@ -1097,6 +1187,9 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 				introDrawn = ease(progress) * fixedLength;
 				follow();
 
+				// La longueur est relue à chaque image : la page peut être remesurée
+				// pendant le trajet (polices, redimensionnement)
+				const hereLength = stopLengths[stopLengths.length - 1];
 				// La rame se place sur la ligne et s'oriente dans le sens du trajet
 				const at = Math.min(introDrawn, hereLength);
 				const p = travelled.getPointAtLength(at);
@@ -1117,6 +1210,8 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 					requestAnimationFrame(frame);
 				} else {
 					introDrawn = null;
+					// Arrivée : la rame disparaît dans tous les cas
+					train.classList.remove('is-running');
 					world.classList.add('has-arrived');
 					follow();
 				}

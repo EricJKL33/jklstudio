@@ -97,7 +97,9 @@ const t = useTranslations(lang);
 		align-items: center;
 		gap: 0.25rem;
 		align-self: flex-start;
-		margin-top: 0.35rem;
+		/* Zone de clic agrandie au doigt, sans changer la place du lien */
+		margin: -0.2rem 0 -0.6rem;
+		padding-block: 0.55rem 0.6rem;
 		/* Le rouge foncé : assez contrasté pour du texte sur le papier */
 		color: var(--action-deep);
 		font-weight: 700;

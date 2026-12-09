@@ -2,6 +2,27 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+## 10 décembre 2026 (passe du skill impeccable, branche claude/adoucir-design)
+
+Critique impeccable de l'accueil : 23/32 (« bon »), conception jugée propre au projet (pas générique). Détecteur : aucun motif « IA » repéré ; restaient des lignes de texte trop longues et un petit écart entre DESIGN.md et le code.
+
+### Décisions
+
+- **Compétences en petits embranchements verticaux sous 60rem** (téléphone et tablette). Pourquoi : les rangées qui revenaient à la ligne laissaient des arrêts isolés, sans piste, qui avaient l'air d'un bug.
+- **En-tête sur téléphone : le menu sur une seule rangée qui défile au doigt**, avec un fondu à droite. En descendant, la rangée du nom sort de l'écran et seul le menu reste accroché (40 px au lieu de 131 px). L'entrée de la section en cours est soulignée.
+- **Hero tablette** : photo à gauche, texte et bouton à droite, sans hauteur forcée. Fini le grand vide.
+- **Ligne du haut sur téléphone plus compacte** (nom et dates sur une ligne) : on arrive plus vite aux sites réalisés.
+- **Contour noir gardé sur toutes les stations**, même pas encore atteintes (choix d'Eric). Seul le trait gris ou bleu montre l'avancée ; les embranchements des compétences suivent la même règle.
+- **Plus doux** : le paragraphe d'introduction de A1 passe de 700 à 600 ; lignes de lecture limitées à 34rem (environ 75 signes).
+- **Finitions** : pied de page toujours en bas de l'écran (pages merci et 404), point médian « · » rééquilibré, zones de clic agrandies (« Voir le site », GitHub et LinkedIn du pied de page, langues), la rame d'ouverture disparaît toujours à l'arrivée (elle pouvait rester garée si la page se remesurait pendant le trajet).
+- **Laissé tel quel** : le panneau au nom (padding serré signalé par le détecteur, voulu : c'est un panneau de quai) ; les deux « Vous êtes ici » jaunes (haut de page et parcours : c'est le même point).
+- **DESIGN.md remis à jour** avec les vraies valeurs (rouge adouci, texte bleu nuit, une seule ombre sur les photos, contours 4px).
+
+### Idées mises de côté (liste « plus tard »)
+
+- **Parcours sur ordinateur** : la colonne de texte n'occupe qu'environ la moitié de la largeur ; on pourrait mieux utiliser la droite (par exemple les correspondances à côté de la station).
+- **Montrer un site réalisé plus tôt** sur téléphone (un aperçu des correspondances dès les premiers écrans).
+
 ## 7 au 9 décembre 2026 (domaine chez Hostinger)
 
 ### Décisions

@@ -12,7 +12,7 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-	<p>© {year} {profile.name} · JKL Studio. {t('footer.rights')}</p>
+	<p>© {year} {profile.name} <span class="sep">·</span> JKL Studio. {t('footer.rights')}</p>
 	<ul>
 		<li><a href={profile.links.github} rel="me">GitHub</a></li>
 		<li><a href={profile.links.linkedin} rel="me">LinkedIn</a></li>
@@ -33,14 +33,23 @@ const year = new Date().getFullYear();
 	p {
 		margin: 0;
 	}
+	/* Overpass colle le point médian au mot suivant : on rééquilibre l'espace */
+	.sep {
+		padding-right: 0.2em;
+	}
 	ul {
 		display: flex;
-		gap: 1.5rem;
+		align-items: center;
+		gap: 0.5rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
+	/* Zone de clic confortable au doigt (le lien seul faisait 19 px de haut) */
 	a {
+		display: inline-block;
+		padding: 0.6rem 0.5rem 0.45rem;
+		margin-block: -0.6rem -0.45rem;
 		color: #fff;
 		font-weight: 700;
 	}
