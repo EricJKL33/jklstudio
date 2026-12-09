@@ -108,9 +108,11 @@ const sections = [
 	}
 	nav a {
 		display: inline-flex;
-		align-items: center;
+		/* Alignés sur la ligne de base : le code A1 et le mot partagent la même ligne d'écriture */
+		align-items: baseline;
 		gap: 0.45rem;
-		padding-block: 0.4rem;
+		/* Overpass dessine ses lettres un peu haut : on compense pour centrer le menu sur le nom */
+		padding-block: 0.55rem 0.25rem;
 		font-weight: 600;
 		text-decoration: none;
 		white-space: nowrap;
