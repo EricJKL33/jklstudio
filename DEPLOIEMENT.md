@@ -1,4 +1,4 @@
-# Mettre le site en ligne sur jklstudio.cloud
+# Mettre le site en ligne sur cv.jklstudio.cloud
 
 Le site est hébergé gratuitement chez **Netlify**. Le code est déjà prêt : `netlify.toml` dit à Netlify comment construire le site, et le formulaire de contact fonctionne grâce à **Netlify Forms**, sans aucune clé à cacher.
 
@@ -22,14 +22,17 @@ Temps estimé : 30 à 40 minutes, plus l'attente de la propagation du domaine (d
 
 Les messages de robots détectés par le piège anti-spam (champ invisible) et par le filtre de Netlify sont rangés à part, dans **Spam submissions**.
 
-## 3. Brancher le domaine jklstudio.cloud chez Hostinger (10 min, puis attente)
+## 3. Brancher cv.jklstudio.cloud chez Hostinger (10 min, puis attente)
 
-Le domaine reste chez Hostinger : on ne change **pas** les serveurs de noms (nameservers). On modifie seulement deux enregistrements de la zone DNS, pour que le site pointe vers Netlify. Les enregistrements d'e-mail (`MX`, `TXT`) restent tels quels, ce qui garde la redirection `cv@` de la section 4 fonctionnelle.
+Le portfolio vit sur le **sous-domaine** `cv.jklstudio.cloud`. La racine `jklstudio.cloud` est gardée pour le futur espace créatif : en attendant, elle renvoie vers le portfolio (règle dans `netlify.toml`, en redirection temporaire 302 pour pouvoir la reprendre plus tard).
+
+Le domaine reste chez Hostinger : on ne change **pas** les serveurs de noms (nameservers). Les enregistrements d'e-mail (`MX`, `TXT`) restent tels quels.
 
 ### Côté Netlify
 
-1. Dans le projet : **Domain management > Add a domain**, saisir `jklstudio.cloud`, valider.
-2. Netlify propose aussi `www.jklstudio.cloud` : accepter. Il affiche alors « Awaiting External DNS » et les valeurs à mettre chez Hostinger. Garde cet onglet ouvert.
+1. Dans le projet : **Domain management > Add a domain**, saisir `cv.jklstudio.cloud`, valider. Il devient le domaine principal.
+2. Toujours dans **Domain management**, **Add domain alias** : `jklstudio.cloud`, puis une deuxième fois `www.jklstudio.cloud`. Ces deux adresses servent seulement à rediriger vers le portfolio.
+3. Netlify affiche « Awaiting External DNS » à côté de chaque adresse : c'est normal tant que Hostinger n'est pas réglé.
 
 ### Côté Hostinger (hPanel)
 
@@ -39,25 +42,27 @@ Le domaine reste chez Hostinger : on ne change **pas** les serveurs de noms (nam
    - si tu as aussi un hébergement Hostinger : **Sites web** > ton site > **Avancé** > **Éditeur de zone DNS**.
 
    Si Hostinger dit que la zone n'est pas modifiable, c'est que le domaine n'utilise pas ses serveurs de noms : dis-le-moi avant d'aller plus loin.
-3. Si un **CDN Hostinger** est activé sur le site, le désactiver d'abord (Hostinger le demande avant de modifier l'enregistrement `A` de `@`).
-4. Dans la liste des enregistrements, **supprimer** (icône corbeille) :
-   - les enregistrements `A` dont le nom est `@` ;
-   - les enregistrements `AAAA` dont le nom est `@` ou `www` ;
-   - l'enregistrement `CNAME` (ou `A`) dont le nom est `www`.
+3. Si un **CDN Hostinger** est activé, le désactiver d'abord.
+4. **Supprimer** (icône corbeille) les enregistrements `A` et `AAAA` dont le nom est `@`, et celui (`CNAME`, `A` ou `AAAA`) dont le nom est `www`. **Ne touche pas** aux `MX`, `TXT`, `CAA` : ils servent à l'e-mail et à la sécurité.
+5. **Ajouter** trois enregistrements, TTL laissé par défaut :
 
-   **Ne touche pas** aux `MX`, `TXT`, `CAA` ni aux autres noms : ils servent à l'e-mail et à la sécurité.
-5. **Ajouter** un enregistrement :
-   - Type `A`, Nom `@`, Pointe vers `75.2.60.5`, TTL laissé par défaut (14400). Cliquer **Ajouter un enregistrement**.
-6. **Ajouter** un deuxième enregistrement :
-   - Type `CNAME`, Nom `www`, Cible `jklstudio.netlify.app` (ou l'adresse provisoire de l'étape 1), TTL par défaut. Cliquer **Ajouter un enregistrement**.
+   | Type | Nom | Pointe vers |
+   |---|---|---|
+   | `CNAME` | `cv` | `jklstudio.netlify.app` |
+   | `A` | `@` | `75.2.60.5` |
+   | `CNAME` | `www` | `jklstudio.netlify.app` |
+
+   Le premier fait marcher le portfolio. Les deux autres servent à la redirection de la racine vers le portfolio.
 
 ### Ensuite
 
-1. Attendre la propagation : souvent moins d'une heure, parfois jusqu'à 24 heures. Dans Netlify, le domaine passe de « Awaiting External DNS » à vérifié.
-2. Le **HTTPS** (le cadenas) se met en place tout seul avec un certificat gratuit Let's Encrypt. S'il tarde : **Domain management > HTTPS > Verify DNS configuration**, puis **Provision certificate**.
-3. Vérifier : https://jklstudio.cloud affiche le site, et https://www.jklstudio.cloud redirige vers https://jklstudio.cloud (règle déjà prévue dans `netlify.toml`).
+1. Attendre la propagation : souvent moins d'une heure, parfois jusqu'à 24 heures. Dans Netlify, les adresses passent de « Awaiting External DNS » à vérifiées.
+2. Le **HTTPS** se met en place tout seul (certificat gratuit Let's Encrypt). S'il tarde : **Domain management > HTTPS > Verify DNS configuration**, puis **Provision certificate**.
+3. Vérifier : https://cv.jklstudio.cloud affiche le site ; https://jklstudio.cloud et https://www.jklstudio.cloud y renvoient.
 
 Les valeurs `75.2.60.5` et `jklstudio.netlify.app` viennent de la documentation Netlify (« Configure external DNS ») : si l'interface Netlify affiche d'autres valeurs pour ton projet, ce sont elles qui comptent.
+
+**Le jour où l'espace créatif existe** : supprimer les deux règles de redirection de `netlify.toml`, retirer les alias `jklstudio.cloud` et `www` de ce projet Netlify, et les ajouter au nouveau site.
 
 ## 4. L'adresse cv@jklstudio.cloud (facultatif)
 
@@ -74,8 +79,8 @@ L'adresse `cv@jklstudio.cloud` n'est **pas** affichée sur le site (le formulair
 ## 5. Après la mise en ligne
 
 - Tester le site sur téléphone, dans les trois langues.
-- Tester l'aperçu de partage : coller `https://jklstudio.cloud` dans le Post Inspector de LinkedIn (https://www.linkedin.com/post-inspector/). L'image `og-image.jpg` doit apparaître.
-- Facultatif : déclarer le site dans Google Search Console (https://search.google.com/search-console) et y envoyer le plan du site `https://jklstudio.cloud/sitemap-index.xml`.
+- Tester l'aperçu de partage : coller `https://cv.jklstudio.cloud` dans le Post Inspector de LinkedIn (https://www.linkedin.com/post-inspector/). L'image `og-image.jpg` doit apparaître.
+- Facultatif : déclarer le site dans Google Search Console (https://search.google.com/search-console) et y envoyer le plan du site `https://cv.jklstudio.cloud/sitemap-index.xml`.
 
 ## Limites de l'offre gratuite Netlify (à connaître)
 

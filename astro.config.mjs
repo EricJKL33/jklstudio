@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
 	// L'adresse définitive du site : elle sert à construire les liens absolus
 	// (balise canonical, versions de langue, plan du site pour Google).
-	site: 'https://jklstudio.cloud',
+	site: 'https://cv.jklstudio.cloud',
 
 	// Trois langues : le français est la langue par défaut (servie sur "/"),
 	// l'anglais est servi sous "/en/" et l'espagnol sous "/es/".

@@ -30,9 +30,19 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# L'adresse sans « www » est l'adresse principale
+# Le portfolio vit sur cv.jklstudio.cloud. La racine jklstudio.cloud est réservée
+# au futur espace créatif d'Eric : en attendant, elle renvoie vers le portfolio.
+# Code 302 (temporaire) et non 301 : les navigateurs ne le gardent pas en mémoire,
+# donc la racine pourra accueillir un autre site plus tard sans souci.
+[[redirects]]
+  from = "https://jklstudio.cloud/*"
+  to = "https://cv.jklstudio.cloud/:splat"
+  status = 302
+  force = true
+
 [[redirects]]
   from = "https://www.jklstudio.cloud/*"
-  to = "https://jklstudio.cloud/:splat"
-  status = 301
+  to = "https://cv.jklstudio.cloud/:splat"
+  status = 302
   force = true
+

@@ -1,6 +1,6 @@
 # JKL Studio · Eric Gicquel
 
-Mon portfolio-CV en ligne, en français, anglais et espagnol : **https://jklstudio.cloud**
+Mon portfolio-CV en ligne, en français, anglais et espagnol : **https://cv.jklstudio.cloud**
 
 Mon parcours est dessiné comme une ligne de métro : chaque métier est une station, les sites que j'ai réalisés sont des correspondances, et les compétences sont des embranchements.
 

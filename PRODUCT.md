@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Astro (static output), no React or other UI framework. Plain CSS scoped in components. Trilingual routing via Astro i18n: French default on `/`, English on `/en/`, Spanish on `/es/`. Production domain: https://jklstudio.cloud.
+Astro (static output), no React or other UI framework. Plain CSS scoped in components. Trilingual routing via Astro i18n: French default on `/`, English on `/en/`, Spanish on `/es/`. Production address: https://cv.jklstudio.cloud (the root jklstudio.cloud is reserved for Eric's future creative space and temporarily redirects to the portfolio).
 
 ## Users
 
@@ -38,7 +38,7 @@ Visitors come from LinkedIn, job applications and GitHub (EricJKL33). The site i
 
 ## Brand Commitments
 
-- Displayed name: **Eric Gicquel** (not the pseudonym). "JKL" / "JKL Studio" is his personal mark (domain jklstudio.cloud, GitHub EricJKL33); a JKL logo exists (to be supplied by Eric).
+- Displayed name: **Eric Gicquel** (not the pseudonym). "JKL" / "JKL Studio" is his personal mark (domain jklstudio.cloud, portfolio on cv.jklstudio.cloud, GitHub EricJKL33); a JKL logo exists (to be supplied by Eric).
 - Voice: warm, direct, confident without hype; first person.
 
 ## Evidence on Hand

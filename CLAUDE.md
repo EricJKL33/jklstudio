@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Portfolio personnel d'Eric Gicquel, « factotum technique » (pas « développeur full-stack », choix d'Eric : mettre en avant l'adaptation, l'apprentissage et le fil technique de son parcours, plus l'IA) : un grand CV dessiné comme une ligne de métro (design « La ligne »). Site vitrine trilingue, destiné d'abord aux recruteurs (France, puis Espagne en 2027), ensuite aux clients potentiels. Domaine de production prévu : https://jklstudio.cloud.
+Portfolio personnel d'Eric Gicquel, « factotum technique » (pas « développeur full-stack », choix d'Eric : mettre en avant l'adaptation, l'apprentissage et le fil technique de son parcours, plus l'IA) : un grand CV dessiné comme une ligne de métro (design « La ligne »). Site vitrine trilingue, destiné d'abord aux recruteurs (France, puis Espagne en 2027), ensuite aux clients potentiels. Adresse de production : https://cv.jklstudio.cloud (la racine jklstudio.cloud est réservée au futur espace créatif d'Eric et redirige vers le portfolio en attendant).
 
 Dépôt GitHub : https://github.com/EricJKL33/jklstudio (public ; les commits utilisent l'adresse noreply GitHub, jamais l'e-mail perso).
 
@@ -75,5 +75,5 @@ Règle pratique : un texte à modifier se change dans `src/data/content.ts` ou `
 ## Étapes prévues
 
 1. Fait : structure, trois langues, hero animé, logo, photo, formulaire de contact, image de partage, config Netlify.
-2. Mise en ligne sur jklstudio.cloud : suivre DEPLOIEMENT.md (compte Netlify et DNS à faire par Eric).
+2. Mise en ligne sur cv.jklstudio.cloud : suivre DEPLOIEMENT.md (compte Netlify et DNS à faire par Eric).
 3. Janvier : CV PDF aligné sur le site, LinkedIn en trois langues.

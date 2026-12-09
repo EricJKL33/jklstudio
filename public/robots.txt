@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jklstudio.cloud/sitemap-index.xml
+Sitemap: https://cv.jklstudio.cloud/sitemap-index.xml
