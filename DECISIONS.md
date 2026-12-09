@@ -6,6 +6,8 @@ Les choix faits sur le projet, avec leur raison, et les idées mises de côté p
 
 ### Décisions
 
+- **Mise en ligne le 9 décembre 2026** sur https://cv.jklstudio.cloud (Netlify, formulaire actif, HTTPS). La racine et `www` redirigent vers le portfolio.
+
 - **Portfolio sur `cv.jklstudio.cloud`** (choix d'Eric, 9 décembre). La racine `jklstudio.cloud` est réservée au futur espace créatif et renvoie vers le portfolio en attendant (redirection temporaire 302, pour pouvoir la reprendre sans que les navigateurs gardent l'ancienne règle). Pourquoi : gratuit, et `cv.` dit tout de suite au recruteur ce qu'il va trouver. Écartés : acheter un domaine au nom d'Eric (payant, Eric ne veut pas), garder `jklstudio.netlify.app` (moins pro), un sous-domaine gratuit d'un service tiers.
 - **Image de partage et CV PDF** mis à jour avec la nouvelle adresse.
 
@@ -15,6 +17,7 @@ Les choix faits sur le projet, avec leur raison, et les idées mises de côté p
 ### Idées mises de côté (liste « plus tard »)
 
 - **jklstudio.cloud gardé pour l'espace créatif** (idée d'Eric, 9 décembre) : le nom « JKL Studio » colle à la musique et aux voyages. Elle passe dans les décisions ci-dessus.
+- **Adresse cv@jklstudio.cloud** : repoussée. Le domaine n'a aucun enregistrement e-mail (MX) et Hostinger demandera sûrement une offre payante. Pas nécessaire pour lancer : le formulaire et LinkedIn suffisent.
 
 ## Nuit du 6 au 7 décembre 2026, suite (CV et LinkedIn)
 
