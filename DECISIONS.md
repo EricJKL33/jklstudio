@@ -12,6 +12,9 @@ Les choix faits sur le projet, avec leur raison, et les idées mises de côté p
   - la rame freine et son phare clignote ;
   - six ondes aux couleurs des six lignes partent du bout de la ligne : toutes les lignes se retrouvent au terminus ;
   - le titre « Terminus : on se parle ? » bascule mot à mot, comme le panneau à volets du haut de page.
+- **Une station terminus aux couleurs de toutes les lignes** (demande d'Eric) : la ligne finit dessus. Quand la rame y entre, l'animation du terminus se joue, et c'est seulement à ce moment que la section contact apparaît : le bleu se répand depuis la station, puis le titre, le texte, les boutons et les champs arrivent un par un. Avant, il n'y a rien : c'est la surprise.
+- **Le formulaire n'est jamais bloqué** : le lien « Contact », le bouton « Me contacter », une adresse en #contact, le clavier ou le mouvement réduit affichent la section tout de suite. Le contenu reste toujours dans la page pour les lecteurs d'écran.
+- **La rame colle au bout du trait** (correctif du 10 décembre) : plus d'inertie ni d'arrêt à quai, à la demande d'Eric.
 - **Mouvement réduit** : pas de rame, et au terminus les ondes apparaissent sur place puis s'effacent, sans bouger.
 - **Écarté** : faire s'allumer les stations du parcours en cascade à l'arrivée. Elles sont hors de l'écran à ce moment-là, l'effet ne se verrait pas.
 

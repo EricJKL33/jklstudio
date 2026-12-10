@@ -243,6 +243,10 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			}
 		</div>
 	</section>
+
+	<!-- La station terminus : toutes les lignes du réseau s'y retrouvent.
+	     La ligne finit ici ; quand la rame y entre, la section contact apparaît. -->
+	<div class="last-stop" aria-hidden="true"><span class="last-dot"></span></div>
 </div>
 
 <!-- ─── A4 Contact : le terminus ─── -->
@@ -283,6 +287,36 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		overflow-x: clip;
 		/* La ligne descend jusqu'au bandeau du terminus */
 		padding-bottom: clamp(3rem, 7vw, 5rem);
+	}
+	/* La station terminus, aux couleurs de toutes les lignes (seulement avec la ligne dessinée) */
+	.last-stop {
+		display: none;
+		position: relative;
+		height: calc(var(--dot) * 1.6 + 1rem);
+	}
+	.has-metro .last-stop {
+		display: block;
+	}
+	.last-dot {
+		position: absolute;
+		top: 0.5rem;
+		left: var(--x, 3rem);
+		z-index: 1;
+		width: calc(var(--dot) * 1.6);
+		aspect-ratio: 1;
+		translate: -50% 0;
+		border-radius: 50%;
+		border: 4px solid var(--stroke);
+		background:
+			radial-gradient(circle, #fff 0 33%, var(--stroke) 34% 38%, transparent 39%),
+			conic-gradient(
+				var(--l-creation) 0 16.66%,
+				var(--l-technique-2) 0 33.33%,
+				var(--l-code-2) 0 50%,
+				var(--l-service) 0 66.66%,
+				var(--l-transmettre) 0 83.33%,
+				var(--l-vie) 0
+			);
 	}
 	.metro {
 		position: absolute;
@@ -836,8 +870,47 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 
 	/* ─── A4 Contact : le terminus ─── */
 	.terminus {
+		position: relative;
+		isolation: isolate;
 		background: var(--line);
 		color: #fff;
+	}
+	/* Le bleu du terminus est une couche à part : à l'arrivée de la rame,
+	   il se répand depuis le bout de la ligne (--fx) et remplit la section */
+	.terminus::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--line);
+	}
+	/* En attente de la rame : le papier du plan, le contenu encore effacé
+	   (il reste dans la page : lecteurs d'écran, clavier et lien « Contact » l'affichent aussitôt) */
+	.terminus.is-waiting,
+	.terminus.is-filling {
+		background: transparent;
+	}
+	.terminus.is-waiting::before {
+		clip-path: circle(0 at var(--fx, 10%) var(--fy, 0));
+	}
+	.terminus.is-waiting :global(.reveal) {
+		opacity: 0;
+		transform: translateY(1.25rem);
+	}
+	/* Le titre ne fait qu'apparaître : son mouvement, c'est la bascule des mots */
+	.terminus.is-waiting :global(.section-title.reveal) {
+		transform: none;
+	}
+	.terminus.is-filling::before {
+		clip-path: circle(160% at var(--fx, 10%) var(--fy, 0));
+		transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+	}
+	/* Puis tout apparaît en cascade : titre, texte, boutons, champs du formulaire */
+	.terminus.is-filling :global(.reveal) {
+		transition:
+			opacity 0.6s var(--ease-out),
+			transform 0.6s var(--ease-out);
+		transition-delay: calc(0.35s + var(--r, 0) * 0.08s);
 	}
 	/* Sur le bleu, le contour de focus (navigation au clavier) passe en jaune pour rester visible */
 	.terminus :focus-visible {
@@ -989,6 +1062,10 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			animation: headlight 0.3s ease-in-out 4 alternate;
 		}
 		/* Chaque mot se retourne comme un volet, sans jamais disparaître */
+		/* La station terminus s'illumine quand la rame y entre */
+		.is-arriving .last-dot {
+			animation: last-lit 0.8s var(--ease-out);
+		}
 		.terminus.is-arriving .tw {
 			animation: tw-flip 0.5s var(--ease-out);
 			animation-delay: calc(0.3s + var(--w) * 0.09s);
@@ -1020,6 +1097,11 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	@keyframes ring-fade {
 		30% {
 			opacity: 0.85;
+		}
+	}
+	@keyframes last-lit {
+		35% {
+			scale: 1.2;
 		}
 	}
 	@keyframes tw-flip {
@@ -1259,9 +1341,24 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 		const train = svg.querySelector<SVGGElement>('.train')!;
+		const lastDot = world.querySelector<HTMLElement>('.last-dot');
+		let lastY = 0; // hauteur de la station terminus, là où finit la ligne
 		const arrival = svg.querySelector<SVGGElement>('.arrival')!;
 		const terminus = document.querySelector<HTMLElement>('.terminus');
 		const liveried = [...stationEls, ...branchLines]; // dans l'ordre de la page
+		// Ce qui apparaît en cascade au terminus, dans l'ordre de lecture
+		const revealItems = terminus
+			? [
+					terminus.querySelector('.section-title'),
+					terminus.querySelector('.terminus-intro > p'),
+					terminus.querySelector('.terminus-actions'),
+					...terminus.querySelectorAll('.contact-form > .field, .contact-form > .form-footer'),
+				].filter((el): el is HTMLElement => el instanceof HTMLElement)
+			: [];
+		revealItems.forEach((el, i) => {
+			el.classList.add('reveal');
+			el.style.setProperty('--r', String(i));
+		});
 		let livery = '';
 		// L'arrivée au terminus ne se joue qu'une fois par visite
 		const ARRIVED = 'jkl-terminus';
@@ -1269,6 +1366,18 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		try {
 			arrived = sessionStorage.getItem(ARRIVED) === '1';
 		} catch {}
+		// Le terminus attend la rame… sauf si l'effet a déjà été vu, si le mouvement est réduit
+		// ou si l'on arrive directement sur #contact : alors tout est affiché tout de suite
+		if (terminus && !arrived && !calm.matches && location.hash !== '#contact') {
+			terminus.classList.add('is-waiting');
+		}
+		// Afficher le terminus sans attendre (clavier, lien « Contact », bouton « Me contacter »)
+		const revealNow = () => terminus?.classList.remove('is-waiting');
+		terminus?.addEventListener('focusin', revealNow);
+		window.addEventListener('hashchange', () => location.hash === '#contact' && revealNow());
+		document.addEventListener('click', (e) => {
+			if ((e.target as Element).closest?.('a[href$="#contact"]')) revealNow();
+		});
 		let fixedLength = 0; // la partie du haut, toujours tracée
 		let stopLengths: number[] = []; // distance de chaque arrêt depuis le début de la ligne
 		let introDrawn: number | null = null; // pendant le trajet d'ouverture : longueur déjà tracée
@@ -1329,7 +1438,14 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 
 			fixedLength = lengthOf(path);
 			railTop = path[path.length - 1][1];
-			path.push([railX, h]);
+			// La ligne finit sur la station terminus, alignée sur la grande descente
+			if (lastDot) {
+				lastDot.style.setProperty('--x', `${railX}px`);
+				lastY = centre(lastDot)[1];
+			} else {
+				lastY = h;
+			}
+			path.push([railX, lastY]);
 			total = lengthOf(path);
 			const d = 'M' + path.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L');
 			planned.setAttribute('d', d);
@@ -1376,20 +1492,24 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 
 			// Le terminus : quand le bas de la ligne atteint le repère de lecture
 			const mark = window.innerHeight * 0.6 - origin.top;
-			// On arme l'arrivée ; elle se joue quand la rame touche au but
-			armed = introDrawn === null && mark >= world.clientHeight;
+			// L'arrivée se joue quand la rame entre dans la station terminus
+			armed = introDrawn === null && mark >= lastY;
 			maybeArrive();
+			// Filet de sécurité (après l'arrivée, pour ne jamais lui voler le remplissage) :
+			// le terminus est déjà bien visible, on n'attend plus
+			if (terminus?.classList.contains('is-waiting') && terminus.getBoundingClientRect().top < window.innerHeight * 0.3) {
+				revealNow();
+			}
 		};
 
 		// ─── La rame au bout du trait ───
-		const NOSE = 30; // la rame s'arrête le nez au bord du bandeau du terminus
 		// Demi-épaisseur du trait : son bout arrondi dépasse d'autant
 		const CAP = () => parseFloat(getComputedStyle(travelled).strokeWidth) / 2 || 0;
 		let trainAt = -1;
 		let armed = false;
 		const BODY = () => (window.innerWidth < 960 ? 21 : 26); // demi-longueur de la rame
 		const maybeArrive = () => {
-			if (armed && !arrived && (calm.matches || trainAt >= total - NOSE - 2)) arrive();
+			if (armed && !arrived) arrive();
 		};
 		let trainTarget = 0;
 
@@ -1405,7 +1525,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			const hereLength = stopLengths[stopLengths.length - 1] ?? 0;
 			// La rame est la tête du trait : son nez touche toujours le bout du bleu
 			// (le bout arrondi du trait dépasse d'une demi-épaisseur).
-			trainTarget = Math.max(0, Math.min(drawn + CAP() - BODY(), total - NOSE));
+			trainTarget = Math.max(0, Math.min(drawn + CAP() - BODY(), total));
 			// Sur une ligne verticale (petit écran), le trajet d'ouverture s'arrête avant « Vous êtes ici »
 			if (!horizontal && introDrawn !== null) trainTarget = Math.min(trainTarget, hereLength - 44);
 			// Jamais garée sur « Vous êtes ici » : elle n'apparaît qu'une fois la station dépassée
@@ -1426,6 +1546,18 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			arrival.setAttribute('transform', `translate(${end.x.toFixed(1)} ${end.y.toFixed(1)})`);
 			world.classList.add('is-arriving');
 			terminus?.classList.add('is-arriving');
+			// « On est arrivé » : le bleu se répand depuis le bout de la ligne
+			if (terminus?.classList.contains('is-waiting')) {
+				// Le centre de la station, dans le repère de la section contact
+				const dot = (lastDot ?? train).getBoundingClientRect();
+				const box = terminus.getBoundingClientRect();
+				terminus.style.setProperty('--fx', `${(dot.left + dot.width / 2 - box.left).toFixed(0)}px`);
+				terminus.style.setProperty('--fy', `${(dot.top + dot.height / 2 - box.top).toFixed(0)}px`);
+				terminus.classList.add('is-filling');
+				terminus.classList.remove('is-waiting');
+				// Une fois rempli, on retire l'état : plus aucune transition ne reste sur le formulaire
+				setTimeout(() => terminus.classList.remove('is-filling'), 2000);
+			}
 			train.classList.add('is-braking');
 			setTimeout(() => {
 				world.classList.remove('is-arriving');
