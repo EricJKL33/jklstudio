@@ -232,6 +232,9 @@ export interface Station {
 	colors: LineColor[];
 	/** Une correspondance vers un lien externe (ex. mes compositions sur SoundCloud). */
 	link?: { href: string; label: Localized };
+	/** Deux métiers en alternance : un bloc par saison, à la place de la description.
+	 *  Chaque saison prend la couleur de la ligne de même rang (colors[0], colors[1]). */
+	seasons?: { label: Localized; role: Localized; text: Localized }[];
 }
 
 export const stations: Station[] = [
@@ -351,15 +354,35 @@ export const stations: Station[] = [
 			es: 'Hourtin y Burdeos',
 		},
 		description: {
-			fr: 'Diplômé du BPJEPS Voile, j’ai enseigné la voile légère à des groupes de tous âges et formé des moniteurs, comme formateur régional FFV. L’hiver, électricien en intérim pour INEO, Eiffage, SPIE ou ERS, sur des chantiers de bâtiment neufs ou en rénovation (bureaux, logements) : tirage de câbles, pose d’appareillage, raccordement de tableaux et dépannage.',
-			en: 'With a state sailing instructor diploma (BPJEPS), I taught dinghy sailing to groups of all ages and trained new instructors as a regional trainer for the French Sailing Federation. In winter, I worked as a temporary electrician for INEO, Eiffage, SPIE and ERS on new-build and renovation sites (offices, housing): pulling cables, fitting switches and sockets, connecting distribution boards and troubleshooting.',
-			es: 'Con el título de monitor de vela (BPJEPS), enseñé vela ligera a grupos de todas las edades y formé a monitores como formador regional de la Federación Francesa de Vela. En invierno, electricista temporal para INEO, Eiffage, SPIE o ERS en obras de edificación nueva o de reforma (oficinas, viviendas): tendido de cables, instalación de mecanismos, conexión de cuadros eléctricos y reparación de averías.',
+			fr: 'Diplômé du BPJEPS Voile, j’ai enseigné la voile légère à des groupes de tous âges et formé des moniteurs, comme formateur régional FFV. L’hiver, électricien en intérim pour INEO, Eiffage, SPIE ou ERS, sur des chantiers de bâtiment : câblage, installation et dépannage.',
+			en: 'With a state sailing instructor diploma (BPJEPS), I taught dinghy sailing to groups of all ages and trained new instructors as a regional trainer for the French Sailing Federation. In winter, temporary electrician for INEO, Eiffage, SPIE and ERS on building sites: wiring, installation and troubleshooting.',
+			es: 'Con el título de monitor de vela (BPJEPS), enseñé vela ligera a grupos de todas las edades y formé a monitores como formador regional de la Federación Francesa de Vela. En invierno, electricista temporal para INEO, Eiffage, SPIE o ERS en obras de edificación: cableado, instalación y reparación.',
 		},
 		takeaway: {
 			fr: 'Préparer, sécuriser, transmettre : planifier selon la météo et diagnostiquer une avarie, c’est déjà déboguer.',
 			en: 'Prepare, secure, teach: planning around the weather and assessing damage on board is already debugging.',
 			es: 'Preparar, asegurar, enseñar: planificar según el tiempo y diagnosticar una avería a bordo ya es depurar.',
 		},
+		seasons: [
+			{
+				label: { fr: 'L’été', en: 'Summer', es: 'Verano' },
+				role: { fr: 'Moniteur de voile.', en: 'Sailing instructor.', es: 'Monitor de vela.' },
+				text: {
+					fr: 'BPJEPS Voile en poche, j’ai enseigné la voile légère à tous les âges et formé des moniteurs comme formateur régional FFV.',
+					en: 'With a state sailing diploma (BPJEPS), I taught dinghy sailing to all ages and trained new instructors for the French Sailing Federation.',
+					es: 'Con el título BPJEPS de vela, enseñé vela ligera a todas las edades y formé a monitores para la Federación Francesa de Vela.',
+				},
+			},
+			{
+				label: { fr: 'L’hiver', en: 'Winter', es: 'Invierno' },
+				role: { fr: 'Électricien.', en: 'Electrician.', es: 'Electricista.' },
+				text: {
+					fr: 'En intérim pour INEO, Eiffage, SPIE ou ERS, sur des chantiers de bâtiment : câblage, installation et dépannage.',
+					en: 'Temporary assignments for INEO, Eiffage, SPIE and ERS on building sites: wiring, installation and troubleshooting.',
+					es: 'Trabajo temporal para INEO, Eiffage, SPIE o ERS en obras de edificación: cableado, instalación y reparación.',
+				},
+			},
+		],
 		projects: [],
 		stack: [
 			{ fr: 'Pédagogie', en: 'Teaching', es: 'Pedagogía' },
