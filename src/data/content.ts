@@ -356,9 +356,9 @@ export const stations: Station[] = [
 			es: 'Con el título de monitor de vela (BPJEPS), enseñé vela ligera a grupos de todas las edades y formé a monitores como formador regional de la Federación Francesa de Vela. En invierno, misiones de electricista para INEO, Eiffage, SPIE o ERS: cableado, instalación y reparación.',
 		},
 		takeaway: {
-			fr: 'Préparer, sécuriser, transmettre : planifier selon la météo et diagnostiquer une panne, c’est déjà déboguer.',
-			en: 'Prepare, secure, teach: planning around the weather and diagnosing a fault is already debugging.',
-			es: 'Preparar, asegurar, enseñar: planificar según el tiempo y diagnosticar una avería ya es depurar.',
+			fr: 'Préparer, sécuriser, transmettre : planifier selon la météo et diagnostiquer une avarie, c’est déjà déboguer.',
+			en: 'Prepare, secure, teach: planning around the weather and assessing damage on board is already debugging.',
+			es: 'Preparar, asegurar, enseñar: planificar según el tiempo y diagnosticar una avería a bordo ya es depurar.',
 		},
 		projects: [],
 		stack: [
