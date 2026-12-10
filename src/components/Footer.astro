@@ -30,6 +30,10 @@ const year = new Date().getFullYear();
 		padding: 1.5rem max(var(--gutter), env(safe-area-inset-right))
 			calc(1.5rem + env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
 		background: var(--line-deep);
+		/* Le bleu du pied de page continue bien en dessous de la fin de la page :
+		   sur iPhone, la zone derrière la barre de Safari et le rebond du bas restent bleus.
+		   (une ombre ne crée pas de défilement en plus) */
+		box-shadow: 0 50vh 0 50vh var(--line-deep);
 		color: #d4dcf0;
 		font-size: 0.9375rem;
 	}
