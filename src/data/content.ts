@@ -71,6 +71,7 @@ export const profile = {
 	links: {
 		github: 'https://github.com/EricJKL33',
 		linkedin: 'https://www.linkedin.com/in/eric-gicquel/',
+		soundcloud: 'https://on.soundcloud.com/bRIbVcsz8WPMRpl9z3',
 	},
 };
 
@@ -229,12 +230,22 @@ export interface Station {
 	dev?: boolean;
 	/** La ou les lignes de couleur de la station. Deux couleurs = station mixte (point coupé en deux). */
 	colors: LineColor[];
+	/** Une correspondance vers un lien externe (ex. mes compositions sur SoundCloud). */
+	link?: { href: string; label: Localized };
 }
 
 export const stations: Station[] = [
 	{
 		id: 'son',
 		colors: [{ domain: 'creation' }, { domain: 'technique', shade: 1 }],
+		link: {
+			href: profile.links.soundcloud,
+			label: {
+				fr: 'Écouter mes compositions',
+				en: 'Listen to my compositions',
+				es: 'Escuchar mis composiciones',
+			},
+		},
 		hero: { fr: 'Musique et son', en: 'Music and sound', es: 'Música y sonido' },
 		period: { fr: '2010 – 2012', en: '2010 – 2012', es: '2010 – 2012' },
 		title: {

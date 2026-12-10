@@ -34,7 +34,7 @@ const sections = [
 					<li>
 						<a href={`${home}#${s.id}`}>
 							<span class="code" aria-hidden="true">{s.code}</span>
-							{t(s.key)}
+							<span class="label">{t(s.key)}</span>
 						</a>
 					</li>
 				))
@@ -117,10 +117,27 @@ const sections = [
 		text-decoration: none;
 		white-space: nowrap;
 	}
-	nav a:hover {
-		text-decoration: underline;
-		text-decoration-color: var(--line);
-		text-decoration-thickness: 2px;
+	/* Le trait sous le mot seulement (pas sous le code) : un pseudo-élément
+	   posé en absolu, qui n'ajoute aucune hauteur et ne décale rien */
+	nav .label {
+		position: relative;
+	}
+	nav .label::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -0.3em;
+		height: 3px;
+		border-radius: 2px;
+		background: var(--line);
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 0.25s var(--ease-out, ease-out);
+	}
+	nav a:hover .label::after {
+		transform: scaleX(1);
+		opacity: 0.45;
 	}
 	.langs {
 		display: flex;
@@ -148,11 +165,9 @@ const sections = [
 	}
 
 	/* La section en cours de lecture : son entrée du menu est soulignée en bleu */
-	nav a[aria-current='true'] {
-		text-decoration: underline;
-		text-decoration-color: var(--line);
-		text-decoration-thickness: 3px;
-		text-underline-offset: 0.35em;
+	nav a[aria-current='true'] .label::after {
+		transform: scaleX(1);
+		opacity: 1;
 	}
 
 	/* Tablette et téléphone : le nom et les langues sur une rangée,
