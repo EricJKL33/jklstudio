@@ -91,6 +91,21 @@ const personSchema = {
 		<meta name="twitter:card" content="summary_large_image" />
 
 		<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+		<script is:inline>
+			// Au rechargement (F5, tirer pour actualiser), on repart toujours du haut, sur le hero :
+			// le navigateur ne restaure plus la position, et l'ancre (#contact…) est retirée de l'adresse.
+			// Un lien partagé avec une ancre continue de fonctionner à la première visite.
+			(() => {
+				if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+				const nav = performance.getEntriesByType('navigation')[0];
+				if (!nav || nav.type !== 'reload') return;
+				if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+				const top = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+				top();
+				addEventListener('DOMContentLoaded', top);
+				addEventListener('load', top);
+			})();
+		</script>
 	</head>
 	<body>
 		<a class="skip-link" href="#contenu">{t('skip')}</a>
