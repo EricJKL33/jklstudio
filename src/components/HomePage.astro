@@ -1619,6 +1619,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		let trainAt = -1;
 		let armed = false;
 		const BODY = () => (window.innerWidth < 960 ? 21 : 26); // demi-longueur de la rame
+		const DOCK = 60; // sur ces derniers pixels de ligne, la rame glisse jusqu'au centre du terminus
 		const maybeArrive = () => {
 			if (armed && !arrived) arrive();
 		};
@@ -1636,7 +1637,11 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			const hereLength = stopLengths[stopLengths.length - 1] ?? 0;
 			// La rame est la tête du trait : son nez touche toujours le bout du bleu
 			// (le bout arrondi du trait dépasse d'une demi-épaisseur).
-			trainTarget = Math.max(0, Math.min(drawn + CAP() - BODY(), total));
+			// Au terminus, la rame avance un peu plus que le trait sur les derniers pixels,
+			// pour finir centrée dans la station ovale : elle s'y cache entièrement.
+			const gap = BODY() - CAP();
+			const docking = Math.max(0, Math.min(1, (drawn - (total - DOCK)) / DOCK));
+			trainTarget = Math.max(0, Math.min(drawn + CAP() - BODY() + gap * docking, total));
 			// Sur une ligne verticale (petit écran), le trajet d'ouverture s'arrête avant « Vous êtes ici »
 			if (!horizontal && introDrawn !== null) trainTarget = Math.min(trainTarget, hereLength - 44);
 			// Jamais garée sur « Vous êtes ici » : elle n'apparaît qu'une fois la station dépassée
