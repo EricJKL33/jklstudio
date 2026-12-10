@@ -223,7 +223,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 					</li>
 				))
 			}
-			<li id="station-aujourdhui" class="station station--now" data-livery="var(--now)">
+			<li id="station-aujourdhui" class="station station--now" data-livery="">
 				<span class="dot" aria-hidden="true" />
 				<div class="station-body">
 					<p class="period">{t('journey.now')}</p>
@@ -1584,8 +1584,12 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			}
 
 			// La livrée : la couleur de la dernière station (ou famille) atteinte
-			const at = [...liveried].reverse().find((el) => el.classList.contains('is-reached'));
-			const next = at ? `${at.dataset.livery}|${at.dataset.livery2 ?? ''}` : '';
+			// « Vous êtes ici » (livrée vide) et l'après-compétences : la rame reprend
+			// sa livrée standard, caisse blanche et bande bleue
+			const lastBranch = branchLines[branchLines.length - 1];
+			const pastSkills = !!lastBranch && lastBranch.getBoundingClientRect().bottom - origin.top <= tip;
+			const at = pastSkills ? undefined : [...liveried].reverse().find((el) => el.classList.contains('is-reached'));
+			const next = at?.dataset.livery ? `${at.dataset.livery}|${at.dataset.livery2 ?? ''}` : '';
 			if (next !== livery) {
 				livery = next;
 				const [a, b] = next.split('|');
