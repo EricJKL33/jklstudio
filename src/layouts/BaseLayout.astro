@@ -188,11 +188,8 @@ const personSchema = {
 		box-sizing: border-box;
 	}
 	html {
-		/* Le « fond du fond » : sur iPhone, la zone de rebond sous le pied de page
-		   prend sa couleur au lieu du papier (la page elle-même reste en papier) */
-		/* Papier au-dessus (rebond du haut), bleu du pied de page en dessous (rebond du bas) */
-		background: var(--line-deep) linear-gradient(var(--paper) 75%, var(--line-deep) 75%) 0 50% / 100% 200%
-			no-repeat;
+		/* Le fond du haut reste en papier ; le bas est couvert par le pied de page (voir Footer) */
+		background: var(--paper);
 		scroll-behavior: smooth;
 		scroll-padding-top: 5.5rem;
 		-webkit-text-size-adjust: 100%;
