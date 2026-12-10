@@ -61,8 +61,14 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		     au fil du défilement. Sa livrée prend la couleur de la station traversée. -->
 		<g class="train">
 			<g class="train-car">
+				<!-- La bande est découpée à la forme arrondie de la caisse, puis le contour
+				     noir est tracé par-dessus : elle ne dépasse plus dans les coins -->
+				<clipPath id="train-shape">
+					<rect x="-26" y="-15" width="52" height="30" rx="10" />
+				</clipPath>
 				<rect class="train-body" x="-26" y="-15" width="52" height="30" rx="10" />
-				<rect class="train-stripe" x="-24" y="6" width="48" height="7" />
+				<rect class="train-stripe" x="-26" y="6" width="52" height="7" clip-path="url(#train-shape)" />
+				<rect class="train-outline" x="-26" y="-15" width="52" height="30" rx="10" />
 				<rect class="train-window" x="-15" y="-9" width="18" height="12" rx="3" />
 				<circle class="train-light" cx="15" cy="-2" r="5" />
 			</g>
@@ -1036,9 +1042,12 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	/* La livrée change en douceur d'une ligne à l'autre */
 	.train-body {
 		fill: var(--livery, #fff);
+		transition: fill 0.6s var(--ease-out);
+	}
+	.train-outline {
+		fill: none;
 		stroke: var(--stroke);
 		stroke-width: 3;
-		transition: fill 0.6s var(--ease-out);
 	}
 	.train-stripe {
 		fill: var(--livery2, var(--livery, var(--line)));
