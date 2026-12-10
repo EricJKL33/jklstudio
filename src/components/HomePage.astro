@@ -180,7 +180,24 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 							</p>
 							<h3>{s.title[lang]}</h3>
 							<p class="place">{s.place[lang]}</p>
-							<p class="desc">{s.description[lang]}</p>
+							{s.seasons ? (
+								// Deux métiers en alternance : un bloc par saison, à la couleur de sa ligne
+								<dl class="seasons">
+									{s.seasons.map((season, i) => {
+										const c = s.colors[i] ?? s.colors[0];
+										return (
+											<div class="season" style={`--season: ${fill(c)}; --season-ink: var(--l-${c.domain}-ink)`}>
+												<dt>{season.label[lang]}</dt>
+												<dd>
+													<strong>{season.role[lang]}</strong> {season.text[lang]}
+												</dd>
+											</div>
+										);
+									})}
+								</dl>
+							) : (
+								<p class="desc">{s.description[lang]}</p>
+							)}
 							{s.takeaway && (
 								<p class="takeaway">
 									<strong>{t('journey.takeaway')}</strong> {s.takeaway[lang]}
@@ -725,6 +742,37 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		/* Overpass a des lettres larges et étroites : une largeur fixe garde ~75 signes par ligne */
 		max-width: 34rem;
 		margin: 0 0 0.9rem;
+	}
+	/* Été / hiver : deux blocs côte à côte sur la ligne, chacun avec la couleur de son métier */
+	.seasons {
+		max-width: 34rem;
+		margin: 0 0 1rem;
+		display: grid;
+		gap: 0.6rem;
+	}
+	.season {
+		display: grid;
+		grid-template-columns: 5.5rem 1fr;
+		gap: 0.75rem;
+		align-items: baseline;
+		padding-left: 0.75rem;
+		border-left: 4px solid var(--season);
+	}
+	.season dt {
+		font-weight: 800;
+		color: var(--season-ink);
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		font-size: 0.875rem;
+	}
+	.season dd {
+		margin: 0;
+	}
+	@media (max-width: 30rem) {
+		.season {
+			grid-template-columns: 1fr;
+			gap: 0.1rem;
+		}
 	}
 	.takeaway {
 		/* Overpass a des lettres larges et étroites : une largeur fixe garde ~75 signes par ligne */
