@@ -51,11 +51,21 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	<svg class="metro" aria-hidden="true" focusable="false">
 		<path class="metro-planned"></path>
 		<path class="metro-travelled"></path>
-		<!-- La rame qui parcourt la ligne à l'ouverture de la page -->
+		<!-- L'arrivée au terminus : une onde par ligne du réseau -->
+		<g class="arrival">
+			{domains.map((d, i) => (
+				<circle r={36 + i * 13} style={`--i: ${i}; stroke: var(--l-${d.id}${d.shades > 1 ? '-2' : ''})`} />
+			))}
+		</g>
+		<!-- La rame : elle parcourt la ligne à l'ouverture, puis roule au bout du trait
+		     au fil du défilement. Sa livrée prend la couleur de la station traversée. -->
 		<g class="train">
-			<rect class="train-body" x="-26" y="-15" width="52" height="30" rx="10" />
-			<rect class="train-window" x="-15" y="-7" width="18" height="14" rx="3" />
-			<circle class="train-light" cx="15" cy="0" r="5" />
+			<g class="train-car">
+				<rect class="train-body" x="-26" y="-15" width="52" height="30" rx="10" />
+				<rect class="train-stripe" x="-24" y="6" width="48" height="7" />
+				<rect class="train-window" x="-15" y="-9" width="18" height="12" rx="3" />
+				<circle class="train-light" cx="15" cy="-2" r="5" />
+			</g>
 		</g>
 	</svg>
 
@@ -144,7 +154,13 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		<ol class="route">
 			{
 				stations.map((s) => (
-					<li id={`station-${s.id}`} class:list={['station', { 'station--dev': s.dev }]} style={lineStyle(s.colors)}>
+					<li
+						id={`station-${s.id}`}
+						class:list={['station', { 'station--dev': s.dev }]}
+						style={lineStyle(s.colors)}
+						data-livery={fill(s.colors[0])}
+						data-livery2={fill(s.colors[1] ?? s.colors[0])}
+					>
 						<span class="dot" aria-hidden="true" />
 						<div class="station-body">
 							<p class="period">
@@ -188,7 +204,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 					</li>
 				))
 			}
-			<li id="station-aujourdhui" class="station station--now">
+			<li id="station-aujourdhui" class="station station--now" data-livery="var(--now)">
 				<span class="dot" aria-hidden="true" />
 				<div class="station-body">
 					<p class="period">{t('journey.now')}</p>
@@ -215,7 +231,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		<div class="network">
 			{
 				skillGroups.map((group) => (
-					<div class="branch-line" style={lineStyle([group.color])}>
+					<div class="branch-line" style={lineStyle([group.color])} data-livery={fill(group.color)}>
 						<h3>{group.title[lang]}</h3>
 						<ul>
 							{group.items.map((item) => (
@@ -233,7 +249,17 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 <section id="contact" class="terminus">
 	<div class="terminus-inner">
 		<div class="terminus-intro">
-			<h2 class="section-title"><span class="code code--light">A4</span>{t('contact.title')}</h2>
+			<h2 class="section-title">
+				<span class="code code--light">A4</span>
+				<span>
+					{/* Chaque mot bascule comme un panneau à volets à l'arrivée de la rame */}
+					{t('contact.title').split(' ').map((word, i) => (
+						<>
+							<span class="tw" style={`--w: ${i}`}>{word}</span>{' '}
+						</>
+					))}
+				</span>
+			</h2>
 			<p>{t('contact.text')}</p>
 			<div class="terminus-actions">
 				<a class="btn btn--ghost" href={profile.links.linkedin} target="_blank" rel="noopener">
@@ -852,21 +878,51 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	}
 
 	/* ─── Le mouvement ─── */
-	/* La rame : cachée par défaut, le script la montre pendant le trajet d'ouverture */
+	/* La rame : cachée par défaut, le script la montre quand elle roule */
 	.train {
 		opacity: 0;
 		transition: opacity 0.4s var(--ease-out);
 	}
-	.train.is-running {
+	.train.is-visible {
 		opacity: 1;
 	}
+	/* La livrée change en douceur d'une ligne à l'autre */
 	.train-body {
-		fill: #fff;
+		fill: var(--livery, #fff);
 		stroke: var(--stroke);
 		stroke-width: 3;
+		transition: fill 0.6s var(--ease-out);
+	}
+	.train-stripe {
+		fill: var(--livery2, var(--livery, var(--line)));
+		transition: fill 0.6s var(--ease-out);
 	}
 	.train-window {
-		fill: var(--line);
+		fill: #fff;
+		stroke: var(--stroke);
+		stroke-width: 2;
+	}
+	@media (max-width: 60rem) {
+		.train-car {
+			scale: 0.8; /* propriété à part : n'entre pas en conflit avec le freinage */
+		}
+		/* Sur petit écran, les ondes restent près de la ligne */
+		.arrival circle {
+			--reach: 0.7;
+		}
+	}
+
+	/* L'arrivée au terminus : six ondes, une par ligne du réseau */
+	.arrival circle {
+		fill: none;
+		stroke-width: 5;
+		vector-effect: non-scaling-stroke;
+		opacity: 0;
+		transform-box: fill-box;
+		transform-origin: center;
+	}
+	.tw {
+		display: inline-block;
 	}
 	.train-light {
 		fill: var(--now);
@@ -920,6 +976,70 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		}
 		.portrait-dot {
 			animation: blink 2.4s ease-in-out 3; /* clignote 3 fois puis se calme */
+		}
+		/* Terminus : la rame freine, les ondes partent, le titre bascule mot à mot */
+		.is-arriving .arrival circle {
+			animation: ring-out 1.5s var(--ease-out) both;
+			animation-delay: calc(var(--i) * 0.09s);
+		}
+		.train.is-braking .train-car {
+			animation: brake 0.8s var(--ease-out);
+		}
+		.train.is-braking .train-light {
+			animation: headlight 0.3s ease-in-out 4 alternate;
+		}
+		/* Chaque mot se retourne comme un volet, sans jamais disparaître */
+		.terminus.is-arriving .tw {
+			animation: tw-flip 0.5s var(--ease-out);
+			animation-delay: calc(0.3s + var(--w) * 0.09s);
+			transform-origin: 50% 0;
+		}
+	}
+	/* Mouvement réduit : les ondes apparaissent sur place, puis s'effacent */
+	@media (prefers-reduced-motion: reduce) {
+		.arrival circle {
+			transform: scale(var(--reach, 1)); /* taille fixe, pas un mouvement */
+		}
+		.is-arriving .arrival circle {
+			animation: ring-fade 1.8s ease both;
+		}
+	}
+	@keyframes ring-out {
+		0% {
+			opacity: 1;
+			transform: scale(0.2);
+		}
+		60% {
+			opacity: 0.9;
+		}
+		100% {
+			opacity: 0;
+			transform: scale(var(--reach, 1));
+		}
+	}
+	@keyframes ring-fade {
+		30% {
+			opacity: 0.85;
+		}
+	}
+	@keyframes tw-flip {
+		30% {
+			transform: perspective(30em) rotateX(-80deg);
+			opacity: 0.35;
+		}
+	}
+	/* 3 : le freinage part de la position de repos (pas de saut) */
+	@keyframes brake {
+		35% {
+			transform: translateX(5px);
+		}
+		70% {
+			transform: translateX(-1.5px);
+		}
+	}
+	@keyframes headlight {
+		to {
+			fill: #fff;
 		}
 	}
 	@keyframes board-in {
@@ -1139,10 +1259,21 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 		const train = svg.querySelector<SVGGElement>('.train')!;
+		const arrival = svg.querySelector<SVGGElement>('.arrival')!;
+		const terminus = document.querySelector<HTMLElement>('.terminus');
+		const liveried = [...stationEls, ...branchLines]; // dans l'ordre de la page
+		let livery = '';
+		// L'arrivée au terminus ne se joue qu'une fois par visite
+		const ARRIVED = 'jkl-terminus';
+		let arrived = false;
+		try {
+			arrived = sessionStorage.getItem(ARRIVED) === '1';
+		} catch {}
 		let fixedLength = 0; // la partie du haut, toujours tracée
 		let stopLengths: number[] = []; // distance de chaque arrêt depuis le début de la ligne
 		let introDrawn: number | null = null; // pendant le trajet d'ouverture : longueur déjà tracée
 		let railTop = 0; // là où commence la grande descente
+		let horizontal = true; // la ligne du haut est-elle horizontale (grand écran) ?
 		let total = 0;
 		let origin = world.getBoundingClientRect();
 
@@ -1161,7 +1292,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 
 			const pts = stops.map(centre);
 			const railX = centre(firstDot)[0];
-			const horizontal = Math.abs(pts[pts.length - 1][0] - pts[0][0]) > 8;
+			horizontal = Math.abs(pts[pts.length - 1][0] - pts[0][0]) > 8;
 			const path: Point[] = [pts[0]];
 
 			for (let i = 1; i < pts.length; i++) {
@@ -1200,6 +1331,13 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			railTop = path[path.length - 1][1];
 			path.push([railX, h]);
 			total = lengthOf(path);
+			// Sur la grande descente (droite), une hauteur se convertit directement en longueur
+			platforms = stationEls.map((st) => {
+				const dot = st.querySelector<HTMLElement>('.dot')!;
+				const len = fixedLength + centre(dot)[1] - railTop;
+				const r = dot.offsetHeight / 2;
+				return [len - r, len + r] as [number, number];
+			});
 
 			const d = 'M' + path.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L');
 			planned.setAttribute('d', d);
@@ -1229,6 +1367,108 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			for (const line of branchLines) {
 				line.classList.toggle('is-reached', centre(line.querySelector('h3')!)[1] <= tip);
 			}
+
+			// La livrée : la couleur de la dernière station (ou famille) atteinte
+			const at = [...liveried].reverse().find((el) => el.classList.contains('is-reached'));
+			const next = at ? `${at.dataset.livery}|${at.dataset.livery2 ?? ''}` : '';
+			if (next !== livery) {
+				livery = next;
+				const [a, b] = next.split('|');
+				if (a) train.style.setProperty('--livery', a);
+				else train.style.removeProperty('--livery');
+				if (b) train.style.setProperty('--livery2', b);
+				else train.style.removeProperty('--livery2');
+			}
+
+			steer(drawn);
+
+			// Le terminus : quand le bas de la ligne atteint le repère de lecture
+			const mark = window.innerHeight * 0.6 - origin.top;
+			// On arme l'arrivée ; elle se joue quand la rame touche au but
+			armed = introDrawn === null && mark >= world.clientHeight;
+			maybeArrive();
+		};
+
+		// ─── La rame au bout du trait ───
+		const NOSE = 30; // la rame s'arrête le nez au bord du bandeau du terminus
+		const HALF = 22; // la rame tire la ligne : son nez est au bout du trait bleu
+		let trainAt = -1;
+		let armed = false;
+		let platforms: [number, number][] = []; // l'emprise des points de station sur la ligne
+		const BODY = () => (window.innerWidth < 960 ? 21 : 26); // demi-longueur de la rame
+		const maybeArrive = () => {
+			if (armed && !arrived && (calm.matches || trainAt >= total - NOSE - 2)) arrive();
+		};
+		let trainTarget = 0;
+		let rolling = false;
+		let last = 0;
+
+		const place = (at: number) => {
+			const p = travelled.getPointAtLength(at);
+			// Le sens est pris sur une rame entière : la rame tourne en douceur dans les coudes
+			const q = travelled.getPointAtLength(Math.min(at + 14, total));
+			const o = travelled.getPointAtLength(Math.max(at - 14, 0));
+			const angle = (Math.atan2(q.y - o.y, q.x - o.x) * 180) / Math.PI;
+			train.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${angle.toFixed(1)})`);
+		};
+		// Elle rejoint la pointe avec un peu d'inertie, et freine en approchant
+		const roll = (now: number) => {
+			const dt = last ? Math.min(64, now - last) : 16;
+			last = now;
+			trainAt += (trainTarget - trainAt) * (1 - Math.exp(-dt / 120));
+			if (Math.abs(trainTarget - trainAt) < 0.4) {
+				trainAt = trainTarget;
+				rolling = false;
+				last = 0;
+			}
+			place(trainAt);
+			maybeArrive();
+			if (rolling) requestAnimationFrame(roll);
+		};
+		const steer = (drawn: number) => {
+			const hereLength = stopLengths[stopLengths.length - 1] ?? 0;
+			trainTarget = Math.max(0, Math.min(drawn - HALF, total - NOSE));
+			// Sur une ligne verticale (petit écran), le trajet d'ouverture s'arrête avant « Vous êtes ici »
+			if (!horizontal && introDrawn !== null) trainTarget = Math.min(trainTarget, hereLength - 44);
+			// La rame attend à quai plutôt que de se cacher sous le point d'une station
+			const half = BODY();
+			for (const [a, b] of platforms) {
+				if (trainTarget + half > a - 4 && trainTarget - half < b + 4) {
+					trainTarget = a - 4 - half;
+					break;
+				}
+			}
+			// Jamais garée sur « Vous êtes ici » : elle n'apparaît qu'une fois la station dépassée
+			const visible = !calm.matches && (introDrawn !== null || trainTarget > hereLength + 44);
+			train.classList.toggle('is-visible', visible);
+			// Pendant le trajet d'ouverture, la rame colle au trait
+			if (introDrawn !== null || trainAt < 0 || !visible) {
+				trainAt = trainTarget;
+				place(trainAt);
+				maybeArrive();
+				return;
+			}
+			if (!rolling) {
+				rolling = true;
+				requestAnimationFrame(roll);
+			}
+		};
+
+		const arrive = () => {
+			arrived = true;
+			try {
+				sessionStorage.setItem(ARRIVED, '1');
+			} catch {}
+			const end = travelled.getPointAtLength(total);
+			arrival.setAttribute('transform', `translate(${end.x.toFixed(1)} ${end.y.toFixed(1)})`);
+			world.classList.add('is-arriving');
+			terminus?.classList.add('is-arriving');
+			train.classList.add('is-braking');
+			setTimeout(() => {
+				world.classList.remove('is-arriving');
+				terminus?.classList.remove('is-arriving');
+				train.classList.remove('is-braking');
+			}, 3000);
 		};
 
 		// Compétences : repérer le début et la fin de chaque rangée,
@@ -1270,7 +1510,6 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			// Démarrage et freinage en douceur, comme une vraie rame
 			const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 			let start = 0;
-			train.classList.add('is-running');
 
 			const frame = (now: number) => {
 				start ||= now;
@@ -1278,31 +1517,18 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 				introDrawn = ease(progress) * fixedLength;
 				follow();
 
-				// La longueur est relue à chaque image : la page peut être remesurée
-				// pendant le trajet (polices, redimensionnement)
-				const hereLength = stopLengths[stopLengths.length - 1];
-				// La rame se place sur la ligne et s'oriente dans le sens du trajet
-				const at = Math.min(introDrawn, hereLength);
-				const p = travelled.getPointAtLength(at);
-				const q = travelled.getPointAtLength(Math.min(at + 2, total));
-				const o = travelled.getPointAtLength(Math.max(at - 2, 0));
-				const angle = (Math.atan2(q.y - o.y, q.x - o.x) * 180) / Math.PI;
-				train.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${angle})`);
-
+				// follow() place aussi la rame : elle avance avec le trait, dans le sens du trajet
 				stopLengths.forEach((len, i) => {
 					if (introDrawn! >= len && !lit.has(i)) {
 						lit.add(i);
 						stops[i].classList.add('is-lit');
 					}
 				});
-				if (introDrawn >= hereLength) train.classList.remove('is-running');
-
 				if (progress < 1) {
 					requestAnimationFrame(frame);
 				} else {
 					introDrawn = null;
-					// Arrivée : la rame disparaît dans tous les cas
-					train.classList.remove('is-running');
+					// Fin du trajet : la rame reste au bout du trait et suivra le défilement
 					world.classList.add('has-arrived');
 					follow();
 				}

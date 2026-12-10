@@ -247,6 +247,12 @@ There are no cards. A project ("interchange") is an unframed column: a 16:10 scr
 ### The Line (signature)
 One SVG path behind the content, computed from real stop and dot positions: straight runs and 45-degree chamfers, 1.125rem stroke, round caps. Drawn twice: planned grey underneath, line blue on top, advancing with scroll to 60% of the viewport. Stations keep their black ring whether reached or not; unreached branch connectors (interchanges and skill plaques) are planned grey. Reduced motion: fully drawn, no tracking. No JavaScript: CSS pseudo-element rails draw straight blue segments. Hero stops enter with a 0.4rem rise, staggered 0.1s, ease-out cubic-bezier(0.16, 1, 0.3, 1).
 
+### The Train (progress head)
+A small metro car (52×30, plaque radius, black 3px stroke, white window, yellow headlight) rides the line. It runs the opening trip, then stays at the tip of the blue stroke as the reader scrolls, nose at the tip, catching up with a short exponential ease (about 120ms) and turning smoothly through the chamfers. It only shows once past "Vous êtes ici", so it never parks on the yellow stop. Its livery is the colour of the last station or skill family reached (body = first domain, stripe = second domain on split stations), fading over 0.6s. Scaled 0.8 under 60rem. Reduced motion: no train.
+
+### Terminus Arrival (the one authored moment)
+When the end of the line reaches the reading mark, once per visit (sessionStorage): the train brakes with a small lurch and a flashing headlight, six rings in the six domain-line colours ripple out from the end of the line (1.5s, 90ms stagger, ease-out; 0.7 reach on small screens), and the words of the terminus title flip in like the departures board. Rings and train never take pointer events: the form stays usable throughout. Reduced motion: the rings appear in place and fade, nothing moves.
+
 ### Station Dot and Section Station
 White disc, 2.5rem, 4px black ring. The current station is platform yellow, scaled 1.2. Section titles are stations too: a white capsule 2.5rem by 3.75rem with the same ring, centred on the rail beside the title.
 

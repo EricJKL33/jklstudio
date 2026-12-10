@@ -2,6 +2,19 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+## 10 décembre 2026, suite (le petit métro, branche claude/metro-progression)
+
+### Décisions
+
+- **La rame reste sur la ligne** (demande d'Eric : un petit métro coloré sur la barre de progression). Après le trajet d'ouverture, elle roule au bout du trait bleu au fil du défilement, avec un peu d'inertie. Elle n'apparaît qu'une fois « Vous êtes ici » dépassé, pour ne jamais rester garée sur le point jaune (ancien bug).
+- **Sa livrée prend la couleur de la station traversée**, puis celle de la famille de compétences. Une station mixte donne la caisse dans la première couleur et la bande dans la seconde.
+- **L'arrivée au terminus est le moment fort** (demande d'Eric : plus dynamique et spectaculaire), une seule fois par visite :
+  - la rame freine et son phare clignote ;
+  - six ondes aux couleurs des six lignes partent du bout de la ligne : toutes les lignes se retrouvent au terminus ;
+  - le titre « Terminus : on se parle ? » bascule mot à mot, comme le panneau à volets du haut de page.
+- **Mouvement réduit** : pas de rame, et au terminus les ondes apparaissent sur place puis s'effacent, sans bouger.
+- **Écarté** : faire s'allumer les stations du parcours en cascade à l'arrivée. Elles sont hors de l'écran à ce moment-là, l'effet ne se verrait pas.
+
 ## 10 décembre 2026, suite (couleurs du parcours, branche claude/couleurs-parcours)
 
 ### Décisions
