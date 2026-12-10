@@ -180,6 +180,33 @@ const project = {
 /** Projets qui ne sont rattachés à aucune étape précise du parcours. */
 export const otherProjects: Project[] = [project.rohi];
 
+// ─── Les lignes du réseau : un domaine = une couleur ─────────────────────────
+// Comme sur un plan de métro, chaque domaine du parcours est une « ligne » de couleur.
+// Les couleurs elles-mêmes sont dans BaseLayout.astro (variables --l-…).
+// Pour changer la couleur d'une station, il suffit de changer son champ `colors` plus bas.
+
+export type Domain = 'creation' | 'technique' | 'code' | 'service' | 'transmettre' | 'vie';
+
+/** Une couleur de ligne : le domaine et, pour la technique et le code, la nuance (1 claire → 3 foncée). */
+export interface LineColor {
+	domain: Domain;
+	shade?: 1 | 2 | 3;
+}
+
+/** La légende du réseau, dans l'ordre d'affichage. `shades` = nombre de nuances de la ligne. */
+export const domains: { id: Domain; label: Localized; shades: number }[] = [
+	{ id: 'creation', label: { fr: 'Création', en: 'Creation', es: 'Creación' }, shades: 1 },
+	{ id: 'technique', label: { fr: 'Technique', en: 'Technical', es: 'Técnica' }, shades: 3 },
+	{ id: 'code', label: { fr: 'Code', en: 'Code', es: 'Código' }, shades: 3 },
+	{
+		id: 'service',
+		label: { fr: 'Service et relation client', en: 'Service and customer care', es: 'Servicio y atención al cliente' },
+		shades: 1,
+	},
+	{ id: 'transmettre', label: { fr: 'Transmettre', en: 'Sharing knowledge', es: 'Transmitir' }, shades: 1 },
+	{ id: 'vie', label: { fr: 'Chemin de vie', en: 'Life path', es: 'Camino de vida' }, shades: 1 },
+];
+
 // ─── Parcours : les stations de la ligne, de la plus ancienne à la plus récente ──
 
 export interface Station {
@@ -200,11 +227,14 @@ export interface Station {
 	stack: (string | Localized)[];
 	/** Vrai pour les étapes du métier de développeur. */
 	dev?: boolean;
+	/** La ou les lignes de couleur de la station. Deux couleurs = station mixte (point coupé en deux). */
+	colors: LineColor[];
 }
 
 export const stations: Station[] = [
 	{
 		id: 'son',
+		colors: [{ domain: 'creation' }, { domain: 'technique', shade: 1 }],
 		hero: { fr: 'Musique et son', en: 'Music and sound', es: 'Música y sonido' },
 		period: { fr: '2010 – 2012', en: '2010 – 2012', es: '2010 – 2012' },
 		title: {
@@ -236,6 +266,7 @@ export const stations: Station[] = [
 	},
 	{
 		id: 'amerique-latine',
+		colors: [{ domain: 'vie' }],
 		hero: { fr: 'Amérique latine', en: 'Latin America', es: 'América Latina' },
 		period: { fr: '2013 – 2014', en: '2013 – 2014', es: '2013 – 2014' },
 		title: {
@@ -263,6 +294,7 @@ export const stations: Station[] = [
 	},
 	{
 		id: 'bristol',
+		colors: [{ domain: 'service' }],
 		hero: { fr: 'Bristol', en: 'Bristol', es: 'Bristol' },
 		period: { fr: '2015 – 2018', en: '2015 – 2018', es: '2015 – 2018' },
 		title: {
@@ -294,6 +326,7 @@ export const stations: Station[] = [
 	},
 	{
 		id: 'voile',
+		colors: [{ domain: 'transmettre' }, { domain: 'technique', shade: 2 }],
 		hero: { fr: 'Voile et électricité', en: 'Sailing and electrics', es: 'Vela y electricidad' },
 		period: { fr: '2018 – 2023', en: '2018 – 2023', es: '2018 – 2023' },
 		title: {
@@ -325,6 +358,7 @@ export const stations: Station[] = [
 	},
 	{
 		id: 'wild-code-school',
+		colors: [{ domain: 'code', shade: 1 }],
 		hero: { fr: 'Code', en: 'Code', es: 'Código' },
 		dev: true,
 		period: { fr: '2023 – 2024', en: '2023 – 2024', es: '2023 – 2024' },
@@ -344,6 +378,7 @@ export const stations: Station[] = [
 	},
 	{
 		id: 'dsin-gironde',
+		colors: [{ domain: 'code', shade: 2 }],
 		dev: true,
 		period: { fr: 'Oct. 2023 – avr. 2024', en: 'Oct 2023 – Apr 2024', es: 'Oct. 2023 – abr. 2024' },
 		title: {
@@ -366,6 +401,7 @@ export const stations: Station[] = [
 	},
 	{
 		id: 'newp',
+		colors: [{ domain: 'code', shade: 3 }],
 		hero: { fr: 'Agence Newp', en: 'Newp agency', es: 'Agencia Newp' },
 		dev: true,
 		period: { fr: '2024 – 2025', en: '2024 – 2025', es: '2024 – 2025' },
@@ -381,6 +417,7 @@ export const stations: Station[] = [
 	},
 	{
 		id: 'energia',
+		colors: [{ domain: 'technique', shade: 3 }],
 		period: { fr: 'Janv. – juil. 2025', en: 'Jan – Jul 2025', es: 'Ene. – jul. 2025' },
 		title: {
 			fr: 'Technicien de maintenance multitechnique',
@@ -410,6 +447,8 @@ export const stations: Station[] = [
 
 export interface SkillGroup {
 	title: Localized;
+	/** La ligne de couleur de la famille (voir « Les lignes du réseau » plus haut). */
+	color: LineColor;
 	items: (string | Localized)[];
 }
 
@@ -417,6 +456,7 @@ export const skillGroups: SkillGroup[] = [
 	// L'ordre compte : d'abord ce qui fait la polyvalence (technique de terrain, IA),
 	// puis le web, pour ne pas réduire le profil au seul développement.
 	{
+		color: { domain: 'technique', shade: 2 },
 		title: { fr: 'Technique de terrain', en: 'Hands-on technical', es: 'Técnica de terreno' },
 		items: [
 			{ fr: 'Électricité', en: 'Electrics', es: 'Electricidad' },
@@ -428,6 +468,7 @@ export const skillGroups: SkillGroup[] = [
 		],
 	},
 	{
+		color: { domain: 'code', shade: 2 },
 		title: { fr: 'IA', en: 'AI', es: 'IA' },
 		items: [
 			'Claude Code',
@@ -437,22 +478,27 @@ export const skillGroups: SkillGroup[] = [
 		],
 	},
 	{
+		color: { domain: 'code', shade: 2 },
 		title: { fr: 'Front-end', en: 'Front-end', es: 'Front-end' },
 		items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Astro', 'jQuery'],
 	},
 	{
+		color: { domain: 'code', shade: 2 },
 		title: { fr: 'Back-end', en: 'Back-end', es: 'Back-end' },
 		items: ['Node.js', 'PHP', 'SQL', 'Java', 'Grails'],
 	},
 	{
+		color: { domain: 'code', shade: 2 },
 		title: { fr: 'CMS', en: 'CMS', es: 'CMS' },
 		items: ['WordPress', 'Elementor'],
 	},
 	{
+		color: { domain: 'code', shade: 2 },
 		title: { fr: 'Méthodes et outils', en: 'Methods and tools', es: 'Métodos y herramientas' },
 		items: ['Git', 'Figma', 'SEO', 'UI / UX', 'Agile / Scrum'],
 	},
 	{
+		color: { domain: 'transmettre' },
 		title: { fr: 'Transmettre', en: 'Sharing knowledge', es: 'Transmitir' },
 		items: [
 			{ fr: 'Pédagogie', en: 'Teaching', es: 'Pedagogía' },
@@ -461,6 +507,7 @@ export const skillGroups: SkillGroup[] = [
 		],
 	},
 	{
+		color: { domain: 'vie' },
 		title: { fr: 'Langues', en: 'Languages', es: 'Idiomas' },
 		items: [
 			{ fr: 'Français, langue maternelle', en: 'French, native', es: 'Francés, nativo' },

@@ -141,6 +141,33 @@ const personSchema = {
 		--now: #ffcc1f; /* « maintenant », la position actuelle */
 		--planned: #c4cbc5; /* la ligne pas encore parcourue */
 
+		/* Les lignes du réseau : une couleur par domaine du parcours (voir src/data/content.ts).
+		   Pour chaque ligne : le remplissage des stations (--l-x), un ton foncé pour le texte
+		   et les plaques (--l-x-ink, contraste AA sur le papier et sous du texte blanc),
+		   et une teinte très claire pour les fonds (--l-x-tint). */
+		--l-creation: oklch(0.64 0.21 345); /* fuchsia : la musique, la création */
+		--l-creation-ink: oklch(0.5 0.19 350);
+		--l-creation-tint: oklch(0.955 0.025 345);
+		--l-technique-1: oklch(0.77 0.12 64); /* ambre : le son (tiré vers l'orange pour ne pas ressembler au jaune « maintenant ») */
+		--l-technique-2: oklch(0.67 0.155 46); /* orange : l'électricité */
+		--l-technique-3: oklch(0.55 0.115 38); /* brique : la maintenance */
+		--l-technique-ink: oklch(0.47 0.11 52);
+		--l-technique-tint: oklch(0.955 0.025 70);
+		--l-code-1: oklch(0.78 0.09 302); /* lilas : la formation */
+		--l-code-2: oklch(0.62 0.145 300); /* violet : le stage */
+		--l-code-3: oklch(0.47 0.16 296); /* violet profond : l'agence */
+		--l-code-ink: oklch(0.45 0.15 298);
+		--l-code-tint: oklch(0.95 0.022 300);
+		--l-service: oklch(0.78 0.09 235); /* bleu ciel : le service, la relation client */
+		--l-service-ink: oklch(0.47 0.1 240);
+		--l-service-tint: oklch(0.955 0.02 235);
+		--l-transmettre: oklch(0.72 0.11 196); /* turquoise : la mer, l'enseignement */
+		--l-transmettre-ink: oklch(0.47 0.075 200);
+		--l-transmettre-tint: oklch(0.955 0.022 196);
+		--l-vie: oklch(0.68 0.13 148); /* vert : le voyage, le volontariat */
+		--l-vie-ink: oklch(0.46 0.1 150);
+		--l-vie-tint: oklch(0.955 0.025 148);
+
 		--track: 1.125rem; /* épaisseur de la ligne */
 		--branch: 0.5rem; /* épaisseur d'un embranchement */
 		--dot: 2.5rem; /* diamètre d'une station */

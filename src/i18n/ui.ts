@@ -31,6 +31,8 @@ export const ui = {
 		'journey.intro':
 			'Chaque station est une étape de mon parcours. Les correspondances sont les sites que j’y ai réalisés.',
 		'journey.takeaway': 'Ce que j’en garde :',
+		'journey.legend': 'Les lignes du réseau',
+		'journey.legendNote': 'La couleur d’une station indique son domaine. Pour la technique et le code, du clair au foncé : du plus ancien au plus récent.',
 		'journey.interchange': 'Correspondance : sites réalisés ici',
 		'journey.others': 'Correspondance : autres réalisations',
 		'journey.now': 'Aujourd’hui',
@@ -79,6 +81,8 @@ export const ui = {
 		'journey.intro':
 			'Each station is a step in my journey. The interchanges are the websites I built there.',
 		'journey.takeaway': 'What I kept:',
+		'journey.legend': 'The network lines',
+		'journey.legendNote': 'A station’s colour shows its field. For technical work and code, light to dark means oldest to most recent.',
 		'journey.interchange': 'Interchange: sites built here',
 		'journey.others': 'Interchange: other work',
 		'journey.now': 'Today',
@@ -127,6 +131,8 @@ export const ui = {
 		'journey.intro':
 			'Cada estación es una etapa de mi recorrido. Los transbordos son las webs que hice allí.',
 		'journey.takeaway': 'Lo que me llevo:',
+		'journey.legend': 'Las líneas de la red',
+		'journey.legendNote': 'El color de una estación indica su ámbito. En técnica y código, de claro a oscuro: de lo más antiguo a lo más reciente.',
 		'journey.interchange': 'Transbordo: webs hechas aquí',
 		'journey.others': 'Transbordo: otros trabajos',
 		'journey.now': 'Hoy',

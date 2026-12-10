@@ -2,6 +2,35 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+## 10 décembre 2026, suite (couleurs du parcours, branche claude/couleurs-parcours)
+
+### Décisions
+
+- **Chaque domaine du parcours est une ligne de couleur**, comme sur un plan de métro (demande d'Eric : plus coloré, des couleurs qui ont un sens). Passe faite avec impeccable colorize, couleurs en OKLCH, textes en AA :
+  - **Création** fuchsia ;
+  - **Technique** en trois nuances chaudes : ambre pour le son, orange pour l'électricité, brique pour la maintenance ;
+  - **Code** en trois violets : formation, stage, agence ;
+  - **Service et relation client** bleu ciel ;
+  - **Transmettre** turquoise ;
+  - **Chemin de vie** vert.
+- **« Musique et son » est une station mixte** (choix d'Eric : la guitare et le piano côté création, le son côté technique). Son point est coupé en deux, comme « Voile et électricité » (turquoise et orange). Le service est passé du framboise au bleu ciel pour que le fuchsia de la Création se distingue d'un coup d'œil ; ce fuchsia pourra resservir pour l'espace créatif.
+- **Où va la couleur** :
+  - les points des stations ;
+  - les dates ;
+  - le nom du domaine écrit à côté des dates (la couleur n'est jamais la seule information) ;
+  - l'encadré « Ce que j'en garde » teinté avec un liseré ;
+  - les tags ;
+  - la plaque et l'embranchement des correspondances ;
+  - les familles de compétences ;
+  - une légende « Les lignes du réseau » sous l'intro du parcours.
+- **Inchangés** : le bleu de la ligne principale, le jaune « Vous êtes ici », le rouge des boutons, le contour noir des stations.
+- **Les couleurs sont dans les données** : un champ `colors` par station et `color` par famille de compétences dans `src/data/content.ts`. Les teintes elles-mêmes sont dans `BaseLayout.astro` (variables `--l-…`).
+- **Après la critique impeccable (22/32)** :
+  - l'ambre est tiré vers l'orange, parce qu'il ressemblait trop au jaune « maintenant » ;
+  - une seule nuance par famille dans les compétences, pour ne pas changer le sens des nuances ;
+  - une phrase explique la légende (du clair au foncé = du plus ancien au plus récent).
+- **Laissé tel quel** : les tags d'une station mixte prennent la première couleur. Un domaine par tag demanderait de retoucher les données de chaque tag.
+
 ## 10 décembre 2026 (passe du skill impeccable, branche claude/adoucir-design)
 
 Critique impeccable de l'accueil : 23/32 (« bon »), conception jugée propre au projet (pas générique). Détecteur : aucun motif « IA » repéré ; restaient des lignes de texte trop longues et un petit écart entre DESIGN.md et le code.

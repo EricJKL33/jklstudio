@@ -73,7 +73,7 @@ const t = useTranslations(lang);
 	p {
 		margin: 0;
 		color: var(--ink-soft);
-		font-size: 0.975rem;
+		font-size: 0.9375rem;
 		line-height: 1.5;
 	}
 	.tags {
@@ -88,8 +88,9 @@ const t = useTranslations(lang);
 	}
 	.tags li {
 		padding: 0.15rem 0.5rem 0.05rem;
-		background: var(--tint);
-		color: var(--line-deep);
+		/* La couleur de la station où le site a été fait (bleu par défaut) */
+		background: var(--c-tint, var(--tint));
+		color: var(--c-ink, var(--line-deep));
 		border-radius: 999px;
 	}
 	.visit {

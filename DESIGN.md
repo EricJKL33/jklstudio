@@ -132,6 +132,7 @@ The line is alive with scroll: the full route is laid in planned grey, and the b
 - White station dots ringed in 4px black (Eric's choice); the current position alone is platform yellow.
 - Line-blue plaques and boards carry white wayfinding type; station codes (A1-A4) are addresses shared by the nav and the section titles.
 - Signal red means "act": buttons and outbound links only.
+- Each career domain is a coloured line of the network (Création, Technique, Code, Service, Transmettre, Chemin de vie), shown in a legend; colour always doubles a text label.
 - Flat map paper; one soft shadow on photos (portrait, project screenshots), nothing else lifts.
 
 ## Colors
@@ -149,6 +150,16 @@ A map palette: pale paper, near-black ink, and three signal colours that each me
 ### Tertiary
 - **Platform Yellow** (#ffcc1f): "now". The "Vous êtes ici" stop in the hero, the current station dot, the availability dot, and text selection. Never decoration.
 
+### Domain lines (the network)
+Like the lines of a real metro map, each domain of Eric's career has its own colour. Defined in OKLCH in `BaseLayout.astro` (`--l-*`), assigned per station and per skill family in `src/data/content.ts` (`colors` / `color` fields). Each line has a fill (station dots, tracks, connectors, legend), an ink (period labels, plaques under white text, tags; AA ≥ 5.9:1 on paper, white on it ≥ 6.5:1) and a tint (takeaway box and tag backgrounds).
+- **Création** fuchsia oklch(0.64 0.21 345): music and composition. Meant to carry over to the future creative space.
+- **Technique** three warm shades: amber oklch(0.77 0.12 64) sound (pulled toward orange so it never reads as the yellow "now"), orange oklch(0.67 0.155 46) electrics, brick oklch(0.55 0.115 38) maintenance.
+- **Code** three violets: lilac oklch(0.78 0.09 302) training, violet oklch(0.62 0.145 300) internship, deep violet oklch(0.47 0.16 296) agency.
+- **Service et relation client** sky blue oklch(0.78 0.09 235).
+- **Transmettre** turquoise oklch(0.72 0.11 196): the sea, teaching sailing.
+- **Chemin de vie** green oklch(0.68 0.13 148): travel and volunteering.
+- A station with two domains has its dot split in half (left = first colour). Its tint takes the first colour; the period line names both domains, each in its own ink ("2010 – 2012 · Création · Technique"). Skill families use the middle shade of their line.
+
 ### Neutral
 - **Map Paper** (#f2f4f1): page ground and the sticky header.
 - **Map Paper Deep** (#e6eaf2): quiet zones: takeaway notes, image placeholders, language-switch hover.
@@ -159,7 +170,7 @@ A map palette: pale paper, near-black ink, and three signal colours that each me
 - **White** (#ffffff): station dot fills, chip fills, and all type on blue or red.
 
 ### Named Rules
-**The One Job Rule.** Blue is the line and navigation, red is action, yellow is "now". A colour never borrows another's job: no red headings, no yellow highlights, no blue buttons.
+**The One Job Rule.** Blue is the main line and navigation, red is action, yellow is "now", and each domain colour marks only its own domain. A colour never borrows another's job: no red headings, no yellow highlights, no blue buttons, no domain colour used as decoration.
 
 **The You-Are-Here Rule.** Platform yellow marks only the visitor's current position on Eric's line (today). One yellow stop per line.
 
@@ -265,7 +276,8 @@ Sits on the terminus band, to the right of the headline (stacked below it under 
 - **Do** provide the no-JS rail and the reduced-motion fully-drawn line for any new stretch of line.
 
 ### Don't:
-- **Don't** use blue, red or yellow outside their one job (line and navigation, action, now).
+- **Don't** use blue, red, yellow or a domain colour outside its one job (line and navigation, action, now, its domain).
+- **Don't** let a domain colour be the only information: the legend, the period and the title always say it in words.
 - **Don't** add shadows or lifted cards; information sits on the line.
 - **Don't** show skills as percentages, bars or ratings; skills are stops on a branch line.
 - **Don't** introduce a second typeface or uppercase tracked labels.

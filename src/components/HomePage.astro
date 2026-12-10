@@ -10,7 +10,7 @@ import ProjectCard from './ProjectCard.astro';
 import ContactForm from './ContactForm.astro';
 import portrait from '../assets/portrait.jpg';
 import pattern from '../assets/hero-pattern.jpg';
-import { localize, otherProjects, profile, skillGroups, stations } from '../data/content';
+import { domains, localize, otherProjects, profile, skillGroups, stations, type LineColor } from '../data/content';
 import { homeUrl, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -29,6 +29,18 @@ const patternImg = await getImage({ src: pattern, width: 1600, format: 'webp', q
 
 // Les métiers qui défilent sur le panneau, avant de s'arrêter sur le rôle actuel
 const trades = [...profile.trades.map((trade) => trade[lang]), profile.role[lang]];
+
+// Les couleurs d'une station ou d'une famille de compétences, passées au CSS en variables.
+// Deux couleurs = station mixte : le point est coupé en deux.
+const fill = (c: LineColor) => `var(--l-${c.domain}${c.shade ? `-${c.shade}` : ''})`;
+const lineStyle = (colors: LineColor[]) => {
+	const [first, second] = colors;
+	const c = fill(first);
+	const dot = second ? `linear-gradient(90deg, ${c} 50%, ${fill(second)} 50%)` : c;
+	return `--c: ${c}; --c-fill: ${dot}; --c-ink: var(--l-${first.domain}-ink); --c-tint: var(--l-${first.domain}-tint);`;
+};
+
+const domainLabel = (c: LineColor) => domains.find((d) => d.id === c.domain)!.label[lang];
 
 const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5l5 5-5 5"/></svg>`;
 ---
@@ -77,7 +89,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			<ol>
 				{
 					heroStops.map((s, i) => (
-						<li class:list={{ 'is-dev': s.dev }} style={`--i: ${i}`}>
+						<li class:list={{ 'is-dev': s.dev }} style={`--i: ${i}; ${lineStyle(s.colors)}`}>
 							<a href={`${home}#station-${s.id}`}>
 								<span class="stop" aria-hidden="true" />
 								<span class="stop-name">{s.hero?.[lang]}</span>
@@ -109,14 +121,41 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	<section id="parcours" class="section journey">
 		<h2 class="section-title"><span class="code">A2</span>{t('nav.journey')}</h2>
 		<p class="section-intro">{t('journey.intro')}</p>
+		<!-- La légende : chaque domaine du parcours est une ligne de couleur -->
+		<div class="legend">
+			<p class="legend-title">{t('journey.legend')}</p>
+			<p class="legend-note">{t('journey.legendNote')}</p>
+			<ul>
+				{
+					domains.map((d) => (
+						<li>
+							<span class="swatch" aria-hidden="true">
+								{d.shades > 1
+									? [1, 2, 3].map((n) => <i style={`background: var(--l-${d.id}-${n})`} />)
+									: <i style={`background: var(--l-${d.id})`} />}
+							</span>
+							{d.label[lang]}
+						</li>
+					))
+				}
+			</ul>
+		</div>
 
 		<ol class="route">
 			{
 				stations.map((s) => (
-					<li id={`station-${s.id}`} class:list={['station', { 'station--dev': s.dev }]}>
+					<li id={`station-${s.id}`} class:list={['station', { 'station--dev': s.dev }]} style={lineStyle(s.colors)}>
 						<span class="dot" aria-hidden="true" />
 						<div class="station-body">
-							<p class="period">{s.period[lang]}</p>
+							<p class="period">
+								{s.period[lang]}
+								{/* Le domaine écrit en toutes lettres : la couleur n'est jamais la seule information */}
+								<span class="domain">
+									{s.colors.map((c) => (
+										<span style={`color: var(--l-${c.domain}-ink)`}>{domainLabel(c)}</span>
+									))}
+								</span>
+							</p>
 							<h3>{s.title[lang]}</h3>
 							<p class="place">{s.place[lang]}</p>
 							<p class="desc">{s.description[lang]}</p>
@@ -176,7 +215,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		<div class="network">
 			{
 				skillGroups.map((group) => (
-					<div class="branch-line">
+					<div class="branch-line" style={lineStyle([group.color])}>
 						<h3>{group.title[lang]}</h3>
 						<ul>
 							{group.items.map((item) => (
@@ -446,7 +485,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		height: var(--dot);
 		margin-bottom: 0.65rem;
 		border-radius: 50%;
-		background: #fff;
+		background: var(--c-fill, #fff);
 		border: 4px solid var(--stroke);
 		transition: transform 0.25s var(--ease-out);
 	}
@@ -535,7 +574,8 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		width: var(--dot);
 		height: var(--dot);
 		border-radius: 50%;
-		background: #fff;
+		/* La couleur de la ligne de la station (blanc par défaut) */
+		background: var(--c-fill, #fff);
 		border: 4px solid var(--stroke);
 		transition:
 			border-color 0.3s var(--ease-out),
@@ -554,7 +594,14 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		font-size: 0.9375rem;
 		letter-spacing: 0.02em;
 		font-variant-numeric: tabular-nums;
-		color: var(--line);
+		color: var(--c-ink, var(--line));
+	}
+	/* Le nom du domaine, après les dates : « 2010 – 2012 · Création · Technique » */
+	.domain span::before {
+		/* Overpass colle le point médian au mot suivant : marges explicites */
+		content: '·';
+		margin: 0 0.4em 0 0.35em;
+		color: var(--ink-soft);
 	}
 	.station h3 {
 		margin: 0;
@@ -577,7 +624,10 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		margin: 0 0 1rem;
 		padding: 0.75rem 1rem 0.6rem;
 		border-radius: var(--radius);
-		background: var(--tint);
+		/* Teinté de la couleur de la station, avec un fin liseré tout autour */
+		background: var(--c-tint, var(--tint));
+		/* Le liseré mélange la couleur claire et le ton foncé : visible, sans délaver */
+		border: 1.5px solid color-mix(in oklch, var(--c, transparent) 65%, var(--c-ink, transparent));
 	}
 	.stack {
 		display: flex;
@@ -592,8 +642,49 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	.stack li {
 		padding: 0.2rem 0.65rem 0.08rem;
 		border-radius: 999px;
-		background: var(--tint);
-		color: var(--line-deep);
+		background: var(--c-tint, var(--tint));
+		color: var(--c-ink, var(--line-deep));
+	}
+
+	/* La légende du réseau : un petit bout de ligne par domaine, nuances comprises */
+	.legend {
+		margin: -0.5rem 0 clamp(2.5rem, 5vw, 3.5rem);
+	}
+	.legend-title {
+		margin: 0 0 0.15rem;
+		font-weight: 700;
+		font-size: 0.9375rem;
+	}
+	.legend-note {
+		max-width: 34rem;
+		margin: 0 0 0.75rem;
+		color: var(--ink-soft);
+		font-size: 0.9375rem;
+	}
+	.legend ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem 1.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-weight: 600;
+		font-size: 0.9375rem;
+	}
+	.legend li {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+	}
+	.swatch {
+		display: inline-flex;
+		overflow: hidden;
+		width: 2.25rem;
+		height: 0.75rem;
+		border-radius: 999px;
+	}
+	.swatch i {
+		flex: 1;
 	}
 
 	/* Les correspondances : une plaque bleue, reliée à la ligne par un embranchement */
@@ -606,7 +697,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		margin: 0 0 1.25rem;
 		padding: 0.45rem 0.9rem 0.3rem;
 		border-radius: var(--radius);
-		background: var(--line);
+		background: var(--c-ink, var(--line));
 		color: #fff;
 		font-weight: 700;
 		font-size: 1rem;
@@ -619,7 +710,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		width: calc(var(--rail-gap) + var(--dot) / 2);
 		height: var(--branch);
 		margin-top: calc(var(--branch) / -2);
-		background: var(--line);
+		background: var(--c, var(--line));
 		transition: background-color 0.3s var(--ease-out);
 	}
 	.projects {
@@ -649,7 +740,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		margin: 0;
 		padding: 0.2rem 0.85rem 0;
 		border-radius: var(--radius);
-		background: var(--line);
+		background: var(--c-ink, var(--line));
 		color: #fff;
 		font-size: 1.0625rem;
 		font-weight: 700;
@@ -663,7 +754,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		width: calc(var(--rail-gap) + var(--dot) / 2);
 		height: var(--branch);
 		margin-top: calc(var(--branch) / -2);
-		background: var(--line);
+		background: var(--c, var(--line));
 		transition: background-color 0.3s var(--ease-out);
 	}
 	.branch-line ul {
@@ -705,7 +796,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		right: 0;
 		top: calc(1.125rem - var(--branch) / 2);
 		height: var(--branch);
-		background: var(--line);
+		background: var(--c, var(--line));
 	}
 	/* Pas de bout de piste qui pend en début ou en fin de rangée
 	   (row-start et row-end sont posées par le script) */
