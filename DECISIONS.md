@@ -2,6 +2,25 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+## 10 décembre 2026, suite (le petit métro, branche claude/metro-progression)
+
+### Décisions
+
+- **La rame reste sur la ligne** (demande d'Eric : un petit métro coloré sur la barre de progression). Après le trajet d'ouverture, elle roule au bout du trait bleu au fil du défilement, avec un peu d'inertie. Elle n'apparaît qu'une fois « Vous êtes ici » dépassé, pour ne jamais rester garée sur le point jaune (ancien bug).
+- **Sa livrée prend la couleur de la station traversée**, puis celle de la famille de compétences. Une station mixte donne la caisse dans la première couleur et la bande dans la seconde.
+- **L'arrivée au terminus est le moment fort** (demande d'Eric : plus dynamique et spectaculaire), une seule fois par visite :
+  - la rame freine et son phare clignote ;
+  - six ondes aux couleurs des six lignes partent du bout de la ligne : toutes les lignes se retrouvent au terminus ;
+  - le titre « Terminus : on se parle ? » bascule mot à mot, comme le panneau à volets du haut de page.
+- **Une station terminus aux couleurs de toutes les lignes** (demande d'Eric) : la ligne finit dessus. Quand la rame y entre, l'animation du terminus se joue, et c'est seulement à ce moment que la section contact apparaît : le bleu se répand depuis la station, puis le titre, le texte, les boutons et les champs arrivent un par un. Avant, il n'y a rien : c'est la surprise.
+- **Le formulaire n'est jamais bloqué** : le lien « Contact », le bouton « Me contacter », une adresse en #contact, le clavier ou le mouvement réduit affichent la section tout de suite. Le contenu reste toujours dans la page pour les lecteurs d'écran.
+- **La rame colle au bout du trait** (correctif du 10 décembre) : plus d'inertie ni d'arrêt à quai, à la demande d'Eric.
+- **L'arrivée au terminus se rejoue à chaque chargement de page** (Eric la croyait disparue : la mémoire « une fois par visite » la sautait quand on rechargeait le même onglet). La station terminus devient ovale, comme les grandes stations A1 à A3.
+- **La section contact commence au milieu de la station terminus** (demande d'Eric, plus de grand vide), et le cœur de la station se remplit de jaune « maintenant » à l'arrivée de la rame.
+- **Les correspondances et les familles de compétences attendent la rame** (demande d'Eric) : teinte pâle et texte foncé tant que la rame n'est pas arrivée, puis couleur pleine. Leurs traits de liaison passent sous la ligne et la rame.
+- **Mouvement réduit** : pas de rame, et au terminus les ondes apparaissent sur place puis s'effacent, sans bouger.
+- **Écarté** : faire s'allumer les stations du parcours en cascade à l'arrivée. Elles sont hors de l'écran à ce moment-là, l'effet ne se verrait pas.
+
 ## 10 décembre 2026, suite (couleurs du parcours, branche claude/couleurs-parcours)
 
 ### Décisions
