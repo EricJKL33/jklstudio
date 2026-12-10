@@ -48,8 +48,8 @@ const t = useTranslations(lang);
 	.shot {
 		display: block;
 		margin-bottom: 0.5rem;
-		border: 3px solid var(--ink);
 		border-radius: var(--radius);
+		box-shadow: var(--shadow);
 		overflow: hidden;
 		background: var(--paper-deep);
 		aspect-ratio: 16 / 10;
@@ -67,13 +67,13 @@ const t = useTranslations(lang);
 	h4 {
 		margin: 0;
 		font-size: 1.25rem;
-		font-weight: 800;
+		font-weight: 700;
 		line-height: 1.2;
 	}
 	p {
 		margin: 0;
 		color: var(--ink-soft);
-		font-size: 0.975rem;
+		font-size: 0.9375rem;
 		line-height: 1.5;
 	}
 	.tags {
@@ -84,11 +84,13 @@ const t = useTranslations(lang);
 		padding: 0;
 		list-style: none;
 		font-size: 0.8125rem;
-		font-weight: 700;
+		font-weight: 600;
 	}
 	.tags li {
 		padding: 0.15rem 0.5rem 0.05rem;
-		border: 1.5px solid var(--ink);
+		/* La couleur de la station où le site a été fait (bleu par défaut) */
+		background: var(--c-tint, var(--tint));
+		color: var(--c-ink, var(--line-deep));
 		border-radius: 999px;
 	}
 	.visit {
@@ -96,10 +98,12 @@ const t = useTranslations(lang);
 		align-items: center;
 		gap: 0.25rem;
 		align-self: flex-start;
-		margin-top: 0.35rem;
+		/* Zone de clic agrandie au doigt, sans changer la place du lien */
+		margin: -0.2rem 0 -0.6rem;
+		padding-block: 0.55rem 0.6rem;
 		/* Le rouge foncé : assez contrasté pour du texte sur le papier */
 		color: var(--action-deep);
-		font-weight: 800;
+		font-weight: 700;
 		text-decoration-thickness: 2px;
 	}
 	.visit:hover {

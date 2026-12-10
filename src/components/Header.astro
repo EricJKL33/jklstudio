@@ -71,7 +71,7 @@ const sections = [
 		gap: 1rem 2rem;
 		padding: 0.75rem var(--gutter);
 		background: var(--paper);
-		border-bottom: 3px solid var(--ink);
+		border-bottom: 1px solid var(--hairline);
 	}
 	.brand-link {
 		flex: none;
@@ -90,7 +90,7 @@ const sections = [
 		border-radius: var(--radius);
 		background: var(--line);
 		color: #fff;
-		font-weight: 800;
+		font-weight: 700;
 		font-size: 1.125rem;
 		letter-spacing: -0.01em;
 		text-decoration: none;
@@ -108,31 +108,34 @@ const sections = [
 	}
 	nav a {
 		display: inline-flex;
-		align-items: center;
+		/* Alignés sur la ligne de base : le code A1 et le mot partagent la même ligne d'écriture */
+		align-items: baseline;
 		gap: 0.45rem;
-		padding-block: 0.4rem;
-		font-weight: 700;
+		/* Overpass dessine ses lettres un peu haut : on compense pour centrer le menu sur le nom */
+		padding-block: 0.55rem 0.25rem;
+		font-weight: 600;
 		text-decoration: none;
 		white-space: nowrap;
 	}
 	nav a:hover {
 		text-decoration: underline;
 		text-decoration-color: var(--line);
-		text-decoration-thickness: 3px;
+		text-decoration-thickness: 2px;
 	}
 	.langs {
 		display: flex;
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		border: 2px solid var(--ink);
+		border: 1px solid var(--hairline);
 		border-radius: 999px;
+		background: #fff;
 		overflow: hidden;
 	}
 	.langs a {
 		display: block;
 		padding: 0.3rem 0.65rem 0.15rem;
-		font-weight: 800;
+		font-weight: 600;
 		font-size: 0.875rem;
 		text-decoration: none;
 	}
@@ -140,32 +143,106 @@ const sections = [
 		background: var(--paper-deep);
 	}
 	.langs a[aria-current='page'] {
-		background: var(--ink);
+		background: var(--line);
 		color: #fff;
 	}
 
-	/* Sur petit écran : le menu passe sous le nom, et ses entrées
-	   reviennent à la ligne pour que les quatre restent visibles */
+	/* La section en cours de lecture : son entrée du menu est soulignée en bleu */
+	nav a[aria-current='true'] {
+		text-decoration: underline;
+		text-decoration-color: var(--line);
+		text-decoration-thickness: 3px;
+		text-underline-offset: 0.35em;
+	}
+
+	/* Tablette et téléphone : le nom et les langues sur une rangée,
+	   le menu sur une seule rangée en dessous (qui défile au doigt si besoin) */
 	@media (max-width: 52rem) {
 		.site-header {
 			flex-wrap: wrap;
-			padding-block: 0.6rem 0.35rem;
-			row-gap: 0.35rem;
+			padding-block: 0.5rem 0;
+			row-gap: 0.25rem;
 		}
 		nav {
 			order: 3;
 			flex-basis: 100%;
+			/* Le menu touche les bords de l'écran pour pouvoir défiler jusqu'au bout */
+			margin-inline: calc(-1 * var(--gutter));
 		}
 		nav ul {
-			flex-wrap: wrap;
-			gap: 0 1.1rem;
+			/* Repère pour faire défiler la rangée jusqu'à l'entrée en cours */
+			position: relative;
+			flex-wrap: nowrap;
+			gap: 0 1.25rem;
+			padding-inline: var(--gutter);
+			overflow-x: auto;
+			scrollbar-width: none;
+			scroll-padding-inline: var(--gutter);
+			/* Un léger fondu à droite indique que le menu continue */
+			mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+		}
+		nav ul::-webkit-scrollbar {
+			display: none;
 		}
 		nav a {
-			padding-block: 0.3rem;
+			padding-block: 0.55rem 0.45rem;
 			font-size: 0.9375rem;
 		}
 		.langs {
 			margin-left: auto;
 		}
+		.langs a {
+			padding: 0.55rem 0.75rem 0.4rem;
+		}
+	}
+	/* Téléphone : en descendant, la rangée du nom glisse hors de l'écran
+	   et seul le menu reste accroché en haut */
+	@media (max-width: 36rem) {
+		.site-header {
+			top: calc(-1 * (0.5rem + 2.6rem + 0.25rem));
+		}
 	}
 </style>
+
+<script>
+	// Le menu indique la section en cours de lecture (et, sur téléphone,
+	// fait défiler la rangée du menu pour que cette entrée reste visible)
+	const links = [...document.querySelectorAll<HTMLAnchorElement>('.site-header nav a')];
+	const byId = new Map(links.map((a) => [a.hash.slice(1), a]));
+	const targets = [...byId.keys()].map((id) => document.getElementById(id)).filter((el) => el !== null);
+
+	if (targets.length && 'IntersectionObserver' in window) {
+		const visible = new Set<string>();
+		const update = () => {
+			// La première section visible dans l'ordre de la page
+			const current = targets.find((el) => visible.has(el.id));
+			for (const a of links) {
+				const on = current !== undefined && a === byId.get(current.id);
+				if (on) {
+					if (a.getAttribute('aria-current') !== 'true') {
+						a.setAttribute('aria-current', 'true');
+						// On ne fait défiler que la rangée du menu, jamais la page
+						const row = a.closest('ul')!;
+						if (row.scrollWidth > row.clientWidth) {
+							row.scrollTo({ left: a.parentElement!.offsetLeft - 16 });
+						}
+					}
+				} else {
+					a.removeAttribute('aria-current');
+				}
+			}
+		};
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (entry.isIntersecting) visible.add(entry.target.id);
+					else visible.delete(entry.target.id);
+				}
+				update();
+			},
+			// Une bande au milieu de l'écran : la section qui la traverse est « en cours »
+			{ rootMargin: '-45% 0px -50% 0px' },
+		);
+		targets.forEach((el) => observer.observe(el));
+	}
+</script>

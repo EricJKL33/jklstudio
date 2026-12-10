@@ -127,21 +127,52 @@ const personSchema = {
 	/* Les couleurs du plan : chacune a un seul rôle. */
 	:root {
 		--paper: #f2f4f1; /* le papier du plan */
-		--paper-deep: #e4e8e3; /* zones calmes */
-		--ink: #141414; /* le texte */
-		--ink-soft: #424a45; /* texte secondaire */
+		--paper-deep: #e6eaf2; /* zones calmes, légèrement bleutées */
+		--tint: #e8eefa; /* fond clair tiré du bleu de la ligne (tags, encadrés) */
+		--stroke: #141414; /* contour des stations : noir, comme sur un plan de métro */
+		--hairline: rgb(18 48 111 / 0.14); /* trait fin de séparation */
+		--shadow: 0 6px 20px -8px rgb(18 48 111 / 0.22); /* une seule ombre douce */
+		--ink: #1c2333; /* le texte : un bleu nuit très foncé, moins brutal que le noir */
+		--ink-soft: #4a5263; /* texte secondaire */
 		--line: #1b3f94; /* la ligne et la navigation */
 		--line-deep: #12306f;
-		--action: #e1251b; /* les actions (boutons, liens vers l'extérieur) */
-		--action-deep: #a9180f;
+		--action: #c4402f; /* rouge un peu désaturé : présent, sans crier */ /* les actions (boutons, liens vers l'extérieur) */
+		--action-deep: #a5251a;
 		--now: #ffcc1f; /* « maintenant », la position actuelle */
 		--planned: #c4cbc5; /* la ligne pas encore parcourue */
+
+		/* Les lignes du réseau : une couleur par domaine du parcours (voir src/data/content.ts).
+		   Pour chaque ligne : le remplissage des stations (--l-x), un ton foncé pour le texte
+		   et les plaques (--l-x-ink, contraste AA sur le papier et sous du texte blanc),
+		   et une teinte très claire pour les fonds (--l-x-tint). */
+		--l-creation: oklch(0.64 0.21 345); /* fuchsia : la musique, la création */
+		--l-creation-ink: oklch(0.5 0.19 350);
+		--l-creation-tint: oklch(0.955 0.025 345);
+		--l-technique-1: oklch(0.77 0.12 64); /* ambre : le son (tiré vers l'orange pour ne pas ressembler au jaune « maintenant ») */
+		--l-technique-2: oklch(0.67 0.155 46); /* orange : l'électricité */
+		--l-technique-3: oklch(0.55 0.115 38); /* brique : la maintenance */
+		--l-technique-ink: oklch(0.47 0.11 52);
+		--l-technique-tint: oklch(0.955 0.025 70);
+		--l-code-1: oklch(0.78 0.09 302); /* lilas : la formation */
+		--l-code-2: oklch(0.62 0.145 300); /* violet : le stage */
+		--l-code-3: oklch(0.47 0.16 296); /* violet profond : l'agence */
+		--l-code-ink: oklch(0.45 0.15 298);
+		--l-code-tint: oklch(0.95 0.022 300);
+		--l-service: oklch(0.78 0.09 235); /* bleu ciel : le service, la relation client */
+		--l-service-ink: oklch(0.47 0.1 240);
+		--l-service-tint: oklch(0.955 0.02 235);
+		--l-transmettre: oklch(0.72 0.11 196); /* turquoise : la mer, l'enseignement */
+		--l-transmettre-ink: oklch(0.47 0.075 200);
+		--l-transmettre-tint: oklch(0.955 0.022 196);
+		--l-vie: oklch(0.68 0.13 148); /* vert : le voyage, le volontariat */
+		--l-vie-ink: oklch(0.46 0.1 150);
+		--l-vie-tint: oklch(0.955 0.025 148);
 
 		--track: 1.125rem; /* épaisseur de la ligne */
 		--branch: 0.5rem; /* épaisseur d'un embranchement */
 		--dot: 2.5rem; /* diamètre d'une station */
 		--rail-gap: clamp(1rem, 2.5vw, 2rem); /* espace entre la ligne et le texte */
-		--radius: 0.375rem;
+		--radius: 0.75rem;
 		--gutter: clamp(1.25rem, 4vw, 4rem);
 		--max: 78rem;
 
@@ -175,6 +206,13 @@ const personSchema = {
 		line-height: 1.6;
 		font-feature-settings: 'kern' 1;
 		text-rendering: optimizeLegibility;
+		/* Le pied de page reste en bas de l'écran, même sur une page courte (merci, 404) */
+		display: flex;
+		flex-direction: column;
+		min-height: 100svh;
+	}
+	main {
+		flex: 1;
 	}
 	h1,
 	h2,
@@ -240,7 +278,7 @@ const personSchema = {
 		border-radius: 0.25em;
 		background: var(--line);
 		color: #fff;
-		font-weight: 800;
+		font-weight: 700;
 		font-size: 0.8em;
 		line-height: 1.2;
 		letter-spacing: 0.02em;
@@ -254,10 +292,10 @@ const personSchema = {
 		gap: 0.6em;
 		padding: 0.85em 1.4em 0.75em;
 		border-radius: 999px;
-		border: 3px solid var(--action);
+		border: 2px solid var(--action);
 		background: var(--action);
 		color: #fff;
-		font-weight: 800;
+		font-weight: 700;
 		font-size: 1.0625rem;
 		line-height: 1.1;
 		text-decoration: none;
@@ -295,7 +333,7 @@ const personSchema = {
 		gap: 0.5em;
 		margin: 0 0 0.5em;
 		font-size: clamp(2rem, 4.5vw, 3.25rem);
-		font-weight: 800;
+		font-weight: 700;
 	}
 	.section-title .code {
 		font-size: 0.5em;

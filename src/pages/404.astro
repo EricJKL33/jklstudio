@@ -13,8 +13,8 @@ const es = useTranslations('es');
 <BaseLayout lang="fr" title={t('notfound.title')} noindex>
 	<SimplePage lang="fr" title={t('notfound.title')} text={t('notfound.text')}>
 		<p class="other">
-			<a href={homeUrl('en')} lang="en">English · {en('thanks.back')}</a><br />
-			<a href={homeUrl('es')} lang="es">Español · {es('thanks.back')}</a>
+			<a href={homeUrl('en')} lang="en">English <span class="sep">·</span> {en('thanks.back')}</a><br />
+			<a href={homeUrl('es')} lang="es">Español <span class="sep">·</span> {es('thanks.back')}</a>
 		</p>
 	</SimplePage>
 </BaseLayout>
@@ -27,5 +27,9 @@ const es = useTranslations('es');
 	}
 	.other a {
 		color: #fff;
+	}
+	/* Overpass colle le point médian au mot suivant : on rééquilibre l'espace */
+	.sep {
+		padding-right: 0.2em;
 	}
 </style>
