@@ -772,6 +772,8 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		margin-top: calc(var(--branch) / -2);
 		background: var(--c, var(--line));
 		transition: background-color 0.3s var(--ease-out);
+		/* L'embranchement passe sous la ligne et la rame, jamais par-dessus */
+		z-index: -1;
 	}
 	.projects {
 		display: grid;
@@ -816,6 +818,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		margin-top: calc(var(--branch) / -2);
 		background: var(--c, var(--line));
 		transition: background-color 0.3s var(--ease-out);
+		z-index: -1; /* sous la ligne et la rame */
 	}
 	.branch-line ul {
 		display: flex;
@@ -1185,9 +1188,31 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	}
 	/* Une station que la ligne n'a pas encore atteinte garde son contour noir :
 	   seul le trait (gris, puis bleu) montre l'avancée. Les embranchements suivent. */
-	.is-tracking .station:not(.is-reached) .branch,
+	.is-tracking .interchange:not(.is-reached) .branch,
 	.is-tracking .branch-line:not(.is-reached) h3::before {
 		background: var(--planned);
+	}
+	/* Les plaques attendent la rame : teinte pâle et texte foncé (toujours lisible, AA),
+	   puis couleur pleine et texte blanc quand la rame atteint la station */
+	.interchange-label,
+	.branch-line h3 {
+		transition:
+			background-color 0.5s var(--ease-out),
+			color 0.5s var(--ease-out),
+			box-shadow 0.5s var(--ease-out);
+	}
+	.is-tracking .interchange:not(.is-reached) .interchange-label,
+	.is-tracking .branch-line:not(.is-reached) h3 {
+		background: var(--c-tint, var(--tint));
+		color: var(--c-ink, var(--line));
+		box-shadow: inset 0 0 0 1.5px color-mix(in oklch, var(--c, var(--line)) 50%, transparent);
+	}
+	/* La piste d'une famille de compétences attend aussi, en couleur pâle */
+	.branch-line li::after {
+		transition: background-color 0.5s var(--ease-out);
+	}
+	.is-tracking .branch-line:not(.is-reached) li::after {
+		background: color-mix(in oklch, var(--c, var(--line)) 35%, var(--paper));
 	}
 
 	/* ─── Petits écrans ─── */
@@ -1338,6 +1363,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		const firstDot = route.querySelector<HTMLElement>('.dot')!;
 		const stationEls = [...route.querySelectorAll<HTMLElement>('.station')];
 		const branchLines = [...world.querySelectorAll<HTMLElement>('.branch-line')];
+		const interchanges = [...world.querySelectorAll<HTMLElement>('.interchange')];
 		const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 		const train = svg.querySelector<SVGGElement>('.train')!;
@@ -1471,6 +1497,10 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 				dot.classList.toggle('is-reached', reached);
 				// Une fois atteinte, la station reste dévoilée (pas de clignotement en remontant)
 				if (reached) station.classList.add('is-seen');
+			}
+			// Une plaque de correspondance s'allume quand la rame arrive à sa hauteur
+			for (const box of interchanges) {
+				box.classList.toggle('is-reached', centre(box.querySelector('.interchange-label')!)[1] <= tip);
 			}
 			for (const line of branchLines) {
 				line.classList.toggle('is-reached', centre(line.querySelector('h3')!)[1] <= tip);
