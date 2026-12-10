@@ -285,14 +285,21 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		/* Le fond du haut de page reste derrière le contenu, sans déborder sur les côtés */
 		isolation: isolate;
 		overflow-x: clip;
-		/* La ligne descend jusqu'au bandeau du terminus */
+		/* La section contact commence au milieu de la station terminus :
+		   la station est posée à cheval sur le bord du bandeau, et reste au-dessus de lui */
+		z-index: 1;
+	}
+	/* Sans la ligne dessinée (sans JavaScript) : la ligne descend jusqu'au bandeau */
+	.line-world:not(.has-metro) {
 		padding-bottom: clamp(3rem, 7vw, 5rem);
 	}
 	/* La station terminus, aux couleurs de toutes les lignes (seulement avec la ligne dessinée) */
 	.last-stop {
 		display: none;
 		position: relative;
-		height: calc(var(--dot) * 1.9 + 1rem);
+		/* Le bas de la ligne tombe au milieu de la station */
+		height: calc(0.5rem + var(--dot) * 0.95);
+		pointer-events: none;
 	}
 	.has-metro .last-stop {
 		display: block;
@@ -309,7 +316,6 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		border-radius: var(--dot);
 		border: 4px solid var(--stroke);
 		background:
-			radial-gradient(ellipse 28% 20% at center, #fff 0 94%, transparent 100%),
 			conic-gradient(
 				var(--l-creation) 0 16.66%,
 				var(--l-technique-2) 0 33.33%,
@@ -318,6 +324,28 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 				var(--l-transmettre) 0 83.33%,
 				var(--l-vie) 0
 			);
+	}
+	/* Le cœur de la station : un ovale blanc cerclé de noir, qui se remplit
+	   du jaune « maintenant » quand la rame arrive (et le reste) */
+	.last-dot::after {
+		content: '';
+		position: absolute;
+		inset: 50% auto auto 50%;
+		width: 48%;
+		height: 42%;
+		translate: -50% -50%;
+		border-radius: 50%;
+		border: 3px solid var(--stroke);
+		background: linear-gradient(to top, var(--now) 50%, #fff 50%) top / 100% 200% no-repeat;
+		transition: background-position 0.9s var(--ease-out) 0.15s;
+	}
+	.has-reached-end .last-dot::after {
+		background-position: bottom;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.last-dot::after {
+			transition: none;
+		}
 	}
 	.metro {
 		position: absolute;
@@ -1567,6 +1595,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 
 		const arrive = () => {
 			arrived = true;
+			world.classList.add('has-reached-end'); // le cœur de la station passe au jaune
 			const end = travelled.getPointAtLength(total);
 			arrival.setAttribute('transform', `translate(${end.x.toFixed(1)} ${end.y.toFixed(1)})`);
 			world.classList.add('is-arriving');

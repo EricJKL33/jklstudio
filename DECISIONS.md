@@ -16,6 +16,7 @@ Les choix faits sur le projet, avec leur raison, et les idées mises de côté p
 - **Le formulaire n'est jamais bloqué** : le lien « Contact », le bouton « Me contacter », une adresse en #contact, le clavier ou le mouvement réduit affichent la section tout de suite. Le contenu reste toujours dans la page pour les lecteurs d'écran.
 - **La rame colle au bout du trait** (correctif du 10 décembre) : plus d'inertie ni d'arrêt à quai, à la demande d'Eric.
 - **L'arrivée au terminus se rejoue à chaque chargement de page** (Eric la croyait disparue : la mémoire « une fois par visite » la sautait quand on rechargeait le même onglet). La station terminus devient ovale, comme les grandes stations A1 à A3.
+- **La section contact commence au milieu de la station terminus** (demande d'Eric, plus de grand vide), et le cœur de la station se remplit de jaune « maintenant » à l'arrivée de la rame.
 - **Les correspondances et les familles de compétences attendent la rame** (demande d'Eric) : teinte pâle et texte foncé tant que la rame n'est pas arrivée, puis couleur pleine. Leurs traits de liaison passent sous la ligne et la rame.
 - **Mouvement réduit** : pas de rame, et au terminus les ondes apparaissent sur place puis s'effacent, sans bouger.
 - **Écarté** : faire s'allumer les stations du parcours en cascade à l'arrivée. Elles sont hors de l'écran à ce moment-là, l'effet ne se verrait pas.
