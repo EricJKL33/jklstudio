@@ -292,7 +292,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	.last-stop {
 		display: none;
 		position: relative;
-		height: calc(var(--dot) * 1.6 + 1rem);
+		height: calc(var(--dot) * 1.9 + 1rem);
 	}
 	.has-metro .last-stop {
 		display: block;
@@ -302,13 +302,14 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		top: 0.5rem;
 		left: var(--x, 3rem);
 		z-index: 1;
-		width: calc(var(--dot) * 1.6);
-		aspect-ratio: 1;
+		/* Ovale comme les grandes stations des sections (A1, A2, A3), un peu plus grand */
+		width: calc(var(--dot) * 1.25);
+		height: calc(var(--dot) * 1.9);
 		translate: -50% 0;
-		border-radius: 50%;
+		border-radius: var(--dot);
 		border: 4px solid var(--stroke);
 		background:
-			radial-gradient(circle, #fff 0 33%, var(--stroke) 34% 38%, transparent 39%),
+			radial-gradient(ellipse 28% 20% at center, #fff 0 94%, transparent 100%),
 			conic-gradient(
 				var(--l-creation) 0 16.66%,
 				var(--l-technique-2) 0 33.33%,
@@ -1386,13 +1387,10 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			el.style.setProperty('--r', String(i));
 		});
 		let livery = '';
-		// L'arrivée au terminus ne se joue qu'une fois par visite
-		const ARRIVED = 'jkl-terminus';
+		// L'arrivée au terminus se joue une fois à chaque chargement de la page
+		// (plus de mémoire de visite : recharger la page la rejoue)
 		let arrived = false;
-		try {
-			arrived = sessionStorage.getItem(ARRIVED) === '1';
-		} catch {}
-		// Le terminus attend la rame… sauf si l'effet a déjà été vu, si le mouvement est réduit
+		// Le terminus attend la rame… sauf si le mouvement est réduit
 		// ou si l'on arrive directement sur #contact : alors tout est affiché tout de suite
 		if (terminus && !arrived && !calm.matches && location.hash !== '#contact') {
 			terminus.classList.add('is-waiting');
@@ -1569,9 +1567,6 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 
 		const arrive = () => {
 			arrived = true;
-			try {
-				sessionStorage.setItem(ARRIVED, '1');
-			} catch {}
 			const end = travelled.getPointAtLength(total);
 			arrival.setAttribute('transform', `translate(${end.x.toFixed(1)} ${end.y.toFixed(1)})`);
 			world.classList.add('is-arriving');
