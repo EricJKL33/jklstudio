@@ -45,7 +45,7 @@ Critique impeccable de l'accueil : 23/32 (« bon »), conception jugée propre a
 ### Décisions
 
 - **CV d'une page en FR, EN et ES**, fabriqué à partir des textes du site (`src/data/content.ts`) : mêmes couleurs, même police, petite ligne de métro pour le parcours. Les descriptions sont raccourcies pour tenir sur une page ; le site garde les versions longues.
-- **CV et brouillons LinkedIn rangés hors du dépôt**, dans `DevIA/documents-carriere/` : le dépôt est public, et ces documents n'ont pas à y être tant qu'Eric ne les a pas validés. Ils ne contiennent ni e-mail ni téléphone.
+- **CV et brouillons LinkedIn rangés hors du dépôt**, dans `DevIA/carriere-organisation/` (dossier du projet de pilotage, ex documents-carriere) : le dépôt est public, et ces documents n'ont pas à y être tant qu'Eric ne les a pas validés. Ils ne contiennent ni e-mail ni téléphone.
 - **Brouillons LinkedIn** : deux titres au choix par langue, avec des mots-clés que les recruteurs cherchent vraiment (technicien polyvalent, support, IA, web) en plus de « factotum », qui est peu recherché.
 - **Titre anglais de la ligne « Transmettre »** : « Sharing knowledge », pour éviter le doublon avec la compétence « Teaching ».
 - **Données structurées** : ajout de la description et de l'image de partage dans la fiche « Person » lue par Google.
