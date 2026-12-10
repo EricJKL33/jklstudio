@@ -2,6 +2,13 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+
+## 10 décembre 2026, après-midi (finitions, branche claude/finitions-menu-footer)
+
+- **Menu** : la section en cours est soulignée sous le mot seulement (plus sous le code A1), par un trait posé en absolu : plus aucun décalage vertical.
+- **Compétences** : les bouts de piste se chevauchent d'1 px, la piste de chaque famille est continue (fines coupures visibles sur Safari).
+- **Pied de page sur iPhone** : il descend sous la barre de Safari (`safe-area`), et la zone de rebond du bas prend sa couleur ; celle du haut reste en papier.
+- **Musique** : le SoundCloud d'Eric est une correspondance de la station « Musique et son » (« Écouter mes compositions », couleur Création) et un lien du pied de page.
 ## 10 décembre 2026, suite (le petit métro, branche claude/metro-progression)
 
 ### Décisions
