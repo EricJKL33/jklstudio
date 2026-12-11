@@ -49,23 +49,25 @@ export const profile = {
 		es: 'Abierto a oportunidades en Francia y España',
 	} satisfies Localized,
 	bio: {
+		// Mise en forme légère, lue par HomePage : {domaine|texte} = couleur de la ligne du domaine,
+		// **texte** = gras, ==texte== = surligné jaune (une seule fois, sur la phrase clé)
 		fr: [
-			'Musicien et technicien son, volontaire en Amérique latine, téléconseiller à Bristol, moniteur de voile, électricien, développeur web : je m’adapte, j’apprends, et je repars.',
-			'Ce qui revient toujours, c’est la technique : régler une console, câbler un tableau, diagnostiquer une panne, livrer un site. Chaque métier m’a laissé quelque chose : l’oreille du détail, le sens du service, la sécurité, le diagnostic.',
-			'En 2023, je me suis formé au développement web à la Wild Code School, puis j’ai livré de vrais sites clients en agence. Aujourd’hui, j’ajoute une corde à mon arc : travailler avec l’IA pour apprendre et construire plus vite. Ce site en est un exemple.',
-			'Je parle français, anglais et espagnol, et je cherche à continuer en France ou en Espagne.',
+			'{creation|Musicien et technicien son}, {vie|volontaire en Amérique latine}, {service|téléconseiller à Bristol}, {transmettre|moniteur de voile}, {technique|électricien}, {code|développeur web}\xa0: ==je m’adapte, j’apprends, et je repars.==',
+			'Ce qui revient toujours, c’est **la technique**\xa0: régler une console, câbler un tableau, diagnostiquer une panne, livrer un site. Chaque métier m’a laissé quelque chose\xa0: {creation|l’oreille du détail}, {service|le sens du service}, {transmettre|la sécurité}, {technique|le diagnostic}.',
+			'En 2023, je me suis formé au développement web à la Wild Code School, puis j’ai livré **de vrais sites clients** en agence. Aujourd’hui, j’ajoute une corde à mon arc\xa0: **travailler avec l’IA** pour apprendre et construire plus vite. Ce site en est un exemple.',
+			'Je parle **français, anglais et espagnol**, et je cherche à continuer **en France ou en Espagne**.',
 		],
 		en: [
-			'Musician and sound technician, volunteer in Latin America, customer advisor in Bristol, sailing instructor, electrician, web developer: I adapt, I learn, and I move on.',
-			'What always comes back is the technical side: setting up a mixing desk, wiring a switchboard, finding a fault, shipping a website. Each trade left me something: an ear for detail, a sense of service, safety, fault finding.',
-			'In 2023 I trained as a web developer at Wild Code School, then shipped real client websites at an agency. Today I am adding a new string to my bow: working with AI to learn and build faster. This site is one example.',
-			'I speak French, English and Spanish, and I am looking to continue in France or Spain.',
+			'{creation|Musician and sound technician}, {vie|volunteer in Latin America}, {service|customer advisor in Bristol}, {transmettre|sailing instructor}, {technique|electrician}, {code|web developer}: ==I adapt, I learn, and I move on.==',
+			'What always comes back is **the technical side**: setting up a mixing desk, wiring a switchboard, finding a fault, shipping a website. Each trade left me something: {creation|an ear for detail}, {service|a sense of service}, {transmettre|safety}, {technique|fault finding}.',
+			'In 2023 I trained as a web developer at Wild Code School, then shipped **real client websites** at an agency. Today I am adding a new string to my bow: **working with AI** to learn and build faster. This site is one example.',
+			'I speak **French, English and Spanish**, and I am looking to continue **in France or Spain**.',
 		],
 		es: [
-			'Músico y técnico de sonido, voluntario en América Latina, teleoperador en Bristol, monitor de vela, electricista, desarrollador web: me adapto, aprendo y sigo adelante.',
-			'Lo que siempre vuelve es la técnica: ajustar una mesa de mezclas, cablear un cuadro, diagnosticar una avería, entregar una web. Cada oficio me dejó algo: el oído para el detalle, el sentido del servicio, la seguridad, el diagnóstico.',
-			'En 2023 me formé en desarrollo web en la Wild Code School, y después entregué webs reales para clientes en una agencia. Hoy añado una nueva cuerda a mi arco: trabajar con la IA para aprender y construir más rápido. Esta web es un ejemplo.',
-			'Hablo francés, inglés y español, y busco seguir mi camino en Francia o en España.',
+			'{creation|Músico y técnico de sonido}, {vie|voluntario en América Latina}, {service|teleoperador en Bristol}, {transmettre|monitor de vela}, {technique|electricista}, {code|desarrollador web}: ==me adapto, aprendo y sigo adelante.==',
+			'Lo que siempre vuelve es **la técnica**: ajustar una mesa de mezclas, cablear un cuadro, diagnosticar una avería, entregar una web. Cada oficio me dejó algo: {creation|el oído para el detalle}, {service|el sentido del servicio}, {transmettre|la seguridad}, {technique|el diagnóstico}.',
+			'En 2023 me formé en desarrollo web en la Wild Code School, y después entregué **webs reales para clientes** en una agencia. Hoy añado una nueva cuerda a mi arco: **trabajar con la IA** para aprender y construir más rápido. Esta web es un ejemplo.',
+			'Hablo **francés, inglés y español**, y busco seguir mi camino **en Francia o en España**.',
 		],
 	} satisfies Record<Lang, string[]>,
 	links: {
