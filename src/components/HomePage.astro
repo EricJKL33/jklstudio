@@ -40,6 +40,24 @@ const lineStyle = (colors: LineColor[]) => {
 	return `--c: ${c}; --c-fill: ${dot}; --c-ink: var(--l-${first.domain}-ink); --c-tint: var(--l-${first.domain}-tint);`;
 };
 
+// La présentation porte une mise en forme légère (voir profile.bio) :
+// {domaine|texte} = couleur du domaine, **texte** = gras, ==texte== = surligné
+type Rich = { kind: 'text' | 'domain' | 'bold' | 'mark'; text: string; domain?: string };
+const rich = (source: string): Rich[] => {
+	const parts: Rich[] = [];
+	const pattern = /\{(\w+)\|(.+?)\}|\*\*(.+?)\*\*|==(.+?)==/g;
+	let last = 0;
+	for (const m of source.matchAll(pattern)) {
+		if (m.index! > last) parts.push({ kind: 'text', text: source.slice(last, m.index) });
+		if (m[1]) parts.push({ kind: 'domain', domain: m[1], text: m[2] });
+		else if (m[3]) parts.push({ kind: 'bold', text: m[3] });
+		else parts.push({ kind: 'mark', text: m[4] });
+		last = m.index! + m[0].length;
+	}
+	if (last < source.length) parts.push({ kind: 'text', text: source.slice(last) });
+	return parts;
+};
+
 const domainLabel = (c: LineColor) => domains.find((d) => d.id === c.domain)!.label[lang];
 
 const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5l5 5-5 5"/></svg>`;
@@ -129,7 +147,23 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	<section id="presentation" class="section about">
 		<h2 class="section-title"><span class="code">A1</span>{t('nav.about')}</h2>
 		<div class="about-body">
-			{profile.bio[lang].map((paragraph, i) => <p class={i === 0 ? 'lead' : undefined}>{paragraph}</p>)}
+			{
+				profile.bio[lang].map((paragraph, i) => (
+					<p class={i === 0 ? 'lead' : undefined}>
+						{rich(paragraph).map((part) =>
+							part.kind === 'domain' ? (
+								<span class="tint" style={`--tint-ink: var(--l-${part.domain}-ink)`}>{part.text}</span>
+							) : part.kind === 'bold' ? (
+								<strong>{part.text}</strong>
+							) : part.kind === 'mark' ? (
+								<mark>{part.text}</mark>
+							) : (
+								part.text
+							),
+						)}
+					</p>
+				))
+			}
 		</div>
 	</section>
 
@@ -660,6 +694,24 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		font-weight: 600;
 		line-height: 1.4;
 		letter-spacing: -0.01em;
+	}
+
+	/* Les mots clés : la couleur de leur ligne (comme la légende du parcours), un gras,
+	   et un seul surlignage jaune « maintenant » sur la phrase qui résume tout */
+	.about-body .tint {
+		color: var(--tint-ink);
+		font-weight: 700;
+	}
+	.about-body strong {
+		font-weight: 700;
+		color: var(--ink);
+	}
+	.about-body mark {
+		color: inherit;
+		background: linear-gradient(transparent 58%, var(--now) 58%, var(--now) 92%, transparent 92%);
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+		padding-inline: 0.1em;
 	}
 
 	/* ─── A2 Parcours ─── */
