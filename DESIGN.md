@@ -241,7 +241,7 @@ There are no cards. A project ("interchange") is an unframed column: a 16:10 scr
 ### Navigation
 - **Header:** sticky on map paper with a 1px hairline bottom rule. The entry of the section being read is underlined in line blue (aria-current). Brand as a small line-blue plaque; four nav entries each led by its station code (A1-A4) in 700 ink, hover underline 3px line blue.
 - **Language switch:** a pill segmented control with a 2px ink outline; the current language is line-blue-filled with white text; hover is map paper deep.
-- **Mobile:** nav is one row under the brand that scrolls sideways, with a fade on the right; the active entry scrolls into view. Tap targets about 40px.
+- **Mobile:** on phones (under 36rem) the nav is one row under the brand, without the station codes, so all four entries fit on screen. Tap targets are 44px high.
 - **Footer:** line-blue-deep ground, pale blue text (#d4dcf0), white bold links. Always at the bottom of the screen, even on short pages.
 
 ### The Line (signature)
@@ -277,7 +277,8 @@ Sits on the terminus band, to the right of the headline (stacked below it under 
 - **Do** put every new piece of content on the line: a station, an interchange off a station, or a branch line, connected by a 0.5rem branch.
 - **Do** keep the left lane (gutter + 2.5rem dot + rail gap) clear for the line in every section.
 - **Do** turn the line only at 45 degrees, with round caps and joins, 1.125rem thick.
-- **Do** lead section titles and nav entries with their station code (A1, A2...).
+- **Do** lead section titles and nav entries with their station code (A1, A2...), except in the phone nav, where space goes to the words.
+- **Do** let ambient motion end within 5 seconds; only scrolling may keep things moving.
 - **Do** use signal red deep (#a5251a) for red text on paper; reserve bright signal red for filled buttons.
 - **Do** provide the no-JS rail and the reduced-motion fully-drawn line for any new stretch of line.
 

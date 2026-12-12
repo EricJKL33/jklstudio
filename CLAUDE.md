@@ -50,6 +50,7 @@ src/
     es/index.astro        version espagnole (/es/)
     merci.astro, en/thanks.astro, es/gracias.astro   après l'envoi du formulaire sans JavaScript
     404.astro             page introuvable
+  integrations/csp.mjs    écrit la règle de sécurité sur les scripts (CSP) à chaque build
   assets/                 logo, portrait, fond tressé, captures des projets (optimisés par Astro)
 public/                   fichiers servis tels quels : favicon, icône iPhone, image de partage, polices, robots.txt
 netlify/edge-functions/langue.ts   ouvre « / » dans la langue du navigateur (ou celle choisie par le visiteur)

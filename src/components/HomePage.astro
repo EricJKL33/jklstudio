@@ -63,6 +63,10 @@ const domainLabel = (c: LineColor) => domains.find((d) => d.id === c.domain)!.la
 const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5l5 5-5 5"/></svg>`;
 ---
 
+<!-- Le fond du haut de page est déclaré dans le CSS : on l'annonce tout de suite au navigateur,
+     sinon il ne le découvre qu'après avoir lu les styles -->
+<link rel="preload" as="image" type="image/webp" href={patternImg.src} fetchpriority="high" />
+
 <div class="line-world">
 	<!-- La ligne elle-même : tracée par le script en bas de ce fichier,
 	     à partir de la position réelle des stations dans la page. -->
@@ -1207,15 +1211,12 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		.hero-copy > :nth-child(3) {
 			animation-delay: 0.55s;
 		}
-		/* Le fond respire très lentement */
-		.hero-bg {
-			animation: drift 40s ease-in-out infinite alternate;
-		}
 		/* Un arrêt s'illumine au passage de la rame */
 		.stop.is-lit {
 			animation: lit 0.6s var(--ease-out);
 		}
-		/* « Vous êtes ici » : un anneau qui pulse doucement */
+		/* « Vous êtes ici » : un anneau qui pulse deux fois, puis se calme
+		   (rien ne bouge tout seul plus de 5 secondes : règle d'accessibilité WCAG 2.2.2) */
 		.here .stop {
 			position: relative;
 		}
@@ -1228,10 +1229,10 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			opacity: 0;
 		}
 		.has-arrived .here .stop::after {
-			animation: ripple 2.4s ease-out infinite;
+			animation: ripple 2.4s ease-out 2;
 		}
 		.portrait-dot {
-			animation: blink 2.4s ease-in-out 3; /* clignote 3 fois puis se calme */
+			animation: blink 2.4s ease-in-out 2; /* clignote 2 fois puis se calme */
 		}
 		/* Terminus : la rame freine, les ondes partent, le titre bascule mot à mot */
 		.is-arriving .arrival circle {
@@ -1317,12 +1318,6 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		from {
 			transform: translateY(1rem);
 			opacity: 0;
-		}
-	}
-	@keyframes drift {
-		to {
-			background-position: 40% 60%;
-			transform: scale(1.04);
 		}
 	}
 	@keyframes lit {
@@ -1515,11 +1510,172 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			--dot: 2rem;
 		}
 		.hero-line ol {
-			gap: 0.5rem;
+			gap: 0;
 			padding-left: 0.25rem;
 		}
 		.hero-line li::before {
-			bottom: calc(-50% - 0.5rem);
+			bottom: -50%;
+		}
+		/* 44 px de haut par arrêt : on ne touche pas le voisin par erreur */
+		.hero-line a {
+			min-height: 2.75rem;
+		}
+		.interchange--link .interchange-label {
+			padding-block: 0.7rem 0.55rem;
+		}
+	}
+
+	/* ─── Impression : tout le parcours est visible, sans attendre la rame ─── */
+	@media print {
+		.metro,
+		.hero-bg,
+		.hero-line,
+		.hero-actions .btn,
+		.portrait-dot,
+		.last-stop,
+		.code--light,
+		.terminus::before,
+		.terminus :global(.contact-form) {
+			display: none !important;
+		}
+		.line-world {
+			overflow: visible;
+		}
+		.station-body,
+		.terminus :global(.reveal) {
+			opacity: 1 !important;
+			transform: none !important;
+		}
+		/* Les couleurs des lignes et des plaques portent du sens : on les garde */
+		.board,
+		.now-dot,
+		.dot,
+		.route::before,
+		.swatch,
+		.branch,
+		.takeaway,
+		.stack li,
+		.interchange-label,
+		.branch-line h3,
+		.branch-line :is(h3, li)::before,
+		.branch-line li::after,
+		.about-body mark {
+			print-color-adjust: exact;
+			-webkit-print-color-adjust: exact;
+		}
+		/* La ligne dessinée en SVG suit l'écran : sur papier, un simple trait la remplace */
+		.has-metro .route::before {
+			display: block;
+		}
+
+		/* Le dégradé du surlignage s'imprime mal : un jaune uni */
+		.about-body mark {
+			background: var(--now);
+		}
+
+		.hero {
+			min-height: 0;
+			padding: 0 0 1rem;
+		}
+		.hero-head,
+		.hero-copy {
+			display: block;
+		}
+		.board {
+			margin: 0 0 1rem;
+			padding: 0.4em 0.5em 0.25em;
+			border-radius: 0.22em;
+			font-size: 26pt;
+		}
+		.board-role {
+			margin-bottom: 0.3rem;
+			font-size: 12pt;
+		}
+		.portrait {
+			float: right;
+			width: 6rem;
+			margin: 0.5rem 0.5rem 0.5rem 1rem;
+		}
+		.tagline {
+			max-width: none;
+			margin-bottom: 0.5rem;
+			font-size: 12pt;
+		}
+		.section {
+			padding-block: 1.25rem 0.5rem;
+			padding-right: 0;
+			padding-left: calc(var(--dot) + var(--rail-gap));
+		}
+		.section-title {
+			font-size: 18pt;
+		}
+		.about-body {
+			columns: auto;
+		}
+		.about-body p,
+		.desc,
+		.seasons,
+		.takeaway {
+			max-width: none;
+		}
+		.about-body .lead {
+			max-width: none;
+			margin-bottom: 0.75rem;
+			font-size: 12pt;
+		}
+		.station {
+			break-inside: avoid;
+			padding-bottom: 1.5rem;
+		}
+		.station h3 {
+			font-size: 14pt;
+		}
+		.interchange {
+			margin-top: 1rem;
+		}
+		.network {
+			gap: 0.75rem;
+		}
+		.branch-line ul {
+			row-gap: 0.5rem;
+		}
+		.branch-line,
+		.terminus {
+			break-inside: avoid;
+		}
+
+		/* Le contact, en encre sur papier, avec les adresses en clair */
+		.terminus,
+		.terminus p {
+			background: none;
+			color: var(--ink);
+		}
+		.terminus-inner {
+			display: block;
+			padding: 1.5rem 0 0;
+		}
+		.terminus .section-title {
+			max-width: none;
+			font-size: 18pt;
+		}
+		.terminus-intro > p {
+			display: none;
+		}
+		.terminus-actions {
+			display: block;
+		}
+		.terminus-actions .btn {
+			display: block;
+			padding: 0;
+			border: 0;
+			font-size: 0;
+		}
+		.terminus-actions .btn :global(svg) {
+			display: none;
+		}
+		.terminus-actions .btn::after {
+			content: attr(href);
+			font-size: 10.5pt;
 		}
 	}
 </style>

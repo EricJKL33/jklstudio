@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import csp from './src/integrations/csp.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -29,5 +30,7 @@ export default defineConfig({
 				locales: { fr: 'fr-FR', en: 'en-US', es: 'es-ES' },
 			},
 		}),
+		// La règle de sécurité sur les scripts, écrite dans dist/_headers
+		csp(),
 	],
 });

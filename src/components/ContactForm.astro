@@ -135,8 +135,14 @@ const t = useTranslations(lang);
 		font-weight: 700;
 		color: #fff;
 	}
+	/* Vide, la zone ne prend aucune place mais reste présente : avec display: none,
+	   certains lecteurs d'écran n'annonceraient pas la réponse quand elle arrive */
 	.form-status:empty {
-		display: none;
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
 	}
 	.form-status.is-ok {
 		padding: 0.75rem 1rem;
