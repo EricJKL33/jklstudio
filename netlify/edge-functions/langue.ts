@@ -73,5 +73,5 @@ export default function aiguillage(request: Request, context: Contexte): Respons
 	});
 }
 
-// GET et HEAD seulement : l'envoi du formulaire de contact (POST) n'est pas concerné
-export const config = { path: '/', method: ['GET', 'HEAD'] };
+// GET seulement (une visite de page) : l'envoi du formulaire de contact (POST) n'est pas concerné
+export const config = { path: '/', method: 'GET' };
