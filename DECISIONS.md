@@ -2,6 +2,10 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+## 12 décembre 2026 (tremblement sur Safari Mac)
+
+- **Le nom et le texte du haut ne tremblent plus sur Safari.** La cause n'était pas la rame mais le panneau à volets, qui change de métier au même moment : à chaque bascule, Safari redessinait le texte voisin avec un léger décalage. Le panneau, la photo et le texte ont maintenant un calque réservé (`will-change: transform`). Écarté : supprimer la bascule des métiers, car l'effet plaît et n'est pas en cause ailleurs.
+
 ## 12 décembre 2026 (les huit points de l'audit Modern Web Guidance)
 
 - **Bouton Retour** : le navigateur garde de nouveau la position dans la page. Seul le rechargement repart du haut, comme avant.
