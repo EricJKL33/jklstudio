@@ -24,7 +24,7 @@ const sections = [
 <header class="site-header">
 	<a class="brand-link" href={home}>
 		<!-- Le logo JKL (la marque perso d'Eric), puis le panneau à son nom -->
-		<Image class="logo" src={logo} alt="" width={44} height={44} />
+		<Image class="logo" src={logo} alt="" width={44} height={44} loading="eager" />
 		<span class="brand">Eric Gicquel</span>
 	</a>
 	<nav aria-label={t('nav.label')}>
@@ -193,8 +193,6 @@ const sections = [
 			overflow-x: auto;
 			scrollbar-width: none;
 			scroll-padding-inline: var(--gutter);
-			/* Un léger fondu à droite indique que le menu continue */
-			mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
 		}
 		nav ul::-webkit-scrollbar {
 			display: none;
@@ -214,7 +212,51 @@ const sections = [
 	   et seul le menu reste accroché en haut */
 	@media (max-width: 36rem) {
 		.site-header {
-			top: calc(-1 * (0.5rem + 2.6rem + 0.25rem));
+			/* Hauteur de la rangée du nom : celle du sélecteur de langue, bordures comprises */
+			--row: calc(2.75rem + 2px);
+			top: calc(-1 * (0.5rem + var(--row) + 0.25rem));
+			column-gap: 0.5rem;
+		}
+		.brand-link {
+			min-height: var(--row);
+		}
+		/* Les quatre entrées tiennent à l'écran, « Contact » compris : sans les codes A1 à A4,
+		   et avec des zones de 44 px de haut, confortables au doigt */
+		nav .code {
+			display: none;
+		}
+		nav ul {
+			justify-content: space-between;
+			gap: 0 0.3rem;
+		}
+		nav a {
+			align-items: center;
+			min-height: 2.75rem;
+			padding-block: 0.2rem 0;
+			font-size: clamp(0.8rem, 3.85vw, 0.9375rem);
+		}
+		.langs a {
+			display: grid;
+			place-items: center;
+			min-width: 2.75rem;
+			min-height: 2.75rem;
+			padding: 0.2rem 0.5rem 0;
+		}
+	}
+	/* Très petit écran : le nom et les langues gardent une seule rangée, sans le logo */
+	@media (max-width: 22rem) {
+		.logo {
+			display: none;
+		}
+		nav ul {
+			padding-inline: 1rem;
+			gap: 0 0.25rem;
+		}
+	}
+	/* Sur papier, pas de menu */
+	@media print {
+		.site-header {
+			display: none;
 		}
 	}
 </style>

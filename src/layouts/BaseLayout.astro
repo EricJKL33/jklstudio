@@ -93,17 +93,23 @@ const personSchema = {
 		<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 		<script is:inline>
 			// Au rechargement (F5, tirer pour actualiser), on repart toujours du haut, sur le hero :
-			// le navigateur ne restaure plus la position, et l'ancre (#contact…) est retirée de l'adresse.
+			// le navigateur ne restaure pas la position, et l'ancre (#contact…) est retirée de l'adresse.
 			// Un lien partagé avec une ancre continue de fonctionner à la première visite.
+			// Le réglage ne vaut que pour le rechargement : une fois la page chargée, le navigateur
+			// retrouve sa mémoire, et le bouton Retour ramène à l'endroit précédent.
 			(() => {
-				if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 				const nav = performance.getEntriesByType('navigation')[0];
-				if (!nav || nav.type !== 'reload') return;
+				const reloaded = nav && nav.type === 'reload';
+				history.scrollRestoration = reloaded ? 'manual' : 'auto';
+				if (!reloaded) return;
 				if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 				const top = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 				top();
 				addEventListener('DOMContentLoaded', top);
-				addEventListener('load', top);
+				addEventListener('load', () => {
+					top();
+					setTimeout(() => (history.scrollRestoration = 'auto'));
+				});
 			})();
 		</script>
 	</head>
@@ -381,5 +387,47 @@ const personSchema = {
 		margin: 0 0 2.5rem;
 		color: var(--ink-soft);
 		font-size: 1.1875rem;
+	}
+
+	/* ─── Impression (ou « Enregistrer en PDF ») : une version papier du CV ───
+	   Les styles propres à l'accueil sont à la fin de HomePage.astro */
+	@media print {
+		@page {
+			margin: 1.5cm;
+		}
+		html,
+		html.near-bottom,
+		body,
+		html.near-bottom body,
+		main {
+			background: #fff;
+		}
+		body {
+			display: block;
+			min-height: 0;
+			font-size: 10.5pt;
+			line-height: 1.45;
+		}
+		/* Rien ne doit rester en attente d'une animation */
+		*,
+		*::before,
+		*::after {
+			animation: none !important;
+			transition: none !important;
+		}
+		.skip-link {
+			display: none;
+		}
+		h1,
+		h2,
+		h3,
+		h4 {
+			break-after: avoid;
+		}
+		/* Les couleurs qui portent du sens (stations, plaques) s'impriment vraiment */
+		.code {
+			print-color-adjust: exact;
+			-webkit-print-color-adjust: exact;
+		}
 	}
 </style>

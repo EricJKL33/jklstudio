@@ -2,6 +2,16 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+## 12 décembre 2026 (les huit points de l'audit Modern Web Guidance)
+
+- **Bouton Retour** : le navigateur garde de nouveau la position dans la page. Seul le rechargement repart du haut, comme avant.
+- **Impression et PDF** : une version papier du CV (parcours entier, adresses en clair, sans menu, fond, captures ni formulaire). Une station n'est pas coupée entre deux pages.
+- **Rien ne bouge tout seul plus de 5 secondes** (règle WCAG 2.2.2) : le fond tressé est fixe, l'anneau de « Vous êtes ici » et le point du portrait pulsent deux fois.
+- **Menu du téléphone** : les quatre entrées tiennent à l'écran, « Contact » compris, sans les codes A1 à A4. Écarté : garder les codes et faire défiler le menu, car « Contact » restait caché.
+- **Zones à toucher de 44 px** sur téléphone : menu, langues, arrêts du haut, pied de page.
+- **Réponse du formulaire** : la zone reste présente quand elle est vide, pour être annoncée par les lecteurs d'écran.
+- **Chargement** : le fond du haut de page et le logo sont demandés dès le début.
+- **Règle de sécurité sur les scripts (CSP)**, recalculée à chaque build par `src/integrations/csp.mjs` et écrite dans `dist/_headers`. Pourquoi pas dans `netlify.toml` : les empreintes des scripts changent avec le code. Si on ajoute un jour un service extérieur (statistiques, vidéo, lecteur SoundCloud), il faudra l'y autoriser.
 
 ## 10 décembre 2026, après-midi (finitions, branche claude/finitions-menu-footer)
 
