@@ -157,11 +157,28 @@ const sections = [
 		font-size: 0.875rem;
 		text-decoration: none;
 	}
+	/* Le drapeau en filigrane : il est posé au fond, sous un voile de couleur
+	   presque opaque (blanc, ou bleu pour la langue en cours) qui garde le texte lisible */
+	.langs a {
+		--veil: rgb(255 255 255 / 0.76);
+		background:
+			linear-gradient(var(--veil), var(--veil)),
+			var(--flag) center / cover no-repeat;
+	}
+	.langs a[hreflang='fr'] {
+		--flag: linear-gradient(90deg, #0055a4 33.3%, #fff 33.3% 66.6%, #ef4135 66.6%);
+	}
+	.langs a[hreflang='en'] {
+		--flag: url('../assets/flag-en.svg');
+	}
+	.langs a[hreflang='es'] {
+		--flag: linear-gradient(#aa151b 25%, #f1bf00 25% 75%, #aa151b 75%);
+	}
 	.langs a:hover {
-		background: var(--paper-deep);
+		--veil: rgb(255 255 255 / 0.6);
 	}
 	.langs a[aria-current='page'] {
-		background: var(--line);
+		--veil: rgb(27 63 148 / 0.8); /* --line, en transparence */
 		color: #fff;
 	}
 

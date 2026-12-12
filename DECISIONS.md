@@ -2,6 +2,11 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+## 12 décembre 2026 (drapeaux en filigrane)
+
+- **Le drapeau de chaque langue se devine au fond de son bouton** (idée d'Eric), sous un voile blanc, ou bleu pour la langue en cours. Le contraste du texte reste d'au moins 5,6 pour 1, même au survol (minimum conseillé : 4,5).
+- **Drapeau britannique pour l'anglais** : le site vise d'abord l'Europe. Les lettres FR, EN, ES restent, car un drapeau désigne un pays et pas une langue.
+
 ## 12 décembre 2026 (menu du haut mieux centré)
 
 - **Les mots du menu sont centrés sur les pastilles A1 à A4**, et le tout sur le nom et les langues. La police Overpass dessine ses lettres un peu haut dans leur ligne : on compense dans chaque élément (nom, pastilles, mots, langues). Même correction pour les pastilles des titres de section. Écarté : l'alignement sur la ligne d'écriture, qui laissait les pastilles plus basses que les mots.
