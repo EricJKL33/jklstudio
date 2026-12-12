@@ -303,3 +303,14 @@ const sections = [
 		targets.forEach((el) => observer.observe(el));
 	}
 </script>
+
+<script>
+	// Retient la langue choisie avec les boutons FR / EN / ES, pendant un an.
+	// Ce cookie est lu par netlify/edge-functions/langue.ts, qui ouvre ensuite
+	// le site dans cette langue au lieu de celle du navigateur.
+	for (const a of document.querySelectorAll<HTMLAnchorElement>('.langs a')) {
+		a.addEventListener('click', () => {
+			document.cookie = `langue=${a.hreflang}; path=/; max-age=31536000; samesite=lax; secure`;
+		});
+	}
+</script>
