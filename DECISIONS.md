@@ -4,7 +4,7 @@ Les choix faits sur le projet, avec leur raison, et les idées mises de côté p
 
 ## 12 décembre 2026 (drapeaux en filigrane)
 
-- **Le drapeau de chaque langue se devine au fond de son bouton** (idée d'Eric), sous un voile blanc, ou bleu pour la langue en cours. Le contraste du texte reste d'au moins 5,6 pour 1, même au survol (minimum conseillé : 4,5).
+- **Le drapeau de chaque langue se devine au fond de son bouton** (idée d'Eric), sous un voile au bleu du site, avec des lettres blanches. La langue en cours est inversée : fond clair et lettres bleues. Le contraste du texte reste d'au moins 4,7 pour 1, même au survol (minimum conseillé : 4,5). Écarté : le voile blanc sur les langues non choisies, qui perdait le bleu du site.
 - **Drapeau britannique pour l'anglais** : le site vise d'abord l'Europe. Les lettres FR, EN, ES restent, car un drapeau désigne un pays et pas une langue.
 
 ## 12 décembre 2026 (menu du haut mieux centré)

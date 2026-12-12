@@ -145,9 +145,9 @@ const sections = [
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		border: 1px solid var(--hairline);
+		border: 2px solid var(--hairline);
 		border-radius: 999px;
-		background: #fff;
+		background: var(--line);
 		overflow: hidden;
 	}
 	.langs a {
@@ -157,10 +157,11 @@ const sections = [
 		font-size: 0.875rem;
 		text-decoration: none;
 	}
-	/* Le drapeau en filigrane : il est posé au fond, sous un voile de couleur
-	   presque opaque (blanc, ou bleu pour la langue en cours) qui garde le texte lisible */
+	/* Le drapeau en filigrane : il est posé au fond, sous un voile au bleu du site (--line)
+	   presque opaque. La langue en cours est inversée : voile blanc et lettres bleues */
 	.langs a {
-		--veil: rgb(255 255 255 / 0.76);
+		--veil: rgb(27 63 148 / 0.82);
+		color: #fff;
 		background:
 			linear-gradient(var(--veil), var(--veil)),
 			var(--flag) center / cover no-repeat;
@@ -175,11 +176,11 @@ const sections = [
 		--flag: linear-gradient(#aa151b 25%, #f1bf00 25% 75%, #aa151b 75%);
 	}
 	.langs a:hover {
-		--veil: rgb(255 255 255 / 0.6);
+		--veil: rgb(27 63 148 / 0.74);
 	}
 	.langs a[aria-current='page'] {
-		--veil: rgb(27 63 148 / 0.8); /* --line, en transparence */
-		color: #fff;
+		--veil: rgb(255 255 255 / 0.82);
+		color: var(--line);
 	}
 
 	/* La section en cours de lecture : son entrée du menu est soulignée en bleu */
@@ -231,12 +232,17 @@ const sections = [
 	@media (max-width: 36rem) {
 		.site-header {
 			/* Hauteur de la rangée du nom : celle du sélecteur de langue, bordures comprises */
-			--row: calc(2.75rem + 2px);
+			--row: calc(2.75rem + 4px);
 			top: calc(-1 * (0.5rem + var(--row) + 0.25rem));
 			column-gap: 0.5rem;
 		}
 		.brand-link {
 			min-height: var(--row);
+			gap: 0.5rem;
+		}
+		/* Un peu moins large, pour que les langues restent sur la même rangée */
+		.brand {
+			padding-inline: 0.6rem;
 		}
 		/* Les quatre entrées tiennent à l'écran, « Contact » compris : sans les codes A1 à A4,
 		   et avec des zones de 44 px de haut, confortables au doigt */
