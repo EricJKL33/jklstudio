@@ -178,20 +178,25 @@ const sections = [
 	.langs a:hover {
 		--veil: rgb(27 63 148 / 0.76);
 	}
-	/* Langue en cours : le drapeau en vraies couleurs, et les lettres sur une plaque
-	   unie (comme les codes A1 à A4), pour ne jamais les lire par-dessus les bandes */
+	/* Langue en cours : le drapeau en vraies couleurs, les lettres en bleu foncé dessus */
 	.langs a[aria-current='page'] {
 		--veil: transparent;
+		color: var(--line-deep);
+	}
+	/* Bande blanche élargie : les deux lettres tiennent dedans */
+	.langs a[hreflang='fr'][aria-current='page'] {
+		--flag: linear-gradient(90deg, #0055a4 23%, #fff 23% 77%, #ef4135 77%);
+	}
+	/* Centre du drapeau éclairci en douceur : du bleu sur la croix rouge serait illisible */
+	.langs a[hreflang='en'][aria-current='page'] {
+		background:
+			radial-gradient(60% 56%, rgb(255 255 255 / 0.84) 60%, transparent),
+			var(--flag) center / cover no-repeat;
 	}
 	.langs .tag {
 		display: block;
 		padding: 0.22em 0.35em 0;
-		border-radius: 0.25em;
 		line-height: 1.12;
-	}
-	.langs a[aria-current='page'] .tag {
-		background: var(--line);
-		box-shadow: 0 0 0 1.5px #fff;
 	}
 
 	/* La section en cours de lecture : son entrée du menu est soulignée en bleu */

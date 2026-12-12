@@ -4,7 +4,7 @@ Les choix faits sur le projet, avec leur raison, et les idées mises de côté p
 
 ## 12 décembre 2026 (drapeaux en filigrane)
 
-- **La langue en cours montre son drapeau en vraies couleurs**, avec ses lettres sur une petite plaque bleue comme les codes A1 à A4 (passage avec impeccable). Le problème : les lettres étaient posées à cheval sur les bandes du drapeau, et un drapeau pâli ressemblait à un bouton désactivé.
+- **La langue en cours montre son drapeau en vraies couleurs, avec ses lettres en bleu foncé**, sans encadré. Pour que les lettres restent lisibles : bande blanche élargie sur le drapeau français, centre éclairci en douceur sur le britannique. Écarté par Eric : les lettres sur une plaque bleue.
 - **Les autres langues restent au bleu du site**, leur drapeau se devine à peine (idée d'Eric) et ressort un peu au survol. Écartés : le voile blanc partout, qui perdait le bleu du site, et le voile blanc sur la langue en cours, peu lisible.
 - **Drapeau britannique pour l'anglais** : le site vise d'abord l'Europe. Les lettres FR, EN, ES restent, car un drapeau désigne un pays et pas une langue.
 
