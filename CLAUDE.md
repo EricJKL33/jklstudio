@@ -52,6 +52,7 @@ src/
     404.astro             page introuvable
   assets/                 logo, portrait, fond tressé, captures des projets (optimisés par Astro)
 public/                   fichiers servis tels quels : favicon, icône iPhone, image de partage, polices, robots.txt
+netlify/edge-functions/langue.ts   ouvre « / » dans la langue du navigateur (ou celle choisie par le visiteur)
 netlify.toml              configuration de l'hébergement Netlify (build, en-têtes, redirection www)
 DEPLOIEMENT.md            la mise en ligne pas à pas
 DECISIONS.md              journal des décisions et liste des idées « plus tard »
