@@ -1202,6 +1202,13 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		.hero-copy > * {
 			animation: rise-in 0.8s var(--ease-out) both;
 		}
+		/* Safari : sans ceci, chaque métier qui défile sur le panneau fait trembler le nom et
+		   le texte voisin. Pendant la bascule du volet, Safari les redessine à part, décalés
+		   d'une fraction de pixel. Leur réserver un calque en permanence évite l'aller-retour. */
+		.board,
+		.hero-copy > * {
+			will-change: transform;
+		}
 		.hero-copy > :nth-child(1) {
 			animation-delay: 0.25s;
 		}
