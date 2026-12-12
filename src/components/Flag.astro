@@ -1,0 +1,64 @@
+---
+// Petit drapeau dessiné en SVG : net à toutes les tailles, et identique sur tous
+// les systèmes (les emojis de drapeaux ne s'affichent pas sous Windows).
+import type { Country } from '../data/content';
+
+interface Props {
+	country: Country;
+	/** Le nom du pays, lu par les lecteurs d'écran et affiché au survol. */
+	label: string;
+}
+
+const { country, label } = Astro.props;
+---
+
+<svg class="flag" viewBox="0 0 30 20" width="24" height="16" role="img" aria-label={label}>
+	<title>{label}</title>
+	{country === 'england' && (
+		<>
+			<path fill="#fff" d="M0 0h30v20H0z" />
+			<path fill="#ce1124" d="M13 0h4v20h-4zM0 8h30v4H0z" />
+		</>
+	)}
+	{country === 'peru' && (
+		<>
+			<path fill="#d91023" d="M0 0h30v20H0z" />
+			<path fill="#fff" d="M10 0h10v20H10z" />
+		</>
+	)}
+	{country === 'bolivia' && (
+		<>
+			<path fill="#d52b1e" d="M0 0h30v7H0z" />
+			<path fill="#f9e300" d="M0 6.67h30v6.67H0z" />
+			<path fill="#007934" d="M0 13.33h30V20H0z" />
+		</>
+	)}
+	{country === 'colombia' && (
+		<>
+			<path fill="#fcd116" d="M0 0h30v10H0z" />
+			<path fill="#003893" d="M0 10h30v5H0z" />
+			<path fill="#ce1126" d="M0 15h30v5H0z" />
+		</>
+	)}
+	{country === 'mexico' && (
+		<>
+			<path fill="#006847" d="M0 0h10v20H0z" />
+			<path fill="#fff" d="M10 0h10v20H10z" />
+			<path fill="#ce1126" d="M20 0h10v20H20z" />
+			{/* L'aigle, réduit à une tache brune sur son rameau : à cette taille, c'est ce que l'œil voit */}
+			<path fill="#8a5a2b" d="M15 6.2c1.9 0 2.9 1.5 2.6 3.2-.2 1.5-1.2 2.6-2.6 2.6s-2.4-1.1-2.6-2.6C12.1 7.7 13.1 6.2 15 6.2z" />
+			<path fill="none" stroke="#3f7d3a" stroke-width="1.1" stroke-linecap="round" d="M12.2 11.6c1.3 2.4 4.3 2.4 5.6 0" />
+		</>
+	)}
+</svg>
+
+<style>
+	.flag {
+		flex: none;
+		display: block;
+		border-radius: 2px;
+		/* Un filet fin : sans lui, le blanc se perd sur le papier clair */
+		outline: 1px solid rgb(28 35 51 / 0.25);
+		outline-offset: -1px;
+	}
+</style>
