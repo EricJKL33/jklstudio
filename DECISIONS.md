@@ -2,6 +2,13 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+## 12 décembre 2026 (langue automatique)
+
+- **Le site s'ouvre dans la langue du navigateur** (choix d'Eric) : espagnol pour les hispanophones, français pour les francophones, anglais pour les autres. Une petite fonction Netlify (`netlify/edge-functions/langue.ts`) agit seulement sur « / » ; `/en/` et `/es/` ne changent jamais de langue.
+- **Le choix du visiteur passe avant** : un clic sur FR, EN ou ES est retenu un an dans un cookie `langue`, qui ne contient que ces deux lettres.
+- **Google garde ses trois adresses** : un robot qui n'indique aucune langue reçoit la page française sur « / ».
+- **Écarté** : le pays de connexion (un Espagnol en France verrait le français, et certains pays ont plusieurs langues) ; les redirections par langue de `netlify.toml` (elles ne lisent que la première langue du navigateur, donc un navigateur en catalan puis en espagnol tomberait sur l'anglais).
+- **À savoir** : le français n'a pas d'adresse qui le force. Un navigateur en anglais arrive sur `/en/`, avec le bouton FR à un clic.
 
 ## 10 décembre 2026, après-midi (finitions, branche claude/finitions-menu-footer)
 
