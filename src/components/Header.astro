@@ -52,7 +52,7 @@ const sections = [
 						aria-current={code === lang ? 'page' : undefined}
 						title={languages[code]}
 					>
-						{code.toUpperCase()}
+						<span class="tag">{code.toUpperCase()}</span>
 						<span class="visually-hidden">{languages[code]}</span>
 					</a>
 				</li>
@@ -152,15 +152,15 @@ const sections = [
 	}
 	.langs a {
 		display: block;
-		padding: 0.35rem 0.65rem 0.1rem;
+		padding: 0.36rem 0.5rem;
 		font-weight: 600;
 		font-size: 0.875rem;
 		text-decoration: none;
 	}
-	/* Le drapeau en filigrane : il est posé au fond, sous un voile au bleu du site (--line)
-	   presque opaque. La langue en cours est inversée : voile blanc et lettres bleues */
+	/* Le drapeau est posé au fond du bouton, sous un voile au bleu du site (--line).
+	   Langues disponibles : voile presque opaque, on devine à peine le drapeau */
 	.langs a {
-		--veil: rgb(27 63 148 / 0.82);
+		--veil: rgb(27 63 148 / 0.9);
 		color: #fff;
 		background:
 			linear-gradient(var(--veil), var(--veil)),
@@ -176,11 +176,22 @@ const sections = [
 		--flag: linear-gradient(#aa151b 25%, #f1bf00 25% 75%, #aa151b 75%);
 	}
 	.langs a:hover {
-		--veil: rgb(27 63 148 / 0.74);
+		--veil: rgb(27 63 148 / 0.76);
 	}
+	/* Langue en cours : le drapeau en vraies couleurs, et les lettres sur une plaque
+	   unie (comme les codes A1 à A4), pour ne jamais les lire par-dessus les bandes */
 	.langs a[aria-current='page'] {
-		--veil: rgb(255 255 255 / 0.82);
-		color: var(--line);
+		--veil: transparent;
+	}
+	.langs .tag {
+		display: block;
+		padding: 0.22em 0.35em 0;
+		border-radius: 0.25em;
+		line-height: 1.12;
+	}
+	.langs a[aria-current='page'] .tag {
+		background: var(--line);
+		box-shadow: 0 0 0 1.5px #fff;
 	}
 
 	/* La section en cours de lecture : son entrée du menu est soulignée en bleu */
@@ -224,7 +235,7 @@ const sections = [
 			margin-left: auto;
 		}
 		.langs a {
-			padding: 0.55rem 0.75rem 0.4rem;
+			padding: 0.6rem;
 		}
 	}
 	/* Téléphone : en descendant, la rangée du nom glisse hors de l'écran
@@ -263,7 +274,7 @@ const sections = [
 			place-items: center;
 			min-width: 2.75rem;
 			min-height: 2.75rem;
-			padding: 0.2rem 0.5rem 0;
+			padding: 0;
 		}
 	}
 	/* Très petit écran : le nom et les langues gardent une seule rangée, sans le logo */
