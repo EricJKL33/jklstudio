@@ -318,13 +318,14 @@ const personSchema = {
 		display: inline-grid;
 		place-items: center;
 		min-width: 2.1em;
-		padding: 0.15em 0.4em 0.05em;
+		/* Plus d'espace en haut qu'en bas : Overpass dessine ses lettres un peu haut */
+		padding: 0.28em 0.4em 0;
 		border-radius: 0.25em;
 		background: var(--line);
 		color: #fff;
 		font-weight: 700;
 		font-size: 0.8em;
-		line-height: 1.2;
+		line-height: 1.12;
 		letter-spacing: 0.02em;
 		font-variant-numeric: tabular-nums;
 	}
@@ -380,6 +381,9 @@ const personSchema = {
 		font-weight: 700;
 	}
 	.section-title .code {
+		/* Remontée au milieu des grandes lettres du titre, dessinées un peu haut */
+		position: relative;
+		top: -0.15em;
 		font-size: 0.5em;
 	}
 	.section-intro {

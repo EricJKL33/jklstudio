@@ -2,6 +2,10 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+## 12 décembre 2026 (menu du haut mieux centré)
+
+- **Les mots du menu sont centrés sur les pastilles A1 à A4**, et le tout sur le nom et les langues. La police Overpass dessine ses lettres un peu haut dans leur ligne : on compense dans chaque élément (nom, pastilles, mots, langues). Même correction pour les pastilles des titres de section. Écarté : l'alignement sur la ligne d'écriture, qui laissait les pastilles plus basses que les mots.
+
 ## 12 décembre 2026 (tremblement sur Safari Mac)
 
 - **Le nom et le texte du haut ne tremblent plus sur Safari.** La cause n'était pas la rame mais le panneau à volets, qui change de métier au même moment : à chaque bascule, Safari redessinait le texte voisin avec un léger décalage. Le panneau, la photo et le texte ont maintenant un calque réservé (`will-change: transform`). Écarté : supprimer la bascule des métiers, car l'effet plaît et n'est pas en cause ailleurs.
