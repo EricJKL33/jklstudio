@@ -212,6 +212,17 @@ export const domains: { id: Domain; label: Localized; shades: number }[] = [
 
 // ─── Parcours : les stations de la ligne, de la plus ancienne à la plus récente ──
 
+/** Les pays dont le drapeau est dessiné dans Flag.astro. */
+export type Country = 'uk' | 'peru' | 'bolivia' | 'colombia' | 'mexico';
+
+export const countryNames: Record<Country, Localized> = {
+	uk: { fr: 'Royaume-Uni', en: 'United Kingdom', es: 'Reino Unido' },
+	peru: { fr: 'Pérou', en: 'Peru', es: 'Perú' },
+	bolivia: { fr: 'Bolivie', en: 'Bolivia', es: 'Bolivia' },
+	colombia: { fr: 'Colombie', en: 'Colombia', es: 'Colombia' },
+	mexico: { fr: 'Mexique', en: 'Mexico', es: 'México' },
+};
+
 export interface Station {
 	/** Ancre de la station dans la page (ex. #station-newp). */
 	id: string;
@@ -220,6 +231,8 @@ export interface Station {
 	period: Localized;
 	title: Localized;
 	place: Localized;
+	/** Petits drapeaux affichés à côté du lieu. */
+	flags?: Country[];
 	/** Ce que j'y ai fait, en une ou deux phrases. */
 	description: Localized;
 	/** Ce que cette étape m'a apporté pour le développement web. */
@@ -295,6 +308,7 @@ export const stations: Station[] = [
 			en: 'Peru and Colombia',
 			es: 'Perú y Colombia',
 		},
+		flags: ['peru', 'bolivia', 'colombia', 'mexico'],
 		description: {
 			fr: 'Près d’un an de volontariat : travaux agricoles dans une ferme près de Nazca, au Pérou, puis un chantier de construction de maison à Palomino, en Colombie.',
 			en: 'Almost a year of volunteering: farm work near Nazca, Peru, then a house-building site in Palomino, Colombia.',
@@ -323,6 +337,7 @@ export const stations: Station[] = [
 			en: 'Bristol, United Kingdom',
 			es: 'Bristol, Reino Unido',
 		},
+		flags: ['uk'],
 		description: {
 			fr: 'Trois ans en Angleterre : la vente et le service en restauration, puis téléconseiller chez Teleperformance pour le site e-commerce de Marks & Spencer, à traiter les demandes et les tickets clients par téléphone et e-mail. En parallèle, technicien bénévole à Ujima Radio.',
 			en: 'Three years in England: sales and food service, then customer advisor at Teleperformance for the Marks & Spencer online store, handling customer requests and tickets by phone and email. Alongside, volunteer technician at Ujima Radio.',

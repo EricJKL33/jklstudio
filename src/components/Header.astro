@@ -52,7 +52,7 @@ const sections = [
 						aria-current={code === lang ? 'page' : undefined}
 						title={languages[code]}
 					>
-						{code.toUpperCase()}
+						<span class="tag">{code.toUpperCase()}</span>
 						<span class="visually-hidden">{languages[code]}</span>
 					</a>
 				</li>
@@ -145,24 +145,58 @@ const sections = [
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		border: 1px solid var(--hairline);
+		border: 2px solid var(--hairline);
 		border-radius: 999px;
-		background: #fff;
+		background: var(--line);
 		overflow: hidden;
 	}
 	.langs a {
 		display: block;
-		padding: 0.35rem 0.65rem 0.1rem;
+		padding: 0.36rem 0.5rem;
 		font-weight: 600;
 		font-size: 0.875rem;
 		text-decoration: none;
 	}
-	.langs a:hover {
-		background: var(--paper-deep);
-	}
-	.langs a[aria-current='page'] {
-		background: var(--line);
+	/* Le drapeau est posé au fond du bouton, sous un voile au bleu du site (--line).
+	   Langues disponibles : voile presque opaque, on devine à peine le drapeau */
+	.langs a {
+		--veil: rgb(27 63 148 / 0.9);
 		color: #fff;
+		background:
+			linear-gradient(var(--veil), var(--veil)),
+			var(--flag) center / cover no-repeat;
+	}
+	.langs a[hreflang='fr'] {
+		--flag: linear-gradient(90deg, #0055a4 33.3%, #fff 33.3% 66.6%, #ef4135 66.6%);
+	}
+	.langs a[hreflang='en'] {
+		--flag: url('../assets/flag-en.svg');
+	}
+	.langs a[hreflang='es'] {
+		--flag: linear-gradient(#aa151b 25%, #f1bf00 25% 75%, #aa151b 75%);
+	}
+	.langs a:hover {
+		--veil: rgb(27 63 148 / 0.76);
+	}
+	/* Langue en cours : le drapeau en vraies couleurs, les lettres en bleu foncé dessus */
+	.langs a[aria-current='page'] {
+		--veil: transparent;
+		color: var(--line-deep);
+	}
+	/* Bande blanche élargie : les deux lettres tiennent dedans */
+	.langs a[hreflang='fr'][aria-current='page'] {
+		--flag: linear-gradient(90deg, #0055a4 23%, #fff 23% 77%, #ef4135 77%);
+	}
+	/* Centre du drapeau éclairci en douceur : du bleu sur la croix rouge serait illisible */
+	.langs a[hreflang='en'][aria-current='page'] {
+		background:
+			radial-gradient(60% 56%, rgb(255 255 255 / 0.84) 60%, transparent),
+			var(--flag) center / cover no-repeat;
+	}
+	.langs .tag {
+		display: block;
+		padding: 0.22em 0.35em 0;
+		line-height: 1.12;
 	}
 
 	/* La section en cours de lecture : son entrée du menu est soulignée en bleu */
@@ -206,7 +240,7 @@ const sections = [
 			margin-left: auto;
 		}
 		.langs a {
-			padding: 0.55rem 0.75rem 0.4rem;
+			padding: 0.6rem;
 		}
 	}
 	/* Téléphone : en descendant, la rangée du nom glisse hors de l'écran
@@ -214,12 +248,17 @@ const sections = [
 	@media (max-width: 36rem) {
 		.site-header {
 			/* Hauteur de la rangée du nom : celle du sélecteur de langue, bordures comprises */
-			--row: calc(2.75rem + 2px);
+			--row: calc(2.75rem + 4px);
 			top: calc(-1 * (0.5rem + var(--row) + 0.25rem));
 			column-gap: 0.5rem;
 		}
 		.brand-link {
 			min-height: var(--row);
+			gap: 0.5rem;
+		}
+		/* Un peu moins large, pour que les langues restent sur la même rangée */
+		.brand {
+			padding-inline: 0.6rem;
 		}
 		/* Les quatre entrées tiennent à l'écran, « Contact » compris : sans les codes A1 à A4,
 		   et avec des zones de 44 px de haut, confortables au doigt */
@@ -240,7 +279,7 @@ const sections = [
 			place-items: center;
 			min-width: 2.75rem;
 			min-height: 2.75rem;
-			padding: 0.2rem 0.5rem 0;
+			padding: 0;
 		}
 	}
 	/* Très petit écran : le nom et les langues gardent une seule rangée, sans le logo */

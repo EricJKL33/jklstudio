@@ -8,9 +8,10 @@
 import { Image, getImage } from 'astro:assets';
 import ProjectCard from './ProjectCard.astro';
 import ContactForm from './ContactForm.astro';
+import Flag from './Flag.astro';
 import portrait from '../assets/portrait.jpg';
 import pattern from '../assets/hero-pattern.jpg';
-import { domains, localize, otherProjects, profile, skillGroups, stations, type LineColor } from '../data/content';
+import { countryNames, domains, localize, otherProjects, profile, skillGroups, stations, type LineColor } from '../data/content';
 import { homeUrl, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -217,7 +218,16 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 								</span>
 							</p>
 							<h3>{s.title[lang]}</h3>
-							<p class="place">{s.place[lang]}</p>
+							<p class="place">
+								{s.place[lang]}
+								{s.flags && (
+									<span class="flags">
+										{s.flags.map((c) => (
+											<Flag country={c} label={countryNames[c][lang]} />
+										))}
+									</span>
+								)}
+							</p>
 							{s.seasons ? (
 								// Deux métiers en alternance : un bloc par saison, à la couleur de sa ligne
 								<dl class="seasons">
@@ -793,6 +803,13 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		margin: 0.35rem 0 0.9rem;
 		font-weight: 600;
 		color: var(--ink-soft);
+	}
+	/* Les drapeaux restent groupés, à côté du lieu */
+	.flags {
+		display: inline-flex;
+		gap: 0.35rem;
+		margin-left: 0.4rem;
+		vertical-align: -0.1em;
 	}
 	.desc {
 		/* Overpass a des lettres larges et étroites : une largeur fixe garde ~75 signes par ligne */
