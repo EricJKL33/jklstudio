@@ -14,11 +14,17 @@ const { country, label } = Astro.props;
 
 <svg class="flag" viewBox="0 0 30 20" width="24" height="16" role="img" aria-label={label}>
 	<title>{label}</title>
-	{country === 'england' && (
-		<>
-			<path fill="#fff" d="M0 0h30v20H0z" />
-			<path fill="#ce1124" d="M13 0h4v20h-4zM0 8h30v4H0z" />
-		</>
+	{country === 'uk' && (
+		<svg viewBox="0 0 60 30" width="30" height="20" preserveAspectRatio="none">
+			<clipPath id="uk-saltire">
+				<path d="M30 15h30v15zv15H0zH0V0zV0h30z" />
+			</clipPath>
+			<path fill="#012169" d="M0 0h60v30H0z" />
+			<path stroke="#fff" stroke-width="6" d="m0 0 60 30m0-30L0 30" />
+			<path clip-path="url(#uk-saltire)" stroke="#c8102e" stroke-width="4" d="m0 0 60 30m0-30L0 30" />
+			<path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60" />
+			<path stroke="#c8102e" stroke-width="6" d="M30 0v30M0 15h60" />
+		</svg>
 	)}
 	{country === 'peru' && (
 		<>

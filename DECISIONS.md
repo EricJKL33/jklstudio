@@ -6,7 +6,7 @@ Les choix faits sur le projet, avec leur raison, et les idées mises de côté p
 
 - **La langue en cours montre son drapeau en vraies couleurs, avec ses lettres en bleu foncé**, sans encadré. Pour que les lettres restent lisibles : bande blanche élargie sur le drapeau français, centre éclairci en douceur sur le britannique. Écarté par Eric : les lettres sur une plaque bleue.
 - **Les autres langues restent au bleu du site**, leur drapeau se devine à peine (idée d'Eric) et ressort un peu au survol. Écartés : le voile blanc partout, qui perdait le bleu du site, et le voile blanc sur la langue en cours, peu lisible.
-- **Petits drapeaux dans le parcours** (idée d'Eric) : Angleterre à côté de Bristol ; Pérou, Bolivie, Colombie et Mexique pour l'Amérique latine. Dessinés en SVG dans `Flag.astro`, car les emojis de drapeaux ne s'affichent pas sous Windows.
+- **Petits drapeaux dans le parcours** (idée d'Eric) : Royaume-Uni à côté de Bristol ; Pérou, Bolivie, Colombie et Mexique pour l'Amérique latine. Dessinés en SVG dans `Flag.astro`, car les emojis de drapeaux ne s'affichent pas sous Windows.
 - **Drapeau britannique pour l'anglais** : le site vise d'abord l'Europe. Les lettres FR, EN, ES restent, car un drapeau désigne un pays et pas une langue.
 
 ## 12 décembre 2026 (menu du haut mieux centré)
