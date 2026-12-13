@@ -2,6 +2,12 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+## 13 décembre 2026 (poste actuel chez Ademtech)
+
+- Nouvelle station `ademtech` en fin de ligne : technicien de maintenance en biotech, depuis septembre 2026. Couleur Technique brique, comme Energia (même famille de métier).
+- Texte volontairement court : le poste créé de zéro, la structuration et la traçabilité. Le détail (CVC, PSM, CAPA…) reste pour le CV et l'entretien.
+- Métier ajouté au panneau qui défile et à la présentation ; compétences « Technique de terrain » : métrologie, qualification d'équipements, qualité et traçabilité.
+
 ## 12 décembre 2026 (drapeaux en filigrane)
 
 - **La langue en cours montre son drapeau en vraies couleurs, avec ses lettres en bleu foncé**, sans encadré. Pour que les lettres restent lisibles : bande blanche élargie sur le drapeau français, centre éclairci en douceur sur le britannique. Écarté par Eric : les lettres sur une plaque bleue.
