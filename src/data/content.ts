@@ -37,6 +37,7 @@ export const profile = {
 		{ fr: 'Moniteur de voile', en: 'Sailing instructor', es: 'Monitor de vela' },
 		{ fr: 'Électricien', en: 'Electrician', es: 'Electricista' },
 		{ fr: 'Développeur web', en: 'Web developer', es: 'Desarrollador web' },
+		{ fr: 'Technicien de maintenance', en: 'Maintenance technician', es: 'Técnico de mantenimiento' },
 	] satisfies Localized[],
 	tagline: {
 		fr: 'J’ai changé souvent de métier, et à chaque fois j’ai appris vite. Le fil rouge : la technique, et l’envie de comprendre comment ça marche.',
@@ -52,19 +53,19 @@ export const profile = {
 		// Mise en forme légère, lue par HomePage : {domaine|texte} = couleur de la ligne du domaine,
 		// **texte** = gras, ==texte== = surligné jaune (une seule fois, sur la phrase clé)
 		fr: [
-			'{creation|Musicien et technicien son}, {vie|volontaire en Amérique latine}, {service|téléconseiller à Bristol}, {transmettre|moniteur de voile}, {technique|électricien}, {code|développeur web}\xa0: ==je m’adapte, j’apprends, et je repars.==',
+			'{creation|Musicien et technicien son}, {vie|volontaire en Amérique latine}, {service|téléconseiller à Bristol}, {transmettre|moniteur de voile}, {technique|électricien}, {code|développeur web}, {technique|technicien de maintenance en biotech}\xa0: ==je m’adapte, j’apprends, et je repars.==',
 			'Ce qui revient toujours, c’est **la technique**\xa0: régler une console, câbler un tableau, diagnostiquer une panne, livrer un site. Chaque métier m’a laissé quelque chose\xa0: {creation|l’oreille du détail}, {service|le sens du service}, {transmettre|la sécurité}, {technique|le diagnostic}.',
 			'En 2023, je me suis formé au développement web à la Wild Code School, puis j’ai livré **de vrais sites clients** en agence. Aujourd’hui, j’ajoute une corde à mon arc\xa0: **travailler avec l’IA** pour apprendre et construire plus vite. Ce site en est un exemple.',
 			'Je parle **français, anglais et espagnol**, et je cherche à continuer **en France ou en Espagne**.',
 		],
 		en: [
-			'{creation|Musician and sound technician}, {vie|volunteer in Latin America}, {service|customer advisor in Bristol}, {transmettre|sailing instructor}, {technique|electrician}, {code|web developer}: ==I adapt, I learn, and I move on.==',
+			'{creation|Musician and sound technician}, {vie|volunteer in Latin America}, {service|customer advisor in Bristol}, {transmettre|sailing instructor}, {technique|electrician}, {code|web developer}, {technique|biotech maintenance technician}: ==I adapt, I learn, and I move on.==',
 			'What always comes back is **the technical side**: setting up a mixing desk, wiring a switchboard, finding a fault, shipping a website. Each trade left me something: {creation|an ear for detail}, {service|a sense of service}, {transmettre|safety}, {technique|fault finding}.',
 			'In 2023 I trained as a web developer at Wild Code School, then shipped **real client websites** at an agency. Today I am adding a new string to my bow: **working with AI** to learn and build faster. This site is one example.',
 			'I speak **French, English and Spanish**, and I am looking to continue **in France or Spain**.',
 		],
 		es: [
-			'{creation|Músico y técnico de sonido}, {vie|voluntario en América Latina}, {service|teleoperador en Bristol}, {transmettre|monitor de vela}, {technique|electricista}, {code|desarrollador web}: ==me adapto, aprendo y sigo adelante.==',
+			'{creation|Músico y técnico de sonido}, {vie|voluntario en América Latina}, {service|teleoperador en Bristol}, {transmettre|monitor de vela}, {technique|electricista}, {code|desarrollador web}, {technique|técnico de mantenimiento en biotecnología}: ==me adapto, aprendo y sigo adelante.==',
 			'Lo que siempre vuelve es **la técnica**: ajustar una mesa de mezclas, cablear un cuadro, diagnosticar una avería, entregar una web. Cada oficio me dejó algo: {creation|el oído para el detalle}, {service|el sentido del servicio}, {transmettre|la seguridad}, {technique|el diagnóstico}.',
 			'En 2023 me formé en desarrollo web en la Wild Code School, y después entregué **webs reales para clientes** en una agencia. Hoy añado una nueva cuerda a mi arco: **trabajar con la IA** para aprender y construir más rápido. Esta web es un ejemplo.',
 			'Hablo **francés, inglés y español**, y busco seguir mi camino **en Francia o en España**.',
@@ -492,6 +493,40 @@ export const stations: Station[] = [
 			{ fr: 'Maintenance', en: 'Maintenance', es: 'Mantenimiento' },
 		],
 	},
+	{
+		id: 'ademtech',
+		colors: [{ domain: 'technique', shade: 3 }],
+		hero: { fr: 'Ademtech', en: 'Ademtech', es: 'Ademtech' },
+		period: { fr: 'Depuis sept. 2026', en: 'Since Sep 2026', es: 'Desde sept. 2026' },
+		title: {
+			fr: 'Technicien de maintenance',
+			en: 'Maintenance technician',
+			es: 'Técnico de mantenimiento',
+		},
+		place: {
+			fr: 'Ademtech, biotechnologie, Pessac',
+			en: 'Ademtech, biotech company, Pessac',
+			es: 'Ademtech, biotecnología, Pessac',
+		},
+		description: {
+			fr: 'Un poste créé de zéro dans une PME qui fabrique des kits de diagnostic\xa0: je monte la fonction maintenance. Parc matériel, cycle de vie des équipements (de l’achat à la qualification), maintenance préventive et curative, métrologie et infrastructures, avec une traçabilité prête pour l’audit.',
+			en: 'A brand-new role in a small company making diagnostic kits: I am building the maintenance function from scratch. Equipment inventory, full equipment life cycle (from purchase to qualification), preventive and corrective maintenance, metrology and facilities, all audit-ready.',
+			es: 'Un puesto creado desde cero en una pyme que fabrica kits de diagnóstico: estoy montando la función de mantenimiento. Parque de equipos, ciclo de vida completo (de la compra a la cualificación), mantenimiento preventivo y correctivo, metrología e instalaciones, todo trazable para auditorías.',
+		},
+		takeaway: {
+			fr: 'Partir d’une page blanche et tout structurer, dans un milieu où chaque geste doit être prouvé.',
+			en: 'Starting from a blank page and structuring everything, where every action must be documented.',
+			es: 'Partir de cero y estructurarlo todo, en un entorno donde cada intervención debe quedar documentada.',
+		},
+		projects: [],
+		stack: [
+			{ fr: 'Maintenance de labo', en: 'Lab maintenance', es: 'Mantenimiento de laboratorio' },
+			{ fr: 'Métrologie', en: 'Metrology', es: 'Metrología' },
+			{ fr: 'Qualification QI / QO / QP', en: 'IQ / OQ / PQ qualification', es: 'Cualificación IQ / OQ / PQ' },
+			{ fr: 'Qualité et traçabilité', en: 'Quality and traceability', es: 'Calidad y trazabilidad' },
+			{ fr: 'Prestataires', en: 'Contractors', es: 'Proveedores' },
+		],
+	},
 ];
 
 // ─── Compétences : le plan du réseau ────────────────────────────────────────
@@ -514,6 +549,9 @@ export const skillGroups: SkillGroup[] = [
 			{ fr: 'Câblage', en: 'Wiring', es: 'Cableado' },
 			{ fr: 'Diagnostic de pannes', en: 'Fault finding', es: 'Diagnóstico de averías' },
 			{ fr: 'GTC', en: 'BMS', es: 'GTC' },
+			{ fr: 'Métrologie', en: 'Metrology', es: 'Metrología' },
+			{ fr: 'Qualification d’équipements', en: 'Equipment qualification', es: 'Cualificación de equipos' },
+			{ fr: 'Qualité et traçabilité', en: 'Quality and traceability', es: 'Calidad y trazabilidad' },
 			{ fr: 'Maintenance de postes', en: 'Workstation maintenance', es: 'Mantenimiento de equipos' },
 			{ fr: 'Son et enregistrement', en: 'Sound and recording', es: 'Sonido y grabación' },
 		],
