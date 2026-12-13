@@ -319,7 +319,10 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 						<h3>{group.title[lang]}</h3>
 						<ul>
 							{group.items.map((item) => (
-								<li>{localize(item, lang)}</li>
+								<li>
+									{localize(item, lang)}
+									<i class="bend" aria-hidden="true" />
+								</li>
 							))}
 						</ul>
 					</div>
@@ -1068,6 +1071,27 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	.branch-line li.row-start::after {
 		left: 50%;
 	}
+	/* Une rangée qui passe à la ligne reste reliée : un coude part de la piste
+	   du dessus et descend jusqu'à la nouvelle rangée, comme un embranchement.
+	   --rise (l'écart entre les deux rangées) est posée par le script. */
+	.branch-line .bend {
+		display: none;
+	}
+	.branch-line li.row-wrap .bend {
+		display: block;
+		position: absolute;
+		left: 0;
+		top: calc(1.125rem - var(--rise, 0px) - var(--branch) / 2);
+		width: 1.25rem;
+		height: calc(var(--rise, 0px) + var(--branch));
+		border-left: var(--branch) solid var(--c, var(--line));
+		border-bottom: var(--branch) solid var(--c, var(--line));
+		border-bottom-left-radius: 0.9rem;
+		transition: border-color 0.5s var(--ease-out);
+	}
+	.branch-line li.row-wrap::after {
+		left: 1rem;
+	}
 
 	/* ─── A4 Contact : le terminus ─── */
 	.terminus {
@@ -1413,6 +1437,9 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	.is-tracking .branch-line:not(.is-reached) li::after {
 		background: color-mix(in oklch, var(--c, var(--line)) 35%, var(--paper));
 	}
+	.is-tracking .branch-line:not(.is-reached) .bend {
+		border-color: color-mix(in oklch, var(--c, var(--line)) 35%, var(--paper));
+	}
 
 	/* ─── Petits écrans ─── */
 	@media (max-width: 60rem) {
@@ -1468,6 +1495,9 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		}
 		.branch-line li::before {
 			flex: none;
+		}
+		.branch-line li.row-wrap .bend {
+			display: none;
 		}
 		.branch-line li::after,
 		.branch-line li.row-start::after,
@@ -1972,6 +2002,11 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 					const end = i === items.length - 1 || tops[i + 1] > tops[i] + 2;
 					li.classList.toggle('row-start', start);
 					li.classList.toggle('row-end', end);
+					// Début d'une 2e (3e…) rangée : on la relie à la rangée du dessus
+					const wrap = start && i > 0;
+					li.classList.toggle('row-wrap', wrap);
+					if (wrap) li.style.setProperty('--rise', `${tops[i] - tops[i - 1]}px`);
+					else li.style.removeProperty('--rise');
 				});
 			}
 		};
