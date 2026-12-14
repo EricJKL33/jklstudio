@@ -2,6 +2,26 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+## 14 décembre 2026 (plan de la ligne, passe Impeccable)
+
+Pistes de design proposées avec la méthode et le détecteur Impeccable (aucun motif « générique » repéré). Eric a retenu le plan de la ligne.
+
+### Décisions
+
+- **Plan de la ligne à droite du parcours, sur ordinateur** (choix d'Eric). Il reste à l'écran pendant la lecture : toutes les stations, la station lue sur une plaque bleue, le trait déjà parcouru en bleu, le reste en gris. Chaque station est un lien. Pourquoi : la moitié droite du parcours était vide, et le recruteur voit où il en est dans tout le parcours.
+- **Seulement à partir de 72rem de large et 44rem de haut** (environ 1150 × 700 px). Sur tablette et téléphone, il n'y a pas la place (remarque d'Eric) : il est caché, rien ne change.
+- Libellés courts repris de la ligne du haut ; un champ `short` pour les deux stations qui n'y figurent pas (stage DSIN, Energia), dans les trois langues.
+- Sans JavaScript, le plan est tout bleu (comme la ligne de secours) ; en mouvement réduit, il suit quand même la lecture. Caché à l'impression.
+
+### Idées mises de côté (liste « plus tard »)
+
+- **Une bande « station en cours » sur téléphone**, sous le menu, comme l'écran d'une rame (« A2 · Agence Newp · 2024 – 2025 »).
+- **« 3 sites en ligne » avec miniatures dans le haut de page**, au-dessus de l'arrêt Agence Newp : montrer du concret dès l'arrivée.
+- **Stations sur deux colonnes** (« Ce que j'en garde » et tags à droite) : écarté pour l'instant, il prend la même place que le plan.
+- **Fondu au changement de langue** (View Transitions) : la ligne reste, seul le texte change.
+- **Un carillon d'arrivée au terminus**, composé par Eric, joué seulement si le visiteur l'active.
+- **Survol d'une compétence = stations où elle a servi** : après le travail sur le contenu des compétences.
+
 ## 13 décembre 2026 (poste actuel chez Ademtech)
 
 - Nouvelle station `ademtech` en fin de ligne : technicien de maintenance en biotech, depuis septembre 2026. Couleur Technique brique, comme Energia (même famille de métier).

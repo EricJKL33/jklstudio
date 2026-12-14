@@ -229,6 +229,8 @@ export interface Station {
 	id: string;
 	/** Libellé court affiché sur la ligne du haut de page ; absent = station non affichée en haut. */
 	hero?: Localized;
+	/** Libellé court du plan de la ligne (parcours, sur ordinateur) quand la station n'a pas de libellé « hero ». */
+	short?: Localized;
 	period: Localized;
 	title: Localized;
 	place: Localized;
@@ -432,6 +434,7 @@ export const stations: Station[] = [
 		id: 'dsin-gironde',
 		colors: [{ domain: 'code', shade: 2 }],
 		dev: true,
+		short: { fr: 'Stage DSIN', en: 'DSIN internship', es: 'Prácticas DSIN' },
 		period: { fr: 'Oct. 2023 – avr. 2024', en: 'Oct 2023 – Apr 2024', es: 'Oct. 2023 – abr. 2024' },
 		title: {
 			fr: 'Développeur web, stage de six mois',
@@ -470,6 +473,7 @@ export const stations: Station[] = [
 	{
 		id: 'energia',
 		colors: [{ domain: 'technique', shade: 3 }],
+		short: { fr: 'Energia', en: 'Energia', es: 'Energia' },
 		period: { fr: 'Janv. – juil. 2025', en: 'Jan – Jul 2025', es: 'Ene. – jul. 2025' },
 		title: {
 			fr: 'Technicien de maintenance multitechnique',
