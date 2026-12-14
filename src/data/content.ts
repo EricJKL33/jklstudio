@@ -588,7 +588,15 @@ export const skillGroups: SkillGroup[] = [
 	{
 		color: { domain: 'code', shade: 2 },
 		title: { fr: 'Front-end', en: 'Front-end', es: 'Front-end' },
-		items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Astro', { label: 'jQuery', explored: true }],
+		items: [
+			'HTML',
+			'CSS',
+			'JavaScript',
+			'React',
+			'Astro',
+			{ label: 'TypeScript', explored: true },
+			{ label: 'jQuery', explored: true },
+		],
 	},
 	{
 		color: { domain: 'code', shade: 2 },
