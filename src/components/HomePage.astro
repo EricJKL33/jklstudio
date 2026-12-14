@@ -11,7 +11,7 @@ import ContactForm from './ContactForm.astro';
 import Flag from './Flag.astro';
 import portrait from '../assets/portrait.jpg';
 import pattern from '../assets/hero-pattern.jpg';
-import { countryNames, domains, localize, otherProjects, profile, skillGroups, stations, type LineColor } from '../data/content';
+import { countryNames, domains, localize, otherProjects, profile, readSkill, skillGroups, stations, type LineColor } from '../data/content';
 import { homeUrl, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -340,18 +340,26 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	<section id="competences" class="section skills">
 		<h2 class="section-title"><span class="code">A3</span>{t('nav.skills')}</h2>
 		<p class="section-intro">{t('skills.intro')}</p>
+		<ul class="skills-legend" aria-label={t('skills.legend')}>
+			<li>{t('skills.solid')}</li>
+			<li class="is-explored">{t('skills.explored')}</li>
+		</ul>
 		<div class="network">
 			{
 				skillGroups.map((group) => (
 					<div class="branch-line" style={lineStyle([group.color])} data-livery={fill(group.color)}>
 						<h3>{group.title[lang]}</h3>
 						<ul>
-							{group.items.map((item) => (
-								<li>
-									{localize(item, lang)}
-									<i class="bend" aria-hidden="true" />
-								</li>
-							))}
+							{group.items.map((item) => {
+								const skill = readSkill(item, lang);
+								return (
+									<li class:list={{ 'is-explored': skill.explored }}>
+										{skill.label}
+										{skill.explored && <span class="visually-hidden"> {t('skills.exploredShort')}</span>}
+										<i class="bend" aria-hidden="true" />
+									</li>
+								);
+							})}
 						</ul>
 					</div>
 				))
@@ -1237,6 +1245,42 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	}
 	.branch-line li.row-wrap::after {
 		left: 1rem;
+	}
+
+	/* Deux niveaux, comme sur un plan : station pleine = « je sais faire »,
+	   station en pointillés (comme une station en projet) = « abordé », déjà manipulé */
+	.branch-line li.is-explored {
+		color: var(--ink-soft);
+		font-weight: 500;
+	}
+	.branch-line li.is-explored::before,
+	.skills-legend li.is-explored::before {
+		border-style: dashed;
+		border-color: var(--ink-soft);
+	}
+	.skills-legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.75rem;
+		margin: 0 0 2rem;
+		padding: 0;
+		list-style: none;
+		font-size: 0.9375rem;
+		color: var(--ink-soft);
+	}
+	.skills-legend li {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+	.skills-legend li::before {
+		content: '';
+		flex: none;
+		width: 1.1rem;
+		height: 1.1rem;
+		border-radius: 50%;
+		background: #fff;
+		border: 3px solid var(--stroke);
 	}
 
 	/* ─── A4 Contact : le terminus ─── */

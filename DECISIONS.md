@@ -2,6 +2,12 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+## 14 décembre 2026 (compétences nuancées)
+
+- **Deux niveaux de compétences** (demande d'Eric : nuancer sans retirer). Station pleine = « Je sais faire » ; station en pointillés, comme une station en projet sur un plan = « Abordé : déjà manipulé, pas encore maîtrisé ». Une petite légende sous l'intro les explique, et les lecteurs d'écran entendent « (abordé) ».
+- **Abordés** : jQuery, PHP, Java, Grails, puis TypeScript (choix d'Eric). Le rendu en pointillés lui plaît. Ils passent en fin de rangée.
+- **Écartés** : retirer ces compétences, ou alléger la liste (38 → 22), car Eric préfère être honnête plutôt que réduire ; les pourcentages, toujours exclus.
+
 ## 14 décembre 2026 (plan de la ligne, passe Impeccable)
 
 Pistes de design proposées avec la méthode et le détecteur Impeccable (aucun motif « générique » repéré). Eric a retenu le plan de la ligne.

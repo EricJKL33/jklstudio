@@ -535,11 +535,26 @@ export const stations: Station[] = [
 
 // ─── Compétences : le plan du réseau ────────────────────────────────────────
 
+/**
+ * Une compétence. Par défaut : « je sais faire ».
+ * Avec explored: true, elle est seulement « abordée » : déjà manipulée, pas maîtrisée
+ * (station en pointillés sur le site). Choix d'Eric, pour rester honnête sur son niveau.
+ */
+export type Skill = string | Localized | { label: string | Localized; explored: true };
+
 export interface SkillGroup {
 	title: Localized;
 	/** La ligne de couleur de la famille (voir « Les lignes du réseau » plus haut). */
 	color: LineColor;
-	items: (string | Localized)[];
+	items: Skill[];
+}
+
+/** Le nom d'une compétence et son niveau, prêts à afficher. */
+export function readSkill(skill: Skill, lang: Lang): { label: string; explored: boolean } {
+	if (typeof skill === 'object' && 'label' in skill) {
+		return { label: localize(skill.label, lang), explored: skill.explored };
+	}
+	return { label: localize(skill, lang), explored: false };
 }
 
 export const skillGroups: SkillGroup[] = [
@@ -573,12 +588,27 @@ export const skillGroups: SkillGroup[] = [
 	{
 		color: { domain: 'code', shade: 2 },
 		title: { fr: 'Front-end', en: 'Front-end', es: 'Front-end' },
-		items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Astro', 'jQuery'],
+		items: [
+			'HTML',
+			'CSS',
+			'JavaScript',
+			'React',
+			'Astro',
+			{ label: 'TypeScript', explored: true },
+			{ label: 'jQuery', explored: true },
+		],
 	},
 	{
 		color: { domain: 'code', shade: 2 },
 		title: { fr: 'Back-end', en: 'Back-end', es: 'Back-end' },
-		items: ['Node.js', 'PHP', 'SQL', 'Java', 'Grails'],
+		// Les compétences abordées en fin de rangée, après celles qu'Eric maîtrise
+		items: [
+			'Node.js',
+			'SQL',
+			{ label: 'PHP', explored: true },
+			{ label: 'Java', explored: true },
+			{ label: 'Grails', explored: true },
+		],
 	},
 	{
 		color: { domain: 'code', shade: 2 },

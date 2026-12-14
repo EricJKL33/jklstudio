@@ -40,6 +40,10 @@ export const ui = {
 		'projects.visit': 'Voir le site',
 		'projects.newTab': '(nouvel onglet)',
 		'skills.intro': 'Le plan du réseau : tout ce que j’ai appris, ligne par ligne.',
+		'skills.legend': 'Niveau des compétences',
+		'skills.solid': 'Je sais faire',
+		'skills.explored': 'Abordé : déjà manipulé, pas encore maîtrisé',
+		'skills.exploredShort': '(abordé)',
 		'contact.title': 'Terminus : on se parle ?',
 		'contact.text':
 			'Un poste à pourvoir, un projet de site ou simplement une question : laissez-moi un message ici, je réponds rapidement. Vous pouvez aussi m’écrire sur LinkedIn.',
@@ -91,6 +95,10 @@ export const ui = {
 		'projects.visit': 'Visit the site',
 		'projects.newTab': '(new tab)',
 		'skills.intro': 'The network map: everything I have learned, line by line.',
+		'skills.legend': 'Skill levels',
+		'skills.solid': 'Hands-on',
+		'skills.explored': 'Explored: used a little, not mastered yet',
+		'skills.exploredShort': '(explored)',
 		'contact.title': 'Last stop: shall we talk?',
 		'contact.text':
 			'An open position, a website project or just a question: leave me a message here, I reply quickly. You can also message me on LinkedIn.',
@@ -142,6 +150,10 @@ export const ui = {
 		'projects.visit': 'Ver la web',
 		'projects.newTab': '(nueva pestaña)',
 		'skills.intro': 'El plano de la red: todo lo que he aprendido, línea a línea.',
+		'skills.legend': 'Nivel de las competencias',
+		'skills.solid': 'Lo domino',
+		'skills.explored': 'Abordado: ya lo he usado, sin dominarlo todavía',
+		'skills.exploredShort': '(abordado)',
 		'contact.title': 'Fin de trayecto: ¿hablamos?',
 		'contact.text':
 			'Un puesto vacante, un proyecto web o simplemente una pregunta: déjeme un mensaje aquí, respondo rápido. También puede escribirme en LinkedIn.',
