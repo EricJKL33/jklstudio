@@ -196,6 +196,33 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			</ul>
 		</div>
 
+		<div class="journey-map">
+		<!-- Le plan de la ligne : sur ordinateur, il reste à droite pendant la lecture
+		     et montre la station en cours (voir le script plus bas). Un lien par station. -->
+		<nav class="plan" aria-label={t('journey.plan')}>
+			<p class="plan-title" aria-hidden="true"><span class="code">A2</span>{t('journey.plan')}</p>
+			<ol>
+				{
+					stations.map((s) => (
+						<li style={lineStyle(s.colors)}>
+							<a href={`#station-${s.id}`}>
+								<span class="plan-stop" aria-hidden="true" />
+								<span class="plan-name">{(s.hero ?? s.short ?? s.title)[lang]}</span>
+								<span class="plan-period">{s.period[lang]}</span>
+							</a>
+						</li>
+					))
+				}
+				<li class="plan-now">
+					<a href="#station-aujourdhui">
+						<span class="plan-stop" aria-hidden="true" />
+						<span class="plan-name">{t('hero.here')}</span>
+						<span class="plan-period">{t('journey.now')}</span>
+					</a>
+				</li>
+			</ol>
+		</nav>
+
 		<ol class="route">
 			{
 				stations.map((s) => (
@@ -306,6 +333,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 				</div>
 			</li>
 		</ol>
+		</div>
 	</section>
 
 	<!-- ─── A3 Compétences : les embranchements du réseau ─── -->
@@ -988,6 +1016,124 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		gap: 2rem 1.75rem;
 	}
 
+	/* ─── Le plan de la ligne (A2, sur ordinateur) ───
+	   Une petite ligne verticale à droite du parcours, qui reste à l'écran pendant
+	   la lecture : la station lue est sur une plaque bleue, le trait déjà parcouru
+	   est bleu, le reste gris. Sur tablette et téléphone, il n'y a pas la place : caché. */
+	.plan {
+		display: none;
+	}
+	@media (min-width: 72rem) and (min-height: 44rem) {
+		.journey-map {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 15rem;
+			column-gap: clamp(2rem, 4vw, 4rem);
+			align-items: start;
+		}
+		.journey-map > .route {
+			grid-column: 1;
+			grid-row: 1;
+		}
+		.plan {
+			display: block;
+			grid-column: 2;
+			grid-row: 1;
+			position: sticky;
+			top: 6.5rem;
+		}
+	}
+	.plan-title {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin: 0 0 1.1rem;
+		font-weight: 800;
+		font-size: 0.9375rem;
+	}
+	.plan ol {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.plan li {
+		position: relative;
+	}
+	/* Le tronçon vers la station suivante : bleu sans JavaScript, puis bleu ou gris selon la lecture */
+	.plan li:not(:last-child)::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		left: calc(0.55rem - var(--branch) / 2);
+		top: 1.2rem;
+		height: 100%;
+		width: var(--branch);
+		background: var(--line);
+		transition: background-color 0.3s var(--ease-out);
+	}
+	.has-metro .plan li:not(.is-past)::before {
+		background: var(--planned);
+	}
+	.plan a {
+		display: grid;
+		grid-template-columns: 1.1rem minmax(0, 1fr);
+		column-gap: 0.7rem;
+		align-items: center;
+		padding: 0.3rem 0;
+		color: var(--ink);
+		text-decoration: none;
+	}
+	.plan-stop {
+		grid-row: 1 / span 2;
+		width: 1.1rem;
+		height: 1.1rem;
+		border-radius: 50%;
+		background: var(--c-fill, #fff);
+		border: 3px solid var(--stroke);
+	}
+	.plan-now .plan-stop {
+		background: var(--now);
+	}
+	.plan-name,
+	.plan-period {
+		grid-column: 2;
+		padding-inline: 0.55rem;
+		margin-inline: -0.55rem;
+		transition:
+			background-color 0.3s var(--ease-out),
+			color 0.3s var(--ease-out);
+	}
+	.plan-name {
+		padding-top: 0.3rem;
+		border-radius: 0.375rem 0.375rem 0 0;
+		font-weight: 800;
+		font-size: 0.9375rem;
+		line-height: 1.25;
+	}
+	.plan-period {
+		padding-bottom: 0.2rem;
+		border-radius: 0 0 0.375rem 0.375rem;
+		font-weight: 700;
+		font-size: 0.8125rem;
+		font-variant-numeric: tabular-nums;
+		color: var(--ink-soft);
+	}
+	.plan a:hover .plan-name {
+		text-decoration: underline 3px var(--line);
+		text-underline-offset: 0.2em;
+	}
+	/* La station en cours de lecture : une plaque bleue, comme les panneaux du réseau */
+	.plan a[aria-current] .plan-name,
+	.plan a[aria-current] .plan-period {
+		background: var(--line);
+		color: #fff;
+	}
+	.plan a[aria-current] .plan-period {
+		color: #d4dcf0;
+	}
+	.plan a[aria-current]:hover .plan-name {
+		text-decoration-color: #fff;
+	}
+
 	/* ─── A3 Compétences : chaque famille est un embranchement de la ligne ─── */
 	.network {
 		display: grid;
@@ -1625,6 +1771,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 
 	/* ─── Impression : tout le parcours est visible, sans attendre la rame ─── */
 	@media print {
+		.plan,
 		.metro,
 		.hero-bg,
 		.hero-line,
@@ -1797,6 +1944,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		const firstDot = route.querySelector<HTMLElement>('.dot')!;
 		const stationEls = [...route.querySelectorAll<HTMLElement>('.station')];
 		const branchLines = [...world.querySelectorAll<HTMLElement>('.branch-line')];
+		const planLinks = [...world.querySelectorAll<HTMLAnchorElement>('.plan a')];
 		const interchanges = [...world.querySelectorAll<HTMLElement>('.interchange')];
 		const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -1928,6 +2076,20 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 				dot.classList.toggle('is-reached', reached);
 				// Une fois atteinte, la station reste dévoilée (pas de clignotement en remontant)
 				if (reached) station.classList.add('is-seen');
+			}
+			// Le plan de la ligne : la station lue est la dernière dont le point a passé
+			// le repère de lecture (60 % de l'écran), même en mouvement réduit
+			if (planLinks.length) {
+				const mark = window.innerHeight * 0.6 - origin.top;
+				let current = -1;
+				stationEls.forEach((station, i) => {
+					if (centre(station.querySelector('.dot')!)[1] <= mark) current = i;
+				});
+				planLinks.forEach((link, i) => {
+					if (i === current) link.setAttribute('aria-current', 'location');
+					else link.removeAttribute('aria-current');
+					link.parentElement!.classList.toggle('is-past', i < current);
+				});
 			}
 			// Une plaque de correspondance s'allume quand la rame arrive à sa hauteur
 			for (const box of interchanges) {
