@@ -1253,10 +1253,15 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		color: var(--ink-soft);
 		font-weight: 500;
 	}
+	/* Le cercle en pointillés est peint, pas tracé avec border: dashed : les navigateurs
+	   (Safari surtout) dessinent mal les pointillés sur un petit cercle. Huit tirets
+	   de la couleur de la ligne, des trous blancs, et un disque blanc au centre. */
 	.branch-line li.is-explored::before,
 	.skills-legend li.is-explored::before {
-		border-style: dashed;
-		border-color: var(--ink-soft);
+		border: none;
+		background:
+			radial-gradient(circle closest-side, #fff calc(100% - 3.5px), transparent calc(100% - 3px)),
+			repeating-conic-gradient(from 10deg, var(--c-ink, var(--ink-soft)) 0 30deg, #fff 30deg 45deg);
 	}
 	.skills-legend {
 		display: flex;
