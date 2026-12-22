@@ -79,6 +79,6 @@ Règle pratique : un texte à modifier se change dans `src/data/content.ts` ou `
 
 ## Étapes prévues
 
-1. Fait : structure, trois langues, hero animé, logo, photo, formulaire de contact, image de partage, config Netlify.
-2. Fait le 9 décembre 2026 : site en ligne sur https://cv.jklstudio.cloud (voir DEPLOIEMENT.md). Chaque `git push` sur `main` republie le site.
+1. Fait : structure, trois langues, hero animé, logo, photo, formulaire de contact, image de partage.
+2. Fait le 9 décembre 2026 : site en ligne sur https://cv.jklstudio.cloud (voir DEPLOIEMENT.md). Chaque `git push` sur `main` republie le site. Hébergé chez Cloudflare depuis fin décembre 2026 (Netlify avant).
 3. Janvier : CV PDF aligné sur le site, LinkedIn en trois langues.
