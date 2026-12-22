@@ -1,12 +1,11 @@
 ---
 // Formulaire de contact, posé sur le bandeau bleu du terminus.
-// Il fonctionne grâce à Netlify Forms : au moment de la mise en ligne, Netlify
-// repère le formulaire dans le HTML (attribut data-netlify) et enregistre
-// lui-même les messages, puis prévient Eric par e-mail. Aucune clé d'API,
-// aucun secret : rien de sensible n'est envoyé au navigateur.
+// Le message part vers /api/contact, traité par notre petit programme Cloudflare
+// (worker/contact.ts), qui l'envoie à Eric par e-mail. Aucune clé d'API, et
+// l'adresse d'Eric n'apparaît jamais ici : rien de sensible n'est envoyé au navigateur.
 // Sans JavaScript, le formulaire s'envoie normalement et mène à la page « merci ».
 // Avec JavaScript, il s'envoie sans recharger la page et affiche la réponse ici.
-import { thanksUrl, useTranslations, type Lang } from '../i18n/ui';
+import { useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
 	lang: Lang;
@@ -18,17 +17,12 @@ const t = useTranslations(lang);
 
 <form
 	class="contact-form"
-	name="contact"
 	method="POST"
-	action={thanksUrl(lang)}
-	data-netlify="true"
-	netlify-honeypot="bot-field"
+	action="/api/contact"
 	data-sending={t('form.sending')}
 	data-success={t('form.success')}
 	data-error={t('form.error')}
 >
-	<!-- Indique à Netlify quel formulaire reçoit le message -->
-	<input type="hidden" name="form-name" value="contact" />
 	<input type="hidden" name="langue" value={lang} />
 
 	<!-- Piège à robots : invisible pour les humains, les robots le remplissent -->
@@ -168,7 +162,7 @@ const t = useTranslations(lang);
 </style>
 
 <script>
-	// Envoi sans rechargement : on poste les champs à Netlify, puis on affiche
+	// Envoi sans rechargement : on poste les champs à notre Worker, puis on affiche
 	// un message de réussite ou d'erreur dans la zone prévue (lue par les lecteurs d'écran).
 	for (const form of document.querySelectorAll<HTMLFormElement>('form.contact-form')) {
 		const status = form.querySelector<HTMLElement>('.form-status')!;
@@ -183,10 +177,11 @@ const t = useTranslations(lang);
 			status.textContent = '';
 			try {
 				const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>);
-				const response = await fetch('/', {
+				const response = await fetch(form.action, {
 					method: 'POST',
-					headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-					body: body.toString(),
+					// « Accept: application/json » : le Worker répond ici au lieu d'ouvrir la page « merci »
+					headers: { Accept: 'application/json' },
+					body,
 				});
 				if (!response.ok) throw new Error(String(response.status));
 				form.reset();

@@ -1,8 +1,8 @@
-// Écrit la règle de sécurité « Content-Security-Policy » (CSP) à la fin de chaque build.
-// Elle dit au navigateur quels scripts il a le droit d'exécuter : les nôtres, et rien d'autre.
+// Écrit dist/_headers à la fin de chaque build : les en-têtes que Cloudflare ajoute aux pages
+// (sécurité) et aux fichiers (durée de cache).
+// La règle « Content-Security-Policy » (CSP) dit au navigateur quels scripts il a le droit d'exécuter : les nôtres, et rien d'autre.
 // Les petits scripts écrits directement dans le HTML sont reconnus à leur empreinte (SHA-256),
 // recalculée à chaque build : rien à mettre à jour à la main quand un script change.
-// Le résultat va dans dist/_headers, un fichier que Netlify lit en plus de netlify.toml.
 import { createHash } from 'node:crypto';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -37,7 +37,23 @@ export default function csp() {
 					"frame-ancestors 'none'",
 					"require-trusted-types-for 'script'",
 				].join('; ');
-				await writeFile(join(root, '_headers'), `/*\n  Content-Security-Policy: ${policy}\n`);
+				// Les fichiers d'Astro changent de nom à chaque modification : le navigateur
+				// peut donc les garder un an (immutable). Les polices ne changent jamais.
+				const cache = 'Cache-Control: public, max-age=31536000, immutable';
+				const headers = [
+					'/*',
+					`  Content-Security-Policy: ${policy}`,
+					'  X-Content-Type-Options: nosniff',
+					'  X-Frame-Options: DENY',
+					'  Referrer-Policy: strict-origin-when-cross-origin',
+					'  Permissions-Policy: camera=(), microphone=(), geolocation=()',
+					'  Strict-Transport-Security: max-age=31536000',
+					'/_astro/*',
+					`  ${cache}`,
+					'/fonts/*',
+					`  ${cache}`,
+				];
+				await writeFile(join(root, '_headers'), headers.join('\n') + '\n');
 				logger.info(`Règle de sécurité écrite (${hashes.size} scripts intégrés, ${pages.length} pages)`);
 			},
 		},

@@ -8,11 +8,15 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "astro build && wrangler dev",
+    "deploy": "wrangler deploy",
     "astro": "astro"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
     "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
   }
 }

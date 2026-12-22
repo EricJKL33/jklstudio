@@ -9,8 +9,8 @@ Mon parcours est dessiné comme une ligne de métro : chaque métier est une sta
 - [Astro](https://astro.build), site statique, sans framework d'interface
 - CSS écrit à la main, animations en CSS et un peu de JavaScript (désactivées si l'appareil demande moins de mouvement)
 - Trois langues avec l'i18n d'Astro
-- Formulaire de contact avec Netlify Forms (aucune clé d'API)
-- Hébergement Netlify
+- Formulaire de contact, langue automatique et redirections dans un petit Worker Cloudflare (`worker/`)
+- Hébergement Cloudflare Workers
 
 ## Lancer le projet
 
@@ -18,6 +18,7 @@ Mon parcours est dessiné comme une ligne de métro : chaque métier est une sta
 npm install
 npm run dev      # http://localhost:4321
 npm run build    # construit le site dans dist/
+npm run preview  # construit et sert le site avec le Worker (le formulaire n'envoie rien en local)
 ```
 
 ## Documents
