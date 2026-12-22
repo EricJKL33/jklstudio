@@ -68,7 +68,8 @@ export async function recevoirMessage(request: Request, env: EnvContact): Promis
 	// Sur une seule ligne : le nom sert dans l'objet de l'e-mail
 	const nom = lire('nom').replace(/\s+/g, ' ');
 	const email = lire('email');
-	const message = lire('message');
+	// Sans JavaScript, le navigateur envoie deux caractères par retour à la ligne : on n'en compte qu'un
+	const message = lire('message').replace(/\r\n/g, '\n');
 	const valide =
 		nom !== '' &&
 		nom.length <= 120 &&
