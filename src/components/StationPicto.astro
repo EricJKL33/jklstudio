@@ -111,6 +111,19 @@ const pictos: Record<string, Group[]> = {
 		{ move: 'needle', origin: '48px 54px', shapes: [{ d: 'M48 54 64 36' }] },
 		{ shapes: [{ d: circle(48, 54, 5), fill: 'solid' }] },
 	],
+	// La camionnette du technicien itinérant, un éclair sur le côté
+	ers: [
+		{
+			move: 'open-right',
+			shapes: [
+				{ d: 'M18 70h-4a4 4 0 0 1-4-4V30a4 4 0 0 1 4-4h40a4 4 0 0 1 4 4v40H40' },
+				{ d: 'M58 40h14l14 15v11a4 4 0 0 1-4 4h-1', fill: 'tint' },
+				{ d: 'M36 33 27 47h12l-6 12' },
+				{ d: circle(29, 71, 8), fill: 'solid' },
+				{ d: circle(70, 71, 8), fill: 'solid' },
+			],
+		},
+	],
 	// Une fiole de labo, et le contrôle validé
 	ademtech: [
 		{ shapes: [{ d: 'M30 60h36l9 17c2 5 0 9-5 9H26c-5 0-7-4-5-9Z', fill: 'tint' }, { d: 'M34 12h28' }, { d: 'M40 12v29L21 77c-2 5 0 9 5 9h44c5 0 7-4 5-9L56 41V12' }] },
