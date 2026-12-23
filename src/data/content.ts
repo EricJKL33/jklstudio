@@ -491,9 +491,9 @@ export const stations: Station[] = [
 		},
 		place: { fr: 'ERS Group, Mérignac', en: 'ERS Group, Mérignac', es: 'ERS Group, Mérignac' },
 		description: {
-			fr: 'Une mission d’intérim de plus d’un an : d’abord en maintenance itinérante, puis sur un site fixe, le centre commercial Mérignac Soleil, près de Bordeaux.',
-			en: 'A temporary assignment that lasted more than a year: first as a mobile technician, then based on one site, the Mérignac Soleil shopping centre, near Bordeaux.',
-			es: 'Un trabajo temporal de más de un año: primero como técnico itinerante y después en un lugar fijo, el centro comercial Mérignac Soleil, cerca de Burdeos.',
+			fr: 'Une mission d’intérim de plus d’un an : d’abord en maintenance itinérante, puis sur un site fixe, le centre commercial Mérignac Soleil.',
+			en: 'A temporary assignment that lasted more than a year: first as a mobile technician, then based on one site, the Mérignac Soleil shopping centre.',
+			es: 'Un trabajo temporal de más de un año: primero como técnico itinerante y después en un lugar fijo, el centro comercial Mérignac Soleil.',
 		},
 		projects: [],
 		stack: [],

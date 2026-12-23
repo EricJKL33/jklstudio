@@ -6,7 +6,7 @@ Les choix faits sur le projet, avec leur raison, et les idées mises de côté p
 
 ### Décisions
 
-- **Nouvelle station ERS Group**, de mai 2025 à août 2026, entre Energia et Ademtech : elle comble l'année vide qu'un recruteur aurait relevée. Eric a donné les dates, le métier (technicien de maintenance itinérant, puis sur site au centre commercial Mérignac Soleil, près de Bordeaux) et le cadre (intérim, plus d'un an). Rien d'autre n'est écrit, faute d'information : ni tâches, ni équipements, ni « Ce que j'en garde ».
+- **Nouvelle station ERS Group**, de mai 2025 à août 2026, entre Energia et Ademtech : elle comble l'année vide qu'un recruteur aurait relevée. Eric a donné les dates, le métier (technicien de maintenance itinérant, puis sur site au centre commercial Mérignac Soleil) et le cadre (intérim, plus d'un an). Rien d'autre n'est écrit, faute d'information : ni tâches, ni équipements, ni « Ce que j'en garde ».
 - **Couleur Technique brique**, comme Energia et Ademtech (même métier). Dessin : une camionnette, pour l'itinérance.
 
 ## 23 décembre 2026, soir (audit UI/UX)
