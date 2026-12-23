@@ -11,8 +11,8 @@
 		"directory": "./dist/",
 		"binding": "ASSETS",
 		"not_found_handling": "404-page",
-		// Les images, scripts et polices sont servis directement, sans passer par le Worker
-		"run_worker_first": ["/*", "!/_astro/*", "!/fonts/*"]
+		// Les polices sont servies directement, sans passer par le Worker
+		"run_worker_first": ["/*", "!/fonts/*"]
 	},
 
 	// Envoi du formulaire de contact. Gratuit tant que le destinataire est une adresse

@@ -48,7 +48,7 @@ export default function csp() {
 					'  Referrer-Policy: strict-origin-when-cross-origin',
 					'  Permissions-Policy: camera=(), microphone=(), geolocation=()',
 					'  Strict-Transport-Security: max-age=31536000',
-					'/_astro/*',
+					'/_site/*',
 					`  ${cache}`,
 					'/fonts/*',
 					`  ${cache}`,
