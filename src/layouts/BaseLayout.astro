@@ -386,6 +386,12 @@ const personSchema = {
 		font-size: clamp(2rem, 4.5vw, 3.25rem);
 		font-weight: 700;
 	}
+	/* Très petits téléphones : « Compétences » et « Competencias » tiennent dans l'écran */
+	@media (max-width: 22rem) {
+		.section-title {
+			font-size: 1.6875rem;
+		}
+	}
 	.section-title .code {
 		/* Remontée au milieu des grandes lettres du titre, dessinées un peu haut */
 		position: relative;

@@ -125,6 +125,8 @@ const t = useTranslations(lang);
 		color: #d4dcf0;
 	}
 	.form-status {
+		/* L'espace gardé au bord de l'écran quand la page défile jusqu'à la réponse */
+		scroll-margin-block: 1.25rem;
 		margin: 0;
 		font-weight: 700;
 		color: #fff;
@@ -193,6 +195,8 @@ const t = useTranslations(lang);
 			} finally {
 				button.disabled = false;
 				button.textContent = label;
+				// Sur téléphone, la réponse tombe souvent sous le bord de l'écran
+				status.scrollIntoView({ block: 'nearest' });
 			}
 		});
 	}
