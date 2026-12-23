@@ -16,7 +16,7 @@ export const ui = {
 	fr: {
 		'site.title': 'Eric Gicquel, factotum technique',
 		'site.description':
-			'Eric Gicquel, technicien de maintenance en biotech, passé par le son, l’électricité, la voile et le web. Un factotum technique qui apprend vite et s’adapte.',
+			'Eric Gicquel, technicien de maintenance en biotech\xa0: équipements de laboratoire, métrologie, qualification. Formé en électrotechnique, puis au développement web. Français, anglais, espagnol.',
 		'nav.label': 'Navigation principale',
 		'nav.about': 'Présentation',
 		'nav.journey': 'Parcours',
@@ -71,7 +71,7 @@ export const ui = {
 	en: {
 		'site.title': 'Eric Gicquel, technical all-rounder',
 		'site.description':
-			'Eric Gicquel, maintenance technician in biotech, by way of sound, electrics, sailing and the web. A technical all-rounder who learns fast and adapts.',
+			'Eric Gicquel, biotech maintenance technician: lab equipment, metrology, qualification. Trained in electrical engineering, then in web development. French, English, Spanish.',
 		'nav.label': 'Main navigation',
 		'nav.about': 'About',
 		'nav.journey': 'Journey',
@@ -126,7 +126,7 @@ export const ui = {
 	es: {
 		'site.title': 'Eric Gicquel, factótum técnico',
 		'site.description':
-			'Eric Gicquel, técnico de mantenimiento en biotecnología, tras pasar por el sonido, la electricidad, la vela y la web. Un factótum técnico que aprende rápido.',
+			'Eric Gicquel, técnico de mantenimiento en biotecnología: equipos de laboratorio, metrología y cualificación. Formado en electrotecnia y, después, en desarrollo web. Francés, inglés, español.',
 		'nav.label': 'Navegación principal',
 		'nav.about': 'Presentación',
 		'nav.journey': 'Recorrido',

@@ -228,6 +228,12 @@ const personSchema = {
 		scroll-padding-top: 5.5rem;
 		-webkit-text-size-adjust: 100%;
 	}
+	/* Tablette : le menu tient sur deux rangées (voir Header.astro), les liens s'arrêtent plus bas */
+	@media (min-width: 36rem) and (max-width: 66rem) {
+		html {
+			scroll-padding-top: 7.25rem;
+		}
+	}
 	/* Le body suit le html : le Safari récent de l'iPhone teinte sa barre du bas
 	   d'après le fond de la page (html et body), pas d'après le pied de page */
 	html.near-bottom,

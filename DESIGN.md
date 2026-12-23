@@ -203,7 +203,9 @@ The hero fills the first viewport (100svh minus the header): a two-column head (
 
 The presentation runs as two text columns (min 22rem). Interchanges lay out projects in an auto-fill grid (min 17rem). Skill families are one row each on wide screens: plaque, then a continuous track of stops. Below 60rem each family becomes a short vertical branch: the plaque, then its stops one under the other on a vertical track, so no stop is ever left without a track.
 
-Breakpoints: below 60rem the hero head stacks (portrait left, tagline and button right on tablet; no forced full-height hero) and skills turn vertical; below 52rem the header nav becomes one horizontally scrolling row under the brand; below 44rem the hero line turns vertical with 2rem stops, name and period on one line, and the whole line runs straight down; below 36rem the brand row scrolls away and only the nav row stays pinned.
+Breakpoints: below 60rem the hero head stacks (portrait left, tagline and button right on tablet; no forced full-height hero) and skills turn vertical; below 66rem the header nav becomes one horizontally scrolling row under the brand; below 44rem the hero line turns vertical with 2rem stops, name and period on one line, and the whole line runs straight down; below 36rem the brand row scrolls away and only the nav row stays pinned.
+
+The woven pattern behind the hero is the only moving ground. It sits in an oversized layer inside a clipped frame: it settles from 1.12 to 1 during the opening trip (4 s), then drifts 7rem over the first screen of scroll (CSS scroll timeline, `translate` only). Still with reduced motion or without support. No other section gets a moving background.
 
 ### Named Rules
 **The Lane Rule.** The left lane (gutter + dot + rail gap) belongs to the line. No content, image or band crosses it inside the line world.

@@ -561,9 +561,44 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		bottom: -6rem;
 		left: calc(50% - 50vw);
 		width: 100vw;
-		background: var(--pattern) center / cover;
+		overflow: hidden;
 		opacity: 0.45;
 		mask-image: linear-gradient(to bottom, #000 35%, transparent 95%);
+	}
+	/* L'image est plus grande que son cadre : elle bouge dedans sans jamais montrer un bord.
+	   À l'ouverture, elle se pose pendant que la rame fait son trajet. Ensuite elle suit
+	   le défilement, un peu moins vite que la page, et s'arrête avec le doigt. */
+	.hero-bg::before {
+		--drift: 7rem;
+		content: '';
+		position: absolute;
+		inset: calc(var(--drift) * -1) 0 0;
+		background: var(--pattern) center / cover;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.hero-bg::before {
+			animation: pattern-settle 4s cubic-bezier(0.45, 0, 0.2, 1) both;
+		}
+		@supports (animation-timeline: scroll()) {
+			.hero-bg::before {
+				animation:
+					pattern-settle 4s cubic-bezier(0.45, 0, 0.2, 1) both,
+					pattern-lag linear both;
+				animation-timeline: auto, scroll(root);
+				animation-range: normal, 0 100vh;
+			}
+		}
+	}
+	/* scale et translate sont deux propriétés à part : les deux mouvements se cumulent */
+	@keyframes pattern-settle {
+		from {
+			scale: 1.12;
+		}
+	}
+	@keyframes pattern-lag {
+		to {
+			translate: 0 var(--drift);
+		}
 	}
 	.hero-head {
 		display: grid;
@@ -1849,6 +1884,26 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		}
 		.branch-line li:last-child::after {
 			bottom: 50%;
+		}
+	}
+	/* Tablette : neuf arrêts côte à côte, donc des noms plus petits pour que
+	   « Vous êtes ici » garde sa place avant le demi-tour de la ligne */
+	@media (min-width: 44rem) and (max-width: 60rem) {
+		.hero-line {
+			--dot: 2.125rem;
+		}
+		.hero-line a {
+			padding-right: 0.4rem;
+		}
+		.hero-line .stop-name {
+			font-size: 0.875rem;
+		}
+		.hero-line .stop-period {
+			font-size: 0.75rem;
+		}
+		/* Le point jaune, moins gros, ne touche plus le nom de l'arrêt d'avant */
+		.here .stop {
+			transform: scale(1.05);
 		}
 	}
 	@media (max-width: 44rem) {

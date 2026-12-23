@@ -2,6 +2,28 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+## 23 décembre 2026 (parler aux employeurs, fond qui bouge)
+
+Demande d'Eric : passer au concile ce qui plairait davantage à un employeur, et donner un rendu plus dynamique (« peut-être un background qui bouge un petit peu »).
+
+### Décisions
+
+- **L'accroche dit le métier, les savoir-faire cherchés et les langues** : équipements de laboratoire, métrologie, qualification, électrotechnique, web, trois langues. Le son et la voile restent dans le parcours. Même texte dans la description lue par Google.
+- **La présentation commence par aujourd'hui**, puis remonte aux métiers proches. Avant, elle alignait sept métiers en une phrase.
+- **Energia apparaît sur la ligne du haut** : c'est l'autre poste de maintenance, et il manquait.
+- **Cinq métiers sur le panneau à volets** au lieu de huit : le rôle s'affiche après 2,6 s au lieu de 3,7 s.
+- **Ademtech : des missions concrètes** (étalonnages, devis, procédures) au lieu de « créé de zéro », « page blanche » et « prête pour l'audit », qui parlaient de l'entreprise plus que du travail. La décision du 13 décembre tient : le détail qualité reste pour l'entretien.
+- **Les langues passent en troisième** dans les compétences ; « Rédaction de procédures » est ajoutée.
+- **Espagnol** : « título profesional francés (bac pro) » au lieu de « bachillerato profesional », qui désigne le lycée général en Espagne ; « técnica de campo », « gestión de proveedores ».
+- **Le motif tressé bouge** : il se pose pendant le trajet d'ouverture (4 s), puis il défile un peu moins vite que la page. En CSS seul, `scale` et `translate`. Rien en mouvement réduit. À retirer si le texte tremble sur un vrai iPhone ou un Mac (voir le 12 décembre).
+- **Tablette** : le menu passe sur deux rangées jusqu'à 66rem (il touchait les langues), et les noms de la ligne du haut sont plus petits.
+
+### Écartés par le concile
+
+- **Parcours du plus récent au plus ancien** : la rame remonterait le temps et « Prochain arrêt » annoncerait d'anciens métiers. Le lien « Voir mon poste actuel » fait déjà ce travail.
+- **Un bloc « Trois directions »** : un employeur cherche un métier, pas trois.
+- **Mettre l'IA en premier** : à revoir quand un deuxième projet construit avec l'IA sera en ligne.
+
 ## 23 décembre 2026 (contenu revu par le concile, pictogrammes et afficheur)
 
 Demande d'Eric : passer le contenu au concile (cinq avis indépendants, relus à l'aveugle, puis un verdict), et rendre le site plus vivant.
