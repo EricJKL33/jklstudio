@@ -188,7 +188,7 @@ Like the lines of a real metro map, each domain of Eric's career has its own col
 - **Title** (800, clamp 1.5-2.125rem, 1.1): station names in the journey. Project names drop to 800 at 1.25rem.
 - **Lead** (700, clamp 1.375-1.875rem, 1.35, max 34ch): the first paragraph of the presentation, spanning both columns.
 - **Body** (400, 1.0625rem, 1.6): reading text, 60-65ch max. Intros at 1.1875rem in ink soft; tagline at clamp 1.1875-1.375rem.
-- **Label** (800, 0.9375rem, +0.02em, tabular numerals): station periods in line blue, hero stop names (1.0625rem), plaques (1rem). Chips and tags at 700, 0.8125-0.875rem.
+- **Label** (800, 0.9375rem, +0.02em, tabular numerals): station periods in line blue, hero stop names (1.0625rem), plaques (1rem). Chips, tags and dates use the same 0.9375rem; only the hero dates stay at 0.875rem from 44rem up (0.75rem on tablets), where nine stops share one row.
 
 ### Named Rules
 **The Signage Weight Rule.** Wayfinding text (boards, plaques, codes, stop names, buttons) is 800 or 900; reading text is 400. Nothing in between except the lead and the role line at 700.
@@ -235,8 +235,8 @@ Round signal pills, confident and loud.
 - **Ghost:** transparent with a currentColor border, used on the blue terminus band next to the red button; hover adds a 12% white wash.
 
 ### Chips
-- **Stack chips** (journey): white fill, 2px ink outline, pill, 700 at 0.875rem.
-- **Project tags:** transparent, 1.5px ink outline, pill, 700 at 0.8125rem.
+- **Stack chips** (journey): white fill, 2px ink outline, pill, 700 at 0.9375rem.
+- **Project tags:** transparent, 1.5px ink outline, pill, 700 at 0.9375rem.
 - Chips are labels, never interactive.
 
 ### Cards / Containers
@@ -252,7 +252,7 @@ There are no cards. A project ("interchange") is an unframed column: a 16:10 scr
 One SVG path behind the content, computed from real stop and dot positions: straight runs and 45-degree chamfers, 1.125rem stroke, round caps. Drawn twice: planned grey underneath, line blue on top, advancing with scroll to 60% of the viewport. Stations keep their black ring whether reached or not; unreached branch connectors (interchanges and skill plaques) are planned grey. Reduced motion: fully drawn, no tracking. No JavaScript: CSS pseudo-element rails draw straight blue segments. Hero stops enter with a 0.4rem rise, staggered 0.1s, ease-out cubic-bezier(0.16, 1, 0.3, 1).
 
 ### Line Map (journey, desktop)
-A sticky panel in the right column of A2, from 72rem wide and 44rem tall (hidden below, and in print). Title: the A2 station code and "Plan de la ligne". Every station is a link: a 1.1rem stop (domain fill, 3px black ring; today in platform yellow), the short name (800, 0.9375rem) and the period (700, 0.8125rem, ink soft). A 0.5rem track joins the stops: line blue up to the station being read, planned grey after. The station being read (last dot above 60% of the viewport, also with reduced motion) gets `aria-current="location"` and becomes a line-blue plaque with white type. Without JavaScript the whole track is blue.
+A sticky panel in the right column of A2, from 72rem wide and 44rem tall (hidden below, and in print). Title: the A2 station code and "Plan de la ligne". Every station is a link: a 1.1rem stop (domain fill, 3px black ring; today in platform yellow), the short name (800, 0.9375rem) and the period (700, 0.9375rem, line height 1.3 so that the panel fits a 44rem tall window, ink soft). A 0.5rem track joins the stops: line blue up to the station being read, planned grey after. The station being read (last dot above 60% of the viewport, also with reduced motion) gets `aria-current="location"` and becomes a line-blue plaque with white type. Without JavaScript the whole track is blue.
 
 ### Station Pictograms (journey)
 One small line drawing per station (`StationPicto.astro`), on a 96 × 96 grid: 4-unit stroke, round caps and joins. Stroke in the domain ink, one or two areas filled with the domain colour or its tint; a split station uses both of its colours (notes in fuchsia, faders in amber). Placed beside the title on phones (3.75rem) and tablets (4.5rem), and in the free space right of the text from 60rem (7rem), level with the description so that a long title never crosses it.
@@ -280,7 +280,7 @@ The h1: a line-blue band bleeding from the screen edge, the role in pale blue ab
 Full-bleed line-blue band closing the page, where the line ends. White station code (inverted), large headline, pale text, red primary and white ghost buttons.
 
 ### Contact Form
-Sits on the terminus band, to the right of the headline (stacked below it under 60rem). No card: white fields directly on line blue, with a 3px line-blue-deep border and the plaque radius, labels in white 700 above each field. Focus on fields and buttons is a 3px platform-yellow outline (the usual line-blue outline would vanish on blue). The submit is the red primary pill; LinkedIn and GitHub become white ghost pills beside the headline. Status messages: platform-yellow plaque with ink text for success, white plaque with signal-red-deep text for errors, announced through `role="status"`.
+Sits on the terminus band, to the right of the headline (stacked below it under 60rem). No card: white fields directly on line blue, with a 3px line-blue-deep border and the plaque radius, labels in white 700 above each field. Focus on fields and buttons is a 3px platform-yellow outline (the usual line-blue outline would vanish on blue). The submit is the red primary pill; LinkedIn and GitHub become white ghost pills beside the headline. Status messages: platform-yellow plaque with ink text for success, white plaque with signal-red-deep text for errors, announced through `role="status"`. The page scrolls just enough to show the answer: on phones it lands below the button, often under the edge of the screen.
 
 ### Short Pages
 "Message sent" and 404 reuse the terminus band full height: a yellow "now" station dot, a large white headline, pale text, a red pill back to the home page.

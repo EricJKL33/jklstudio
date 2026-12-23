@@ -2,6 +2,18 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+## 23 décembre 2026, soir (audit UI/UX)
+
+Demande d'Eric : corriger tout ce que l'audit UI/UX a trouvé sur le site.
+
+### Décisions
+
+- **La réponse du formulaire se voit toujours** : après l'envoi, la page défile juste assez pour la montrer. Sur téléphone, elle tombait souvent sous le bord de l'écran, et le formulaire vidé pouvait faire croire que le message était perdu.
+- **Étiquettes et dates à 15 px** au lieu de 13 et 14. Sur ordinateur, les dates du haut de page restent à 14 px : neuf arrêts partagent la même rangée, et 15 px coupait des dates en deux.
+- **Plan de la ligne** : interligne resserré. Il tient maintenant dans une fenêtre de 704 px de haut, il dépassait de 13 px.
+- **Titres de section plus petits sous 352 px de large** : « Compétences » et « Competencias » sortaient de l'écran.
+- **Très petits téléphones, même limite** : dans la ligne du haut, la date passe sous le nom de l'arrêt. À côté, elle était coupée en deux.
+
 ## 23 décembre 2026, après-midi (revue technique du portfolio)
 
 ### Décisions
