@@ -43,7 +43,7 @@ Visitors come from LinkedIn, job applications and GitHub (EricJKL33). The site i
 
 ## Evidence on Hand
 
-- Five shipped projects with screenshots and live URLs: Wisp Campus, uMEn mutuelles, Ecoccinelle (built at Newp), RoHi Psychology, Mystic Trips (24 h hackathon).
+- Four shipped projects with screenshots and live URLs, all checked online on 23 December 2026: Wisp Campus, uMEn mutuelles (built at Newp), RoHi Psychology, Mystic Trips (24 h hackathon).
 - Experience, told as nine stations: sound engineering and music (2010–2012), Peru and Colombia (2013–2014), Bristol (2015–2018), sailing instructor and electrician (2018–2023), Wild Code School (2023–2024), DSIN Gironde internship (2023–2024), Newp web agency (2024–2025), Energia (2025), Ademtech biotech maintenance technician (since September 2026, current job).
 - Portrait photo: `src/assets/portrait.jpg` (from the old repo). Hero background: the woven pattern `Home.jpg` from the old repo.
 - JKL logo: `src/assets/jkl-logo.svg`, shown in the header.

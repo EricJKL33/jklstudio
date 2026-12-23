@@ -8,7 +8,6 @@ import type { Lang } from '../i18n/ui';
 import mystic from '../assets/projects/mystic.png';
 import wisp from '../assets/projects/wisp.jpeg';
 import umen from '../assets/projects/umen.png';
-import ecoccinelle from '../assets/projects/ecoccinelle.png';
 import rohi from '../assets/projects/rohi-psy.png';
 
 /** Un texte écrit dans les trois langues du site. */
@@ -40,9 +39,9 @@ export const profile = {
 		{ fr: 'Technicien de maintenance', en: 'Maintenance technician', es: 'Técnico de mantenimiento' },
 	] satisfies Localized[],
 	tagline: {
-		fr: 'J’ai changé souvent de métier, et à chaque fois j’ai appris vite. Le fil rouge : la technique, et l’envie de comprendre comment ça marche.',
-		en: 'I have changed trades many times, and each time I learned fast. The common thread: technology, and wanting to understand how things work.',
-		es: 'He cambiado de oficio muchas veces, y cada vez aprendí rápido. El hilo conductor: la técnica y las ganas de entender cómo funcionan las cosas.',
+		fr: 'Technicien de maintenance en biotech, passé par le son, l’électricité, la voile et le web. Mon fil rouge\xa0: la technique, et l’envie de comprendre comment ça marche.',
+		en: 'Maintenance technician in biotech, by way of sound, electrics, sailing and the web. The common thread: technical work, and wanting to understand how things work.',
+		es: 'Técnico de mantenimiento en biotecnología, tras pasar por el sonido, la electricidad, la vela y la web. Mi hilo conductor: la técnica y las ganas de entender cómo funcionan las cosas.',
 	} satisfies Localized,
 	availability: {
 		fr: 'Ouvert aux opportunités, en France et en Espagne',
@@ -53,13 +52,13 @@ export const profile = {
 		// Mise en forme légère, lue par HomePage : {domaine|texte} = couleur de la ligne du domaine,
 		// **texte** = gras, ==texte== = surligné jaune (une seule fois, sur la phrase clé)
 		fr: [
-			'{creation|Musicien et technicien son}, {vie|volontaire en Amérique latine}, {service|téléconseiller à Bristol}, {transmettre|moniteur de voile}, {technique|électricien}, {code|développeur web}, {technique|technicien de maintenance en biotech}\xa0: ==je m’adapte, j’apprends, et je repars.==',
+			'{creation|Musicien et technicien son}, {vie|volontaire en Amérique latine}, {service|téléconseiller à Bristol}, {transmettre|moniteur de voile}, {technique|électricien}, {code|développeur web}, {technique|technicien de maintenance en biotech}\xa0: ==je m’adapte, j’apprends, et je construis.==',
 			'Ce qui revient toujours, c’est **la technique**\xa0: régler une console, câbler un tableau, diagnostiquer une panne, livrer un site. Chaque métier m’a laissé quelque chose\xa0: {creation|l’oreille du détail}, {service|le sens du service}, {transmettre|la sécurité}, {technique|le diagnostic}.',
 			'En 2023, je me suis formé au développement web à la Wild Code School, puis j’ai livré **de vrais sites clients** en agence. Aujourd’hui, j’ajoute une corde à mon arc\xa0: **travailler avec l’IA** pour apprendre et construire plus vite. Ce site en est un exemple.',
 			'Je parle **français, anglais et espagnol**, et je cherche à continuer **en France ou en Espagne**.',
 		],
 		en: [
-			'{creation|Musician and sound technician}, {vie|volunteer in Latin America}, {service|customer advisor in Bristol}, {transmettre|sailing instructor}, {technique|electrician}, {code|web developer}, {technique|biotech maintenance technician}: ==I adapt, I learn, and I move on.==',
+			'{creation|Musician and sound technician}, {vie|volunteer in Latin America}, {service|customer advisor in Bristol}, {transmettre|sailing instructor}, {technique|electrician}, {code|web developer}, {technique|biotech maintenance technician}: ==I adapt, I learn, and I build.==',
 			'What always comes back is **the technical side**: setting up a mixing desk, wiring a switchboard, finding a fault, shipping a website. Each trade left me something: {creation|an ear for detail}, {service|a sense of service}, {transmettre|safety}, {technique|fault finding}.',
 			'In 2023 I trained as a web developer at Wild Code School, then shipped **real client websites** at an agency. Today I am adding a new string to my bow: **working with AI** to learn and build faster. This site is one example.',
 			'I speak **French, English and Spanish**, and I am looking to continue **in France or Spain**.',
@@ -123,23 +122,6 @@ const project = {
 			fr: 'Page d’accueil du site uMEn mutuelles',
 			en: 'uMEn mutuelles website home page',
 			es: 'Página de inicio de la web de uMEn mutuelles',
-		},
-	},
-	ecoccinelle: {
-		id: 'ecoccinelle',
-		title: { fr: 'Ecoccinelle', en: 'Ecoccinelle', es: 'Ecoccinelle' },
-		description: {
-			fr: 'Boutique en ligne d’un magasin.',
-			en: 'Online store for a shop.',
-			es: 'Tienda online de un comercio.',
-		},
-		tags: ['WordPress', 'Elementor', 'PHP', 'JavaScript'],
-		url: 'https://www.ecoccinelle.fr',
-		image: ecoccinelle,
-		imageAlt: {
-			fr: 'Page d’accueil de la boutique en ligne Ecoccinelle',
-			en: 'Ecoccinelle online store home page',
-			es: 'Página de inicio de la tienda online Ecoccinelle',
 		},
 	},
 	rohi: {
@@ -244,6 +226,8 @@ export interface Station {
 	projects: Project[];
 	/** Outils ou savoir-faire de cette étape. */
 	stack: (string | Localized)[];
+	/** Vrai pour le poste actuel : on y construit encore, on n'en « garde » rien pour l'instant. */
+	current?: boolean;
 	/** Vrai pour les étapes du métier de développeur. */
 	dev?: boolean;
 	/** La ou les lignes de couleur de la station. Deux couleurs = station mixte (point coupé en deux). */
@@ -307,9 +291,9 @@ export const stations: Station[] = [
 			es: 'Viaje y voluntariado',
 		},
 		place: {
-			fr: 'Pérou et Colombie',
-			en: 'Peru and Colombia',
-			es: 'Perú y Colombia',
+			fr: 'Pérou, Bolivie, Colombie et Mexique',
+			en: 'Peru, Bolivia, Colombia and Mexico',
+			es: 'Perú, Bolivia, Colombia y México',
 		},
 		flags: ['peru', 'bolivia', 'colombia', 'mexico'],
 		description: {
@@ -390,7 +374,7 @@ export const stations: Station[] = [
 				text: {
 					fr: 'BPJEPS Voile en poche, j’ai enseigné la voile légère à tous les âges et formé des moniteurs comme formateur régional FFV.',
 					en: 'With a state sailing diploma (BPJEPS), I taught dinghy sailing to all ages and trained new instructors for the French Sailing Federation.',
-					es: 'Con el título BPJEPS de vela, enseñé vela ligera a todas las edades y formé a monitores para la Federación Francesa de Vela.',
+					es: 'Con el diploma oficial francés de monitor de vela (BPJEPS), enseñé vela ligera a todas las edades y formé a monitores para la Federación Francesa de Vela.',
 				},
 			},
 			{
@@ -425,7 +409,7 @@ export const stations: Station[] = [
 		description: {
 			fr: 'Titre professionnel RNCP de niveau 5 en full-stack JavaScript : trois projets, deux hackathons, des sprints Agile, des démos et une veille technologique régulière.',
 			en: 'State-certified level 5 diploma (RNCP) in full-stack JavaScript: three projects, two hackathons, Agile sprints, demos and regular tech watch.',
-			es: 'Título profesional oficial (RNCP, nivel 5) en JavaScript full-stack: tres proyectos, dos hackathons, sprints ágiles, demos y vigilancia tecnológica constante.',
+			es: 'Título profesional oficial francés (RNCP), nivel 5 del Marco Europeo de Cualificaciones, en JavaScript full-stack: tres proyectos, dos hackathons, sprints ágiles, demos y vigilancia tecnológica constante.',
 		},
 		projects: [project.mystic],
 		stack: ['JavaScript', 'React', 'Node.js', 'SQL', 'Agile / Scrum'],
@@ -467,7 +451,7 @@ export const stations: Station[] = [
 			en: 'Building and maintaining custom websites for the agency’s clients, from the client’s request to launch.',
 			es: 'Creación y mantenimiento de webs a medida para los clientes de la agencia, desde la petición del cliente hasta la puesta en línea.',
 		},
-		projects: [project.wisp, project.umen, project.ecoccinelle],
+		projects: [project.wisp, project.umen],
 		stack: ['WordPress', 'Elementor', 'PHP', 'JavaScript', 'jQuery'],
 	},
 	{
@@ -499,6 +483,7 @@ export const stations: Station[] = [
 	},
 	{
 		id: 'ademtech',
+		current: true,
 		colors: [{ domain: 'technique', shade: 3 }],
 		hero: { fr: 'Ademtech', en: 'Ademtech', es: 'Ademtech' },
 		period: { fr: 'Depuis sept. 2026', en: 'Since Sep 2026', es: 'Desde sept. 2026' },
@@ -518,9 +503,9 @@ export const stations: Station[] = [
 			es: 'Un puesto creado desde cero en una pyme que fabrica kits de diagnóstico: estoy montando la función de mantenimiento. Parque de equipos, ciclo de vida completo (de la compra a la cualificación), mantenimiento preventivo y correctivo, metrología e instalaciones, todo trazable para auditorías.',
 		},
 		takeaway: {
-			fr: 'Partir d’une page blanche et tout structurer, dans un milieu où chaque geste doit être prouvé.',
-			en: 'Starting from a blank page and structuring everything, where every action must be documented.',
-			es: 'Partir de cero y estructurarlo todo, en un entorno donde cada intervención debe quedar documentada.',
+			fr: 'Une maintenance structurée, partie d’une page blanche, dans un milieu où chaque geste doit être prouvé.',
+			en: 'A structured maintenance function, started from a blank page, where every action must be documented.',
+			es: 'Un mantenimiento estructurado, partiendo de cero, en un entorno donde cada intervención debe quedar documentada.',
 		},
 		projects: [],
 		stack: [
@@ -528,7 +513,7 @@ export const stations: Station[] = [
 			{ fr: 'Métrologie', en: 'Metrology', es: 'Metrología' },
 			{ fr: 'Qualification QI / QO / QP', en: 'IQ / OQ / PQ qualification', es: 'Cualificación IQ / OQ / PQ' },
 			{ fr: 'Qualité et traçabilité', en: 'Quality and traceability', es: 'Calidad y trazabilidad' },
-			{ fr: 'Prestataires', en: 'Contractors', es: 'Proveedores' },
+			{ fr: 'Suivi des prestataires', en: 'Managing contractors', es: 'Seguimiento de proveedores' },
 		],
 	},
 ];
@@ -567,7 +552,7 @@ export const skillGroups: SkillGroup[] = [
 			{ fr: 'Électricité', en: 'Electrics', es: 'Electricidad' },
 			{ fr: 'Câblage', en: 'Wiring', es: 'Cableado' },
 			{ fr: 'Diagnostic de pannes', en: 'Fault finding', es: 'Diagnóstico de averías' },
-			{ fr: 'GTC', en: 'BMS', es: 'GTC' },
+			{ fr: 'GTC', en: 'BMS', es: 'Gestión técnica (GTC)' },
 			{ fr: 'Métrologie', en: 'Metrology', es: 'Metrología' },
 			{ fr: 'Qualification d’équipements', en: 'Equipment qualification', es: 'Cualificación de equipos' },
 			{ fr: 'Qualité et traçabilité', en: 'Quality and traceability', es: 'Calidad y trazabilidad' },
