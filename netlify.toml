@@ -1,0 +1,6 @@
+# Le site est publié par Cloudflare (voir wrangler.jsonc et DEPLOIEMENT.md).
+# Netlify garde sa dernière version comme secours : « exit 0 » lui dit de ne plus
+# rien construire, sinon il publierait un formulaire qui ne marche que chez Cloudflare.
+# À supprimer avec le site Netlify.
+[build]
+  ignore = "exit 0"
