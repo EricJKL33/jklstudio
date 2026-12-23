@@ -1,0 +1,33 @@
+// Configuration de l'hébergement sur Cloudflare.
+// À chaque push sur main, Cloudflare lance « npm run build » puis « npx wrangler deploy ».
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "jklstudio",
+	"main": "./worker/index.ts",
+	"compatibility_date": "2026-12-01",
+
+	// Les pages fabriquées par Astro
+	"assets": {
+		"directory": "./dist/",
+		"binding": "ASSETS",
+		"not_found_handling": "404-page",
+		// Les images, scripts et polices sont servis directement, sans passer par le Worker
+		"run_worker_first": ["/*", "!/_astro/*", "!/fonts/*"]
+	},
+
+	// Envoi du formulaire de contact. Gratuit tant que le destinataire est une adresse
+	// vérifiée du compte Cloudflare. L'adresse elle-même est le secret CONTACT_TO.
+	"send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["contact@jklstudio.cloud"] }],
+
+	// 5 messages par minute au plus depuis une même connexion
+	"ratelimits": [{ "name": "LIMITE", "namespace_id": "3301", "simple": { "limit": 5, "period": 60 } }],
+
+	// Aperçus des autres branches (« npx wrangler preview »). Sans EMAIL ni CONTACT_TO,
+	// exprès : un aperçu ne doit jamais envoyer de vrai message, son formulaire affiche l'erreur.
+	"previews": {
+		"ratelimits": [{ "name": "LIMITE", "namespace_id": "3302", "simple": { "limit": 5, "period": 60 } }]
+	},
+
+	// Journaux d'erreurs, pour comprendre un envoi raté
+	"observability": { "enabled": true }
+}

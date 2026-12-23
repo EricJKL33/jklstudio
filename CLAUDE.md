@@ -25,7 +25,7 @@ Avant de toucher au contenu ou au style, lire :
 npm install          # installer les dépendances
 npm run dev          # serveur de dev sur http://localhost:4321
 npm run build        # construit le site statique dans dist/
-npm run preview      # sert dist/ pour vérifier le build
+npm run preview      # construit puis sert le site avec le Worker Cloudflare (formulaire, langues)
 ```
 
 Pour Claude : lancer le serveur de dev en arrière-plan avec `npx astro dev --background` (puis `astro dev status`, `astro dev logs`, `astro dev stop`). Toujours vérifier que `npm run build` passe avant de commiter.
@@ -42,7 +42,7 @@ src/
     Header.astro          en-tête et sélecteur de langue
     Footer.astro          pied de page
     ProjectCard.astro     carte d'un projet livré (correspondance sur la ligne)
-    ContactForm.astro     formulaire de contact (Netlify Forms, aucune clé)
+    ContactForm.astro     formulaire de contact (envoyé à worker/contact.ts, aucune clé)
     SimplePage.astro      page courte : « message envoyé », 404
   pages/
     index.astro           version française (/)
@@ -50,11 +50,14 @@ src/
     es/index.astro        version espagnole (/es/)
     merci.astro, en/thanks.astro, es/gracias.astro   après l'envoi du formulaire sans JavaScript
     404.astro             page introuvable
-  integrations/csp.mjs    écrit la règle de sécurité sur les scripts (CSP) à chaque build
+  integrations/csp.mjs    écrit les en-têtes de sécurité et de cache (dist/_headers) à chaque build
   assets/                 logo, portrait, fond tressé, captures des projets (optimisés par Astro)
 public/                   fichiers servis tels quels : favicon, icône iPhone, image de partage, polices, robots.txt
-netlify/edge-functions/langue.ts   ouvre « / » dans la langue du navigateur (ou celle choisie par le visiteur)
-netlify.toml              configuration de l'hébergement Netlify (build, en-têtes, redirection www)
+worker/                   le petit programme Cloudflare placé devant le site
+  index.ts                aiguille les requêtes et renvoie jklstudio.cloud vers cv.jklstudio.cloud
+  contact.ts              reçoit le formulaire et l'envoie à Eric par e-mail
+  langue.ts               ouvre « / » dans la langue du navigateur (ou celle choisie par le visiteur)
+wrangler.jsonc            configuration de l'hébergement Cloudflare
 DEPLOIEMENT.md            la mise en ligne pas à pas
 DECISIONS.md              journal des décisions et liste des idées « plus tard »
 ```
@@ -66,7 +69,7 @@ Règle pratique : un texte à modifier se change dans `src/data/content.ts` ou `
 - **Claude écrit le code lui-même** et explique brièvement en français, à chaque étape, ce qu'il fait et pourquoi. Eric est développeur web junior et veut apprendre : ne pas lui faire taper le code ligne par ligne.
 - **Quand un besoin est flou**, poser la question avec un outil de question à choix (AskUserQuestion ou carte de décision) plutôt que deviner.
 - **Aucune donnée personnelle dans le site ni dans le dépôt** : pas d'adresse postale, de numéro de téléphone ni d'adresse e-mail. Les CV sources servent au contenu, ils ne sont jamais copiés dans le dépôt.
-- **Aucun secret dans le code envoyé au navigateur** : le formulaire de contact passe par Netlify Forms, sans clé d'API. Si un secret devient un jour nécessaire, il va dans `.env` (ignoré par git) ou dans les variables d'environnement de Netlify.
+- **Aucun secret dans le code envoyé au navigateur** : le formulaire passe par le Worker Cloudflare, sans clé d'API. L'adresse qui reçoit les messages est le secret `CONTACT_TO`, dans Cloudflare (et dans `.dev.vars`, ignoré par git, pour les essais en local).
 - **Garder Eric concentré** : une tâche par session. Une nouvelle idée en cours de route n'est jamais jetée : la noter dans la liste « plus tard » de DECISIONS.md, proposer d'en faire un sujet à part, puis revenir à la tâche en cours.
 - **Noter chaque décision** importante (et chaque idée écartée) dans DECISIONS.md.
 - **Ne rien inventer** : pas de témoignages, logos clients, chiffres ou années d'expérience qui ne figurent pas dans PRODUCT.md.
@@ -76,6 +79,6 @@ Règle pratique : un texte à modifier se change dans `src/data/content.ts` ou `
 
 ## Étapes prévues
 
-1. Fait : structure, trois langues, hero animé, logo, photo, formulaire de contact, image de partage, config Netlify.
-2. Fait le 9 décembre 2026 : site en ligne sur https://cv.jklstudio.cloud (voir DEPLOIEMENT.md). Chaque `git push` sur `main` republie le site.
+1. Fait : structure, trois langues, hero animé, logo, photo, formulaire de contact, image de partage.
+2. Fait le 9 décembre 2026 : site en ligne sur https://cv.jklstudio.cloud (voir DEPLOIEMENT.md). Chaque `git push` sur `main` republie le site. Hébergé chez Cloudflare depuis fin décembre 2026 (Netlify avant).
 3. Janvier : CV PDF aligné sur le site, LinkedIn en trois langues.

@@ -2,6 +2,16 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+## 22 décembre 2026 (de Netlify à Cloudflare)
+
+- **Le portfolio passe de Netlify à Cloudflare Workers** (demande d'Eric), dans le même compte que ses autres projets. Le site reste statique ; un petit programme (`worker/`) fait ce que Netlify faisait : formulaire, langue automatique, redirection de la racine.
+- **Formulaire fait maison** : `/api/contact` vérifie le message et l'envoie avec Cloudflare Email Service. C'est gratuit tant que le destinataire est une adresse vérifiée du compte. « Répondre » écrit directement au visiteur. Contre les robots : champ piège, envois refusés depuis un autre site, 5 messages par minute au plus.
+- **L'adresse d'Eric n'est pas dans le code** (dépôt public) : c'est le secret `CONTACT_TO`, dans Cloudflare.
+- **Les messages ne sont pas stockés** : si l'envoi échoue, le visiteur le voit et LinkedIn lui est proposé. Écarté : une base de données en plus, inutile à cette échelle.
+- **Les serveurs de noms de jklstudio.cloud passent chez Cloudflare** ; le domaine reste acheté chez Hostinger. Pourquoi : Cloudflare l'exige pour envoyer les e-mails et pour la redirection de la racine. La décision inverse du 9 décembre protégeait des adresses e-mail, mais le domaine n'en a aucune.
+- **Netlify reste en secours quelques jours, sans rien reconstruire** (`netlify.toml`, `ignore = "exit 0"`). Pourquoi : il garde sa dernière version qui marche, avec son ancien formulaire, pendant que le nouveau DNS se propage. Le site Netlify et ce fichier seront supprimés ensuite.
+- **Écartés** : Cloudflare Pages avec un simple CNAME (pas d'envoi d'e-mail sans un service extérieur et sa clé) ; Resend ou Web3Forms (un compte de plus).
+
 ## 14 décembre 2026 (compétences nuancées)
 
 - **Deux niveaux de compétences** (demande d'Eric : nuancer sans retirer). Station pleine = « Je sais faire » ; station en pointillés, comme une station en projet sur un plan = « Abordé : déjà manipulé, pas encore maîtrisé ». Une petite légende sous l'intro les explique, et les lecteurs d'écran entendent « (abordé) ».
