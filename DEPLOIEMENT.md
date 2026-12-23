@@ -53,5 +53,5 @@ L'adresse n'est **pas** affichée sur le site (le formulaire suffit) : elle sert
 
 ## Limites de l'offre gratuite Cloudflare (à connaître)
 
-- 100 000 requêtes par jour passent par le Worker. Les images, scripts et polices n'en font pas partie : c'est très large pour un portfolio.
+- 100 000 requêtes par jour passent par le Worker. Les images et les scripts comptent aussi (environ 20 par visite), pas les polices : c'est très large pour un portfolio.
 - Les e-mails sont gratuits vers les adresses vérifiées du compte, et seulement vers elles.

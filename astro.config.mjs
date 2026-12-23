@@ -9,6 +9,10 @@ export default defineConfig({
 	// (balise canonical, versions de langue, plan du site pour Google).
 	site: 'https://cv.jklstudio.cloud',
 
+	// Pas « _astro » : pendant le changement d'hébergeur, des navigateurs ont pu garder pour un an
+	// une erreur 404 à ces anciennes adresses. Un nouveau dossier les remet d'aplomb.
+	build: { assets: '_site' },
+
 	// Trois langues : le français est la langue par défaut (servie sur "/"),
 	// l'anglais est servi sous "/en/" et l'espagnol sous "/es/".
 	i18n: {

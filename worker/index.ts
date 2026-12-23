@@ -32,11 +32,11 @@ export default {
 		}
 
 		const page = await env.ASSETS.fetch(request);
-		if (!url.hostname.endsWith('.workers.dev')) return page;
-
-		// L'adresse de test en workers.dev ne doit pas apparaître dans Google
 		const copie = new Response(page.body, page);
-		copie.headers.set('X-Robots-Tag', 'noindex');
+		// Sinon un fichier absent hérite du cache d'un an de son dossier (dist/_headers)
+		if (page.status === 404) copie.headers.set('Cache-Control', 'no-store');
+		// L'adresse de test en workers.dev ne doit pas apparaître dans Google
+		if (url.hostname.endsWith('.workers.dev')) copie.headers.set('X-Robots-Tag', 'noindex');
 		return copie;
 	},
 };

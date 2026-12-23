@@ -54,6 +54,11 @@ Demande d'Eric : passer le contenu au concile (cinq avis indépendants, relus à
 - **Un extrait de sa musique à écouter dans la page**, au clic, au lieu d'envoyer vers SoundCloud.
 - **Faire lire le site 30 secondes à deux ou trois recruteurs**, puis leur demander ce que fait Eric.
 
+## 23 décembre 2026 (erreurs gardées en cache)
+
+- **Une erreur 404 n'est plus jamais gardée par le navigateur.** Le jour du changement d'hébergeur, une page venait parfois de Cloudflare et sa feuille de style de Netlify, qui ne l'avait pas : page sans style, et erreur retenue un an. Les fichiers d'Astro passent donc par le Worker, qui retire ce cache aux 404.
+- **Le dossier `_astro` devient `_site`** : les navigateurs touchés repartent sur des adresses neuves.
+
 ## 22 décembre 2026 (de Netlify à Cloudflare)
 
 - **Le portfolio passe de Netlify à Cloudflare Workers** (demande d'Eric), dans le même compte que ses autres projets. Le site reste statique ; un petit programme (`worker/`) fait ce que Netlify faisait : formulaire, langue automatique, redirection de la racine.
