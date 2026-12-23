@@ -1,6 +1,6 @@
 // Le petit programme Cloudflare (« Worker ») placé devant le site.
 // Les pages restent de simples fichiers fabriqués par Astro. Il s'occupe seulement :
-//   1. de renvoyer jklstudio.cloud et www vers cv.jklstudio.cloud ;
+//   1. de renvoyer jklstudio.cloud et www vers cv.jklstudio.cloud, et http vers https ;
 //   2. de recevoir le formulaire de contact (/api/contact) ;
 //   3. d'ouvrir « / » dans la langue du visiteur.
 import { recevoirMessage, type EnvContact } from './contact';
@@ -22,6 +22,12 @@ export default {
 		if (domainesRediriges.includes(url.hostname)) {
 			// 302 (temporaire) : les navigateurs ne le retiennent pas, la racine pourra être reprise
 			return Response.redirect(`https://${PORTFOLIO}${url.pathname}${url.search}`, 302);
+		}
+
+		// Seulement sur le vrai site : en local, http://localhost doit continuer de marcher
+		if (url.protocol === 'http:' && url.hostname === PORTFOLIO) {
+			url.protocol = 'https:';
+			return Response.redirect(url.href, 301);
 		}
 
 		if (url.pathname === '/api/contact') return recevoirMessage(request, env);

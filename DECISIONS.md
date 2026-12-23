@@ -2,6 +2,17 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+## 23 décembre 2026, après-midi (revue technique du portfolio)
+
+### Décisions
+
+- **Revue complète** : vitesse, accessibilité, référencement, affichage téléphone, code. Lighthouse sur le site en ligne : 96 à 100 partout ; axe (WCAG 2.2 AA) : aucune erreur dans les trois langues. Seuls les défauts ci-dessous ont été corrigés.
+- **Impression et PDF : 4 pages au lieu de 8.** Un recruteur imprime ou enregistre souvent un CV. Les compétences sortaient pâles, en une longue colonne : elles tiennent maintenant sur une ligne de texte par famille.
+- **Texte très agrandi dans le navigateur** (taille de base doublée) : la page dépassait de l'écran d'un téléphone. Un bloc `@media (max-width: 18rem)` l'en empêche. Il ne touche jamais un réglage normal, car les `rem` suivent la taille de texte choisie par le visiteur.
+- **`http://` renvoie vers `https://`**, fait par le Worker, seulement sur cv.jklstudio.cloud (sinon les essais en local ne marcheraient plus).
+- **Plan du site** : codes de langue `fr`, `en`, `es`, les mêmes que dans les pages (c'était `fr-FR`, `en-US`, `es-ES`).
+- **Astro 7.5.3 et sitemap 3.7.8.** Les avertissements restants de `npm audit` concernent des outils de fabrication, jamais envoyés au visiteur ; le correctif proposé ferait reculer Astro, donc écarté.
+
 ## 23 décembre 2026 (les petites rames des compétences)
 
 Demande d'Eric : « animer un peu plus cette partie » (les compétences), en design et en animation, avec carte blanche.

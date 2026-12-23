@@ -31,7 +31,8 @@ export default defineConfig({
 			filter: (page) => !/\/(merci|thanks|gracias|404)\/?$/.test(new URL(page).pathname),
 			i18n: {
 				defaultLocale: 'fr',
-				locales: { fr: 'fr-FR', en: 'en-US', es: 'es-ES' },
+				// Les mêmes codes que les balises hreflang des pages
+				locales: { fr: 'fr', en: 'en', es: 'es' },
 			},
 		}),
 		// La règle de sécurité sur les scripts, écrite dans dist/_headers
