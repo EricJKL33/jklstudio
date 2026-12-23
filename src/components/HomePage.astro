@@ -624,7 +624,8 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		border-radius: 0 0.22em 0.22em 0;
 		background: var(--line);
 		color: #fff;
-		font-size: clamp(3.25rem, 9.2vw, 6rem);
+		/* 16.5vw : avec un texte agrandi dans les réglages du téléphone, le nom reste à l'écran */
+		font-size: clamp(min(3.25rem, 16.5vw), 9.2vw, 6rem);
 		font-weight: 800;
 		line-height: 0.95;
 		letter-spacing: -0.035em;
@@ -2071,6 +2072,45 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		}
 	}
 
+	/* Texte très agrandi dans les réglages du téléphone (les rem suivent ce réglage) :
+	   aucun téléphone n'est aussi étroit avec un texte de taille normale */
+	@media (max-width: 18rem) {
+		.line-world {
+			--dot: 1.25rem;
+			--rail-gap: 0.4rem;
+			hyphens: auto;
+			overflow-wrap: anywhere;
+		}
+		.section-title,
+		.period {
+			flex-wrap: wrap;
+		}
+		.terminus-inner {
+			grid-template-columns: minmax(0, 1fr);
+			overflow-wrap: anywhere;
+		}
+		.seasons > div {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.hero-line a {
+			grid-template-columns: var(--dot) minmax(0, 1fr);
+		}
+		.hero-line .stop {
+			grid-row: span 2;
+		}
+		.hero-line .stop-period {
+			grid-column: 2;
+			justify-self: start;
+		}
+		.branch-line h3 {
+			height: auto;
+			white-space: normal;
+		}
+		.branch-line > :global(.picto) {
+			display: none;
+		}
+	}
+
 	/* ─── Impression : tout le parcours est visible, sans attendre la rame ─── */
 	@media print {
 		.plan,
@@ -2091,6 +2131,11 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		.line-world {
 			overflow: visible;
 		}
+		/* Sur papier, chaque étape écrit déjà ses domaines en toutes lettres */
+		.legend,
+		.section-intro {
+			display: none;
+		}
 		.station-body,
 		.terminus :global(.reveal) {
 			opacity: 1 !important;
@@ -2107,9 +2152,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		.stack li,
 		.interchange-label,
 		.branch-line h3,
-		.branch-line::before,
 		.branch-line li::before,
-		.branch-line li::after,
 		.about-body mark {
 			print-color-adjust: exact;
 			-webkit-print-color-adjust: exact;
@@ -2176,7 +2219,15 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		}
 		.station {
 			break-inside: avoid;
-			padding-bottom: 1.5rem;
+			padding-bottom: 0.7rem;
+		}
+		.station-body > :global(.picto) {
+			width: 3rem;
+			height: 3rem;
+		}
+		.takeaway {
+			margin-block: 0.4rem;
+			padding: 0.35rem 0.7rem 0.2rem;
 		}
 		.station h3 {
 			font-size: 14pt;
@@ -2184,11 +2235,47 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		.interchange {
 			margin-top: 1rem;
 		}
+		/* Compétences : une ligne de texte par famille, la plaque à gauche */
 		.network {
-			gap: 0.75rem;
+			display: block;
+		}
+		.branch-line {
+			display: grid;
+			grid-template-columns: 3.7cm 1fr;
+			align-items: center;
+			margin-bottom: 0.4rem;
+			break-inside: avoid;
+		}
+		.branch-line::before,
+		.branch-line li::after,
+		.branch-line li.row-wrap .bend {
+			display: none;
+		}
+		/* Même si la rame n'y est pas encore passée à l'écran */
+		.branch-line h3 {
+			justify-self: start;
+			height: auto;
+			padding: 0.2rem 0.6rem 0.05rem;
+			background: var(--c-ink, var(--line)) !important;
+			color: #fff !important;
+			font-size: 9.5pt;
 		}
 		.branch-line ul {
-			row-gap: 0.5rem;
+			flex-direction: row;
+			gap: 0.1rem 0.9rem;
+			margin: 0;
+			padding: 0;
+		}
+		.branch-line li {
+			flex-direction: row !important;
+			gap: 0.3rem !important;
+			padding: 0 !important;
+			font-size: 9.5pt;
+		}
+		.branch-line li::before {
+			width: 0.6rem;
+			height: 0.6rem;
+			border-width: 2px;
 		}
 		.branch-line,
 		.terminus {
@@ -2344,7 +2431,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			const path: Point[] = [pts[0]];
 
 			for (let i = 1; i < pts.length; i++) {
-				const [x0, y0] = pts[i - 1];
+				const y0 = pts[i - 1][1];
 				const [x1, y1] = pts[i];
 				// Changement de niveau : un coude à 45°, juste avant l'arrêt suivant,
 				// pour que la ligne ne passe pas sur le nom de l'arrêt précédent
