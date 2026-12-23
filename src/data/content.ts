@@ -456,7 +456,7 @@ export const stations: Station[] = [
 		id: 'energia',
 		colors: [{ domain: 'technique', shade: 3 }],
 		hero: { fr: 'Energia', en: 'Energia', es: 'Energia' },
-		period: { fr: 'Janv. – juil. 2025', en: 'Jan – Jul 2025', es: 'Ene. – jul. 2025' },
+		period: { fr: 'Janv. – avr. 2025', en: 'Jan – Apr 2025', es: 'Ene. – abr. 2025' },
 		title: {
 			fr: 'Technicien de maintenance multitechnique',
 			en: 'Multi-technical maintenance technician',
@@ -478,6 +478,25 @@ export const stations: Station[] = [
 			{ fr: 'GTC', en: 'BMS', es: 'GTC' },
 			{ fr: 'Maintenance', en: 'Maintenance', es: 'Mantenimiento' },
 		],
+	},
+	{
+		id: 'ers',
+		colors: [{ domain: 'technique', shade: 3 }],
+		hero: { fr: 'ERS Group', en: 'ERS Group', es: 'ERS Group' },
+		period: { fr: 'Mai 2025 – août 2026', en: 'May 2025 – Aug 2026', es: 'Mayo 2025 – ago. 2026' },
+		title: {
+			fr: 'Technicien de maintenance itinérant',
+			en: 'Mobile maintenance technician',
+			es: 'Técnico de mantenimiento itinerante',
+		},
+		place: { fr: 'ERS Group, Mérignac', en: 'ERS Group, Mérignac', es: 'ERS Group, Mérignac' },
+		description: {
+			fr: 'Une mission d’intérim de plus d’un an : d’abord en maintenance itinérante, puis sur un site fixe, à Mérignac Soleil.',
+			en: 'A temporary assignment that lasted more than a year: first as a mobile technician, then based on one site, Mérignac Soleil.',
+			es: 'Un trabajo temporal de más de un año: primero como técnico itinerante y después en un lugar fijo, Mérignac Soleil.',
+		},
+		projects: [],
+		stack: [],
 	},
 	{
 		id: 'ademtech',
