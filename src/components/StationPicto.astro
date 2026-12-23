@@ -119,6 +119,57 @@ const pictos: Record<string, Group[]> = {
 		{ move: 'pop', origin: '79px 30px', shapes: [{ d: circle(79, 30, 13), fill: 'solid' }] },
 		{ move: 'pop', origin: '79px 30px', shapes: [{ d: 'M73 30l4 4 8-8', tone: 'blanc' }] },
 	],
+
+	// ─── Les terminus des lignes de compétences ───
+	// Une caisse à outils, et l'éclair de l'électricité
+	outils: [
+		{ shapes: [{ d: 'M34 32v-8a7 7 0 0 1 7-7h14a7 7 0 0 1 7 7v8' }, { d: box(8, 32, 80, 48, 6), fill: 'tint' }, { d: 'M8 48h22M66 48h22' }] },
+		{ move: 'flash', shapes: [{ d: 'M52 38 36 60h11l-3 16 16-22H49Z', fill: 'solid' }] },
+	],
+	// Une puce, et l'étincelle au milieu
+	ia: [
+		{
+			shapes: [
+				{ d: 'M36 12v10M60 12v10M36 74v10M60 74v10M12 36h10M12 60h10M74 36h10M74 60h10' },
+				{ d: box(22, 22, 52, 52, 8), fill: 'tint' },
+			],
+		},
+		{ move: 'pop', origin: '48px 48px', shapes: [{ d: 'M48 33c2 10 5 13 15 15-10 2-13 5-15 15-2-10-5-13-15-15 10-2 13-5 15-15Z', fill: 'solid' }] },
+	],
+	// Deux bulles qui se répondent
+	langues: [
+		{ shapes: [{ d: 'M14 12h44a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H32L20 56V46h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6Z', fill: 'tint' }, { d: 'M20 24h32M20 34h20' }] },
+		{ shapes: [{ d: 'M44 54h38a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6h-4v8l-10-8H44a6 6 0 0 1-6-6V60a6 6 0 0 1 6-6Z', fill: 'solid' }] },
+		{ move: 'dot-1', shapes: [{ d: circle(52, 68, 1.5), tone: 'blanc' }] },
+		{ move: 'dot-2', shapes: [{ d: circle(63, 68, 1.5), tone: 'blanc' }] },
+		{ move: 'dot-3', shapes: [{ d: circle(74, 68, 1.5), tone: 'blanc' }] },
+	],
+	// Une fenêtre de navigateur, et les chevrons du code
+	front: [
+		{ shapes: [{ d: box(7, 14, 82, 68, 6), fill: 'tint' }, { d: 'M7 30h82' }, { d: circle(17, 22, 1) }, { d: circle(26, 22, 1) }] },
+		{ move: 'open-left', shapes: [{ d: 'M37 44 25 56l12 12' }] },
+		{ move: 'open-right', shapes: [{ d: 'M59 44l12 12-12 12' }] },
+	],
+	// Une baie de serveurs, et ses voyants
+	back: [
+		{ shapes: [{ d: box(12, 10, 72, 22, 5), fill: 'tint' }, { d: box(12, 37, 72, 22, 5), fill: 'tint' }, { d: box(12, 64, 72, 22, 5), fill: 'tint' }, { d: 'M48 21h24M48 48h24M48 75h24' }] },
+		{ move: 'flash', shapes: [{ d: circle(27, 21, 3), fill: 'solid' }, { d: circle(27, 48, 3), fill: 'solid' }, { d: circle(27, 75, 3), fill: 'solid' }] },
+	],
+	// Une page faite de blocs, et un bloc qu'on déplace
+	cms: [
+		{ shapes: [{ d: box(14, 8, 68, 80, 6), fill: 'tint' }, { d: 'M26 22h44' }, { d: 'M54 62h16M54 74h16' }] },
+		{ move: 'fader-up', shapes: [{ d: box(26, 58, 20, 18, 3), fill: 'solid' }] },
+	],
+	// Une branche de Git : on part, on revient
+	methodes: [
+		{ shapes: [{ d: 'M28 24v48' }, { d: 'M68 40c0 20-34 12-39 30' }, { d: circle(28, 16, 8), fill: 'tint' }, { d: circle(28, 80, 8), fill: 'tint' }] },
+		{ move: 'pop', origin: '68px 32px', shapes: [{ d: circle(68, 32, 9), fill: 'solid' }] },
+	],
+	// Le tableau du formateur
+	transmettre: [
+		{ shapes: [{ d: 'M34 70 24 88M62 70l10 18' }, { d: box(8, 12, 80, 58, 5), fill: 'tint' }, { d: 'M20 56l16-14 12 8' }] },
+		{ move: 'nudge-up', shapes: [{ d: 'M48 50 72 28' }, { d: 'M60 27h13v13' }] },
+	],
 };
 
 const { id, colors } = Astro.props;
@@ -183,10 +234,10 @@ let order = 0;
 
 	@media (prefers-reduced-motion: no-preference) {
 		/* Station pas encore atteinte : le dessin gris, la couleur en réserve */
-		:global(.is-tracking .station:not(.is-seen)) .base {
+		:global(.is-tracking :is(.station, .branch-line):not(.is-seen)) .base {
 			opacity: 1;
 		}
-		:global(.is-tracking .station:not(.is-seen)) .ink path {
+		:global(.is-tracking :is(.station, .branch-line):not(.is-seen)) .ink path {
 			stroke-dashoffset: 1;
 			stroke-opacity: 0;
 			fill-opacity: 0;

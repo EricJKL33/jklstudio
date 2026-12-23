@@ -41,7 +41,7 @@ src/
     HomePage.astro        la page d'accueil complète, reçoit la langue en paramètre
     Header.astro          en-tête et sélecteur de langue
     Footer.astro          pied de page
-    StationPicto.astro    pictogramme animé de chaque station du parcours
+    StationPicto.astro    pictogramme animé de chaque station du parcours et de chaque terminus de compétences
     ProjectCard.astro     carte d'un projet livré (correspondance sur la ligne)
     ContactForm.astro     formulaire de contact (envoyé à worker/contact.ts, aucune clé)
     SimplePage.astro      page courte : « message envoyé », 404
