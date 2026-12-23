@@ -8,11 +8,11 @@ Demande d'Eric : « animer un peu plus cette partie » (les compétences), en de
 
 ### Décisions
 
-- **Une petite rame par ligne de compétences** : quand la grande rame arrive à une plaque, une petite rame en sort, trace la voie à sa couleur et allume chaque station. Une ligne sur deux rangées a deux rames. Pourquoi : l'idée vient du plan de métro, pas d'un effet ajouté.
+- **Une petite rame par ligne de compétences** : quand la grande rame arrive à une plaque, une petite rame en sort, trace la voie à sa couleur, fait apparaître chaque compétence et disparaît au bout. Une ligne sur deux rangées a deux rames. Pourquoi : l'idée vient du plan de métro, pas d'un effet ajouté.
 - **Un dessin au terminus de chaque ligne** (caisse à outils, puce, bulles, navigateur, serveurs, page, branche Git, tableau), dans le style de ceux du parcours. Il occupe le vide à droite. Sur téléphone, il est à côté de la plaque ; il disparaît sous 345 px de large, faute de place.
-- **La rame vient à la station survolée ou touchée**, puis repart au terminus. La rame a une vitesse et freine : on peut changer sa destination en pleine course.
+- **Un seul passage** (demande d'Eric après l'aperçu) : une fois la ligne tracée, tout reste fixe, même si l'on remonte puis redescend.
 - **Mouvement réduit, sans JavaScript, impression** : la voie fixe d'avant, sans rame.
-- **Écartés** : des noms qui apparaissent lettre par lettre (on ne fait pas bouger un texte qu'on lit), et une bibliothèque d'animation (le navigateur suffit).
+- **Écartés** : la rame qui revient à la station survolée ou touchée (essayée dans l'aperçu, Eric préfère que tout reste fixe), des noms qui apparaissent lettre par lettre (on ne fait pas bouger un texte qu'on lit), et une bibliothèque d'animation (le navigateur suffit).
 
 ## 23 décembre 2026 (parler aux employeurs, fond qui bouge)
 

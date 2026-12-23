@@ -1482,10 +1482,9 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	}
 
 	/* ─── Les petites rames ───
-	   Quand la grande rame arrive à une plaque, une petite rame en sort, trace la voie
-	   et allume chaque station jusqu'au dessin du terminus. Ensuite elle vient à la
-	   station que l'on survole ou que l'on touche. Sans script ou en mouvement réduit,
-	   la voie fixe (li::after) reste en place. */
+	   Quand la grande rame arrive à une plaque, une petite rame en sort, trace la voie,
+	   fait apparaître les compétences et disparaît au bout. Elle ne passe qu'une fois.
+	   Sans script ou en mouvement réduit, la voie fixe (li::after) reste en place. */
 	.rails,
 	.shuttles {
 		display: none;
@@ -1529,12 +1528,20 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			transform: scale(1.35);
 		}
 	}
-	/* La station où la petite rame est venue */
-	.branch-line li {
-		transition: color 0.2s var(--ease-out);
+	/* Le nom d'une compétence apparaît au passage de la rame (il reste lu par les lecteurs d'écran) */
+	@media screen {
+		.has-rails li {
+			transition: color 0.45s var(--ease-out);
+		}
+		.has-rails li:not(.is-lit) {
+			color: transparent;
+		}
 	}
-	.branch-line li.is-served {
-		color: var(--c-ink);
+	.shuttle {
+		transition: opacity 0.35s var(--ease-out);
+	}
+	.shuttle.is-gone {
+		opacity: 0;
 	}
 
 	/* ─── A4 Contact : le terminus ─── */
@@ -1915,7 +1922,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		   la plaque en haut et les arrêts les uns sous les autres.
 		   Fini les rangées coupées et les arrêts isolés. */
 		.network {
-			gap: 1.9rem; /* la petite rame se gare entre deux familles */
+			gap: 1.5rem;
 		}
 		.branch-line {
 			flex-direction: column;
@@ -2256,11 +2263,11 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			if (replay) (picto as SVGElement).style.setProperty('--wait', '0s');
 			picto.classList.add('is-live');
 		};
-		for (const picto of world.querySelectorAll('.picto')) {
+		for (const picto of route.querySelectorAll('.picto')) {
 			// Pas de relance pendant que le geste est déjà en cours
 			let busy = false;
 			const replay = () => {
-				if (busy || !picto.closest('.station, .branch-line')!.classList.contains('is-seen')) return;
+				if (busy || !picto.closest('.station')!.classList.contains('is-seen')) return;
 				busy = true;
 				setTimeout(() => (busy = false), 1500);
 				gesture(picto, true);
@@ -2288,6 +2295,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			el.classList.add('reveal');
 			el.style.setProperty('--r', String(i));
 		});
+		const passedLines = new Set<HTMLElement>(); // les familles au-dessus de la grande rame, en ce moment
 		let livery = '';
 		// L'arrivée au terminus se joue une fois à chaque chargement de la page
 		// (plus de mémoire de visite : recharger la page la rejoue)
@@ -2454,9 +2462,13 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			}
 			for (const line of branchLines) {
 				const reached = centre(line.querySelector('h3')!)[1] <= tip;
-				if (reached === line.classList.contains('is-reached')) continue;
-				line.classList.toggle('is-reached', reached);
-				sendShuttles(line, reached);
+				passedLines[reached ? 'add' : 'delete'](line);
+				// Une famille allumée le reste, même si l'on remonte : sa rame ne passe qu'une fois
+				if (!tracking) line.classList.remove('is-reached');
+				else if (reached && !line.classList.contains('is-reached')) {
+					line.classList.add('is-reached');
+					sendShuttles(line);
+				}
 			}
 
 			// La livrée : la couleur de la dernière station (ou famille) atteinte
@@ -2464,7 +2476,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			// sa livrée standard, caisse blanche et bande bleue
 			const lastBranch = branchLines[branchLines.length - 1];
 			const pastSkills = !!lastBranch && lastBranch.getBoundingClientRect().bottom - origin.top <= tip;
-			const at = pastSkills ? undefined : [...liveried].reverse().find((el) => el.classList.contains('is-reached'));
+			const at = pastSkills ? undefined : [...liveried].reverse().find((el) => passedLines.has(el) || (!branchLines.includes(el) && el.classList.contains('is-reached')));
 			const next = at?.dataset.livery ? `${at.dataset.livery}|${at.dataset.livery2 ?? ''}` : '';
 			if (next !== livery) {
 				livery = next;
@@ -2578,8 +2590,8 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		};
 
 		// ─── Les petites rames des compétences ───
-		// Une voie et une rame par rangée. La rame a une vitesse, elle accélère et freine :
-		// on peut donc lui donner une autre destination en pleine course, sans à-coup.
+		// Une voie et une rame par rangée. Chaque rame ne passe qu'une fois : elle sort de la
+		// plaque, trace la voie, fait apparaître les compétences, puis disparaît au bout.
 		interface Shuttle {
 			line: HTMLElement;
 			done: SVGPathElement;
@@ -2588,9 +2600,8 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			length: number;
 			at: number;
 			speed: number;
-			drawn: number; // longueur de voie déjà colorée
-			target: number;
 			wait: number; // la 2e rangée part un peu après la 1re
+			last: boolean; // la rangée qui mène au dessin du terminus
 		}
 		const TOP_SPEED = 850; // px par seconde
 		const ACCELERATION = 1300; // px par seconde, par seconde
@@ -2603,8 +2614,9 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			const o = s.done.getPointAtLength(Math.max(s.at - 8, 0));
 			const angle = (Math.atan2(q.y - o.y, q.x - o.x) * 180) / Math.PI;
 			s.car.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${angle.toFixed(1)})`);
-			s.done.style.strokeDashoffset = String(s.length - s.drawn);
-			for (const { li, at } of s.stops) li.classList.toggle('is-lit', s.drawn >= at);
+			s.car.classList.toggle('is-gone', s.at === s.length);
+			s.done.style.strokeDashoffset = String(s.length - s.at);
+			for (const { li, at } of s.stops) li.classList.toggle('is-lit', s.at >= at - 0.5);
 		};
 		// Le dessin du terminus s'anime une fois, comme ceux du parcours
 		const showSign = (line: HTMLElement) => {
@@ -2612,60 +2624,43 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			line.classList.add('is-seen');
 			gesture(line.querySelector('.picto')!);
 		};
+		const isColumn = (line: HTMLElement) => getComputedStyle(line).flexDirection === 'column';
+		const isRolling = (s: Shuttle) => s.line.classList.contains('is-reached') && s.at < s.length;
+
 		const runShuttles = (now: number) => {
 			const dt = Math.min(0.04, (now - shuttleClock) / 1000);
 			shuttleClock = now;
-			let moving = false;
-			for (const s of shuttles) {
-				const left = s.target - s.at;
-				if (!left && !s.speed) continue;
-				moving = true;
+			for (const s of shuttles.filter(isRolling)) {
 				if ((s.wait -= dt) > 0) continue;
-				// La vitesse qui permet encore de s'arrêter pile à destination
-				const wanted = Math.sign(left) * Math.min(TOP_SPEED, Math.sqrt(2 * ACCELERATION * Math.abs(left)));
-				const change = ACCELERATION * dt;
-				// Elle freine en suivant cette vitesse exactement, et n'accélère que peu à peu
-				if (s.speed * wanted > 0 && Math.abs(s.speed) > Math.abs(wanted)) s.speed = wanted;
-				else s.speed += Math.max(-change, Math.min(change, wanted - s.speed));
-				const next = s.at + s.speed * dt;
-				if (Math.abs(left) < 1 || ((s.target - next) * left < 0 && Math.abs(s.speed) < 200)) {
-					s.at = s.target;
-					s.speed = 0;
-				} else {
-					s.at = Math.max(0, Math.min(s.length, next));
-				}
-				const reached = s.line.classList.contains('is-reached');
-				s.drawn = reached ? Math.max(s.drawn, s.at) : Math.min(s.drawn, s.at);
+				// Elle accélère, puis freine pour s'arrêter pile au bout de la voie
+				const left = s.length - s.at;
+				s.speed = Math.min(TOP_SPEED, s.speed + ACCELERATION * dt, Math.sqrt(2 * ACCELERATION * left));
+				s.at = left < 1 ? s.length : Math.min(s.length, s.at + s.speed * dt);
 				placeShuttle(s);
-				if (reached && s.at === s.length) showSign(s.line);
+				if (s.last && s.at === s.length) showSign(s.line);
 			}
-			if (moving) requestAnimationFrame(runShuttles);
+			if (shuttles.some(isRolling)) requestAnimationFrame(runShuttles);
 			else shuttleClock = 0;
 		};
 		const startShuttles = () => {
-			if (shuttleClock) return;
+			if (shuttleClock || !shuttles.some(isRolling)) return;
 			shuttleClock = performance.now();
 			requestAnimationFrame(runShuttles);
 		};
-		// La grande rame arrive à la plaque (ou repart en arrière) : départ, ou retour au dépôt
-		const sendShuttles = (line: HTMLElement, out: boolean) => {
+		// La grande rame arrive à la plaque : les petites rames partent
+		const sendShuttles = (line: HTMLElement) => {
 			const passed = line.getBoundingClientRect().bottom < 0; // déjà au-dessus de l'écran
-			shuttles
-				.filter((s) => s.line === line)
-				.forEach((s, i) => {
-					s.target = out ? s.length : 0;
-					s.wait = out && !s.at ? i * 0.35 : 0;
-					if (passed) {
-						s.at = s.drawn = s.target;
-						s.speed = 0;
-						placeShuttle(s);
-					}
-				});
+			if (passed) {
+				for (const s of shuttles) {
+					if (s.line !== line) continue;
+					s.at = s.length;
+					placeShuttle(s);
+				}
+			}
 			// Sur petit écran, le dessin est à côté de la plaque : il s'anime au départ
-			if (out && (passed || isColumn(line))) showSign(line);
+			if (passed || isColumn(line)) showSign(line);
 			startShuttles();
 		};
-		const isColumn = (line: HTMLElement) => getComputedStyle(line).flexDirection === 'column';
 
 		// Poser les voies, d'après la place réelle des stations
 		const layRails = () => {
@@ -2681,32 +2676,28 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 				const plaque = line.querySelector('h3')!.getBoundingClientRect();
 				const sign = line.querySelector('.picto')!.getBoundingClientRect();
 				const column = isColumn(line);
-				const items = [...line.querySelectorAll<HTMLElement>('li')];
 				const rows: HTMLElement[][] = [];
-				for (const li of items) {
+				for (const li of line.querySelectorAll<HTMLElement>('li')) {
 					if (rows.length && (column || !li.classList.contains('row-wrap'))) rows[rows.length - 1].push(li);
 					else rows.push([li]);
 				}
 				rows.forEach((row, i) => {
+					const last = i === rows.length - 1;
 					const spots = row.map((li) => {
 						const r = li.getBoundingClientRect();
 						return column ? r.top + r.height / 2 - box.top : r.left + r.width / 2 - box.left;
 					});
-					const lastStop = spots[spots.length - 1];
+					// La voie finit à la dernière station ; sur grand écran, elle continue jusqu'au dessin
+					let end = spots[spots.length - 1];
 					let d: string;
-					let end: number;
 					if (column) {
 						const x = row[0].getBoundingClientRect().left - box.left + 0.55 * rem;
-						end = lastStop + 1.4 * rem;
 						d = `M${x} ${plaque.bottom - box.top - 16}V${end}`;
 					} else {
+						if (last) end = sign.left - box.left - 10;
 						const from = plaque.right - box.left;
 						const top = 1.125 * rem;
 						const y = row[0].getBoundingClientRect().top - box.top + top;
-						end =
-							i === rows.length - 1
-								? sign.left - box.left - 24
-								: row[row.length - 1].getBoundingClientRect().right - box.left - 4;
 						// 2e rangée : la voie quitte la première juste après la plaque et descend
 						const x = from + 5;
 						d = i ? `M${from - 20} ${top}H${x - 5}Q${x} ${top} ${x} ${top + 5}V${y - 14}Q${x} ${y} ${x + 14} ${y}H${end}` : `M${from - 20} ${y}H${end}`;
@@ -2717,25 +2708,19 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 					for (const path of track.children) path.setAttribute('d', d);
 					const length = done.getTotalLength();
 					done.style.strokeDasharray = `${length} ${length}`;
-					// Après un redimensionnement, une rame arrivée reste arrivée
-					const out = line.classList.contains('is-reached');
+					// Après un redimensionnement : ce qui est arrivé reste arrivé, ce qui roule continue
 					const old = before.get(row[0]);
-					const arrived = out && (!old || old.at === old.length);
-					const at = arrived ? length : out ? Math.min(old!.at, length) : 0;
-					// Mêmes mesures qu'avant : la rame continue sa course, sans repartir de zéro
-					const same = old && Math.abs(old.length - length) < 0.5;
+					const arrived = line.classList.contains('is-reached') && (!old || old.at === old.length);
 					const s: Shuttle = {
 						line,
 						done,
 						car,
 						stops: row.map((li, n) => ({ li, at: length - (end - spots[n]) })),
 						length,
-						at,
-						speed: 0,
-						drawn: arrived ? length : out ? Math.min(old!.drawn, length) : 0,
-						target: out ? length : 0,
-						wait: 0,
-						...(same && { at: old.at, speed: old.speed, drawn: old.drawn, target: old.target, wait: old.wait }),
+						at: arrived ? length : Math.min(old?.at ?? 0, length),
+						speed: old?.speed ?? 0,
+						wait: old?.wait ?? i * 0.35,
+						last,
 					};
 					shuttles.push(s);
 					placeShuttle(s);
@@ -2743,34 +2728,8 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 				while (rails.children.length > rows.length) rails.lastChild!.remove();
 				while (cars.children.length > rows.length) cars.lastChild!.remove();
 			}
-			if (shuttles.some((s) => s.at !== s.target || s.speed)) startShuttles();
+			startShuttles();
 		};
-
-		// Survoler ou toucher une station : la rame de sa rangée y vient, puis repart au terminus
-		for (const line of branchLines) {
-			let release = 0;
-			const call = (li: HTMLElement | null, ms = 0) => {
-				clearTimeout(release);
-				release = window.setTimeout(() => {
-					if (!line.classList.contains('is-reached')) return;
-					for (const s of shuttles) {
-						if (s.line !== line) continue;
-						const stop = s.stops.find((it) => it.li === li);
-						s.target = stop ? stop.at : s.length;
-					}
-					line.querySelectorAll('li').forEach((it) => it.classList.toggle('is-served', it === li));
-					startShuttles();
-				}, ms);
-			};
-			for (const li of line.querySelectorAll('li')) {
-				li.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && call(li, 80));
-				li.addEventListener('click', () => {
-					call(li);
-					if (!window.matchMedia('(hover: hover)').matches) setTimeout(() => li.classList.contains('is-served') && call(null), 2500);
-				});
-			}
-			line.querySelector('ul')!.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && call(null, 500));
-		}
 
 		let queued = false;
 		const schedule = (full: boolean) => {
