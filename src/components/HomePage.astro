@@ -584,6 +584,10 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 				animation:
 					pattern-settle 4s cubic-bezier(0.45, 0, 0.2, 1) both,
 					pattern-lag linear both;
+			}
+			/* Règle à part, exprès : dans la même règle, la compression du CSS range
+			   animation-timeline dans « animation », et les navigateurs rejettent le tout */
+			.hero .hero-bg::before {
 				animation-timeline: auto, scroll(root);
 				animation-range: normal, 0 100vh;
 			}
