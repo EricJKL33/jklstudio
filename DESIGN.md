@@ -205,6 +205,8 @@ The presentation runs as two text columns (min 22rem). Interchanges lay out proj
 
 Breakpoints: below 60rem the hero head stacks (portrait left, tagline and button right on tablet; no forced full-height hero) and skills turn vertical; below 66rem the header nav becomes one horizontally scrolling row under the brand; below 44rem the hero line turns vertical with 2rem stops, name and period on one line, and the whole line runs straight down; below 36rem the brand row scrolls away and only the nav row stays pinned.
 
+In the skills map, each family has its own small train (one per row): it leaves the plaque when the main train arrives, colours the track, reveals each stop's name as it passes, then fades out at the end of the line. It runs once per page load; afterwards the map stays still and lit, even when scrolling back. Top speed 850 px/s, it brakes at the end. With reduced motion there are no small trains, only the fixed track.
+
 The woven pattern behind the hero is the only moving ground. It sits in an oversized layer inside a clipped frame: it settles from 1.12 to 1 during the opening trip (4 s), then drifts 7rem over the first screen of scroll (CSS scroll timeline, `translate` only). Still with reduced motion or without support. No other section gets a moving background.
 
 ### Named Rules

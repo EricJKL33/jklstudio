@@ -529,6 +529,8 @@ export interface SkillGroup {
 	title: Localized;
 	/** La ligne de couleur de la famille (voir « Les lignes du réseau » plus haut). */
 	color: LineColor;
+	/** Le dessin au bout de la ligne (voir `pictos` dans StationPicto.astro). */
+	picto: string;
 	items: Skill[];
 }
 
@@ -545,6 +547,7 @@ export const skillGroups: SkillGroup[] = [
 	// puis les langues, que les employeurs en Espagne cherchent, et le web, pour ne pas réduire le profil au seul développement.
 	{
 		color: { domain: 'technique', shade: 2 },
+		picto: 'outils',
 		title: { fr: 'Technique de terrain', en: 'Hands-on technical', es: 'Técnica de campo' },
 		items: [
 			{ fr: 'Électricité', en: 'Electrics', es: 'Electricidad' },
@@ -561,6 +564,7 @@ export const skillGroups: SkillGroup[] = [
 	},
 	{
 		color: { domain: 'code', shade: 2 },
+		picto: 'ia',
 		title: { fr: 'IA', en: 'AI', es: 'IA' },
 		items: [
 			'Claude Code',
@@ -571,14 +575,17 @@ export const skillGroups: SkillGroup[] = [
 	},
 	{
 		color: { domain: 'vie' },
+		picto: 'langues',
 		title: { fr: 'Langues', en: 'Languages', es: 'Idiomas' },
 		items: [
 			{ fr: 'Français, langue maternelle', en: 'French, native', es: 'Francés, nativo' },
 			{ fr: 'Anglais, C1', en: 'English, C1', es: 'Inglés, C1' },
 			{ fr: 'Espagnol, C1', en: 'Spanish, C1', es: 'Español, C1' },
 		],
-	},	{
+	},
+	{
 		color: { domain: 'code', shade: 2 },
+		picto: 'front',
 		title: { fr: 'Front-end', en: 'Front-end', es: 'Front-end' },
 		items: [
 			'HTML',
@@ -592,6 +599,7 @@ export const skillGroups: SkillGroup[] = [
 	},
 	{
 		color: { domain: 'code', shade: 2 },
+		picto: 'back',
 		title: { fr: 'Back-end', en: 'Back-end', es: 'Back-end' },
 		// Les compétences abordées en fin de rangée, après celles qu'Eric maîtrise
 		items: [
@@ -604,16 +612,19 @@ export const skillGroups: SkillGroup[] = [
 	},
 	{
 		color: { domain: 'code', shade: 2 },
+		picto: 'cms',
 		title: { fr: 'CMS', en: 'CMS', es: 'CMS' },
 		items: ['WordPress', 'Elementor'],
 	},
 	{
 		color: { domain: 'code', shade: 2 },
+		picto: 'methodes',
 		title: { fr: 'Méthodes et outils', en: 'Methods and tools', es: 'Métodos y herramientas' },
 		items: ['Git', 'Figma', 'SEO', 'UI / UX', 'Agile / Scrum'],
 	},
 	{
 		color: { domain: 'transmettre' },
+		picto: 'transmettre',
 		title: { fr: 'Transmettre', en: 'Sharing knowledge', es: 'Transmitir' },
 		items: [
 			{ fr: 'Pédagogie', en: 'Teaching', es: 'Pedagogía' },
