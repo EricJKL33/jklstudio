@@ -22,6 +22,12 @@
 	// 5 messages par minute au plus depuis une même connexion
 	"ratelimits": [{ "name": "LIMITE", "namespace_id": "3301", "simple": { "limit": 5, "period": 60 } }],
 
+	// Aperçus des autres branches (« npx wrangler preview »). Sans EMAIL ni CONTACT_TO,
+	// exprès : un aperçu ne doit jamais envoyer de vrai message, son formulaire affiche l'erreur.
+	"previews": {
+		"ratelimits": [{ "name": "LIMITE", "namespace_id": "3302", "simple": { "limit": 5, "period": 60 } }]
+	},
+
 	// Journaux d'erreurs, pour comprendre un envoi raté
 	"observability": { "enabled": true }
 }
