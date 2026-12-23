@@ -16,7 +16,7 @@ export const ui = {
 	fr: {
 		'site.title': 'Eric Gicquel, factotum technique',
 		'site.description':
-			'Le parcours d’Eric Gicquel, factotum technique : musique, voile, électricité, développement web et IA. Un profil qui apprend vite et s’adapte.',
+			'Eric Gicquel, technicien de maintenance en biotech\xa0: équipements de laboratoire, métrologie, qualification. Formé en électrotechnique, puis au développement web. Français, anglais, espagnol.',
 		'nav.label': 'Navigation principale',
 		'nav.about': 'Présentation',
 		'nav.journey': 'Parcours',
@@ -25,12 +25,15 @@ export const ui = {
 		'lang.label': 'Langue',
 		'skip': 'Aller au contenu',
 		'hero.cta': 'Me contacter',
+		'hero.current': 'Voir mon poste actuel',
 		'hero.here': 'Vous êtes ici',
 		'hero.portrait': 'Portrait d’Eric Gicquel',
 		'hero.lineLabel': 'Mon parcours en un coup d’œil',
 		'journey.intro':
 			'Chaque station est une étape de mon parcours. Les correspondances sont les sites que j’y ai réalisés.',
 		'journey.takeaway': 'Ce que j’en garde :',
+		'journey.building': 'Ce que j’y construis\xa0:',
+		'journey.next': 'Prochain arrêt\xa0:',
 		'journey.legend': 'Les lignes du réseau',
 		'journey.legendNote': 'La couleur d’une station indique son domaine. Pour la technique et le code, du clair au foncé : du plus ancien au plus récent.',
 		'journey.interchange': 'Correspondance : sites réalisés ici',
@@ -40,9 +43,6 @@ export const ui = {
 		'projects.visit': 'Voir le site',
 		'projects.newTab': '(nouvel onglet)',
 		'skills.intro': 'Le plan du réseau : tout ce que j’ai appris, ligne par ligne.',
-		'skills.legend': 'Niveau des compétences',
-		'skills.solid': 'Je sais faire',
-		'skills.explored': 'Abordé : déjà manipulé, pas encore maîtrisé',
 		'skills.exploredShort': '(abordé)',
 		'contact.title': 'Terminus : on se parle ?',
 		'contact.text':
@@ -71,7 +71,7 @@ export const ui = {
 	en: {
 		'site.title': 'Eric Gicquel, technical all-rounder',
 		'site.description':
-			'The journey of Eric Gicquel, technical all-rounder: music, sailing, electrics, web development and AI. Someone who learns fast and adapts.',
+			'Eric Gicquel, biotech maintenance technician: lab equipment, metrology, qualification. Trained in electrical engineering, then in web development. French, English, Spanish.',
 		'nav.label': 'Main navigation',
 		'nav.about': 'About',
 		'nav.journey': 'Journey',
@@ -80,12 +80,15 @@ export const ui = {
 		'lang.label': 'Language',
 		'skip': 'Skip to content',
 		'hero.cta': 'Get in touch',
+		'hero.current': 'See my current job',
 		'hero.here': 'You are here',
 		'hero.portrait': 'Portrait of Eric Gicquel',
 		'hero.lineLabel': 'My journey at a glance',
 		'journey.intro':
 			'Each station is a step in my journey. The interchanges are the websites I built there.',
 		'journey.takeaway': 'What I kept:',
+		'journey.building': 'What I am building there:',
+		'journey.next': 'Next stop:',
 		'journey.legend': 'The network lines',
 		'journey.legendNote': 'A station’s colour shows its field. For technical work and code, light to dark means oldest to most recent.',
 		'journey.interchange': 'Interchange: sites built here',
@@ -95,9 +98,6 @@ export const ui = {
 		'projects.visit': 'Visit the site',
 		'projects.newTab': '(new tab)',
 		'skills.intro': 'The network map: everything I have learned, line by line.',
-		'skills.legend': 'Skill levels',
-		'skills.solid': 'Hands-on',
-		'skills.explored': 'Explored: used a little, not mastered yet',
 		'skills.exploredShort': '(explored)',
 		'contact.title': 'Last stop: shall we talk?',
 		'contact.text':
@@ -126,7 +126,7 @@ export const ui = {
 	es: {
 		'site.title': 'Eric Gicquel, factótum técnico',
 		'site.description':
-			'El recorrido de Eric Gicquel, factótum técnico: música, vela, electricidad, desarrollo web e IA. Un perfil que aprende rápido y se adapta.',
+			'Eric Gicquel, técnico de mantenimiento en biotecnología: equipos de laboratorio, metrología y cualificación. Formado en electrotecnia y, después, en desarrollo web. Francés, inglés, español.',
 		'nav.label': 'Navegación principal',
 		'nav.about': 'Presentación',
 		'nav.journey': 'Recorrido',
@@ -135,12 +135,15 @@ export const ui = {
 		'lang.label': 'Idioma',
 		'skip': 'Ir al contenido',
 		'hero.cta': 'Contactar',
+		'hero.current': 'Ver mi puesto actual',
 		'hero.here': 'Usted está aquí',
 		'hero.portrait': 'Retrato de Eric Gicquel',
 		'hero.lineLabel': 'Mi recorrido de un vistazo',
 		'journey.intro':
 			'Cada estación es una etapa de mi recorrido. Los transbordos son las webs que hice allí.',
 		'journey.takeaway': 'Lo que me llevo:',
+		'journey.building': 'Lo que estoy construyendo:',
+		'journey.next': 'Próxima parada:',
 		'journey.legend': 'Las líneas de la red',
 		'journey.legendNote': 'El color de una estación indica su ámbito. En técnica y código, de claro a oscuro: de lo más antiguo a lo más reciente.',
 		'journey.interchange': 'Transbordo: webs hechas aquí',
@@ -150,9 +153,6 @@ export const ui = {
 		'projects.visit': 'Ver la web',
 		'projects.newTab': '(nueva pestaña)',
 		'skills.intro': 'El plano de la red: todo lo que he aprendido, línea a línea.',
-		'skills.legend': 'Nivel de las competencias',
-		'skills.solid': 'Lo domino',
-		'skills.explored': 'Abordado: ya lo he usado, sin dominarlo todavía',
 		'skills.exploredShort': '(abordado)',
 		'contact.title': 'Fin de trayecto: ¿hablamos?',
 		'contact.text':

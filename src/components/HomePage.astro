@@ -9,6 +9,7 @@ import { Image, getImage } from 'astro:assets';
 import ProjectCard from './ProjectCard.astro';
 import ContactForm from './ContactForm.astro';
 import Flag from './Flag.astro';
+import StationPicto from './StationPicto.astro';
 import portrait from '../assets/portrait.jpg';
 import pattern from '../assets/hero-pattern.jpg';
 import { countryNames, domains, localize, otherProjects, profile, readSkill, skillGroups, stations, type LineColor } from '../data/content';
@@ -58,6 +59,11 @@ const rich = (source: string): Rich[] => {
 	if (last < source.length) parts.push({ kind: 'text', text: source.slice(last) });
 	return parts;
 };
+
+// Le nom court d'une station, sur le plan et sur l'afficheur du téléphone
+const shortName = (s: (typeof stations)[number]) => (s.hero ?? s.short ?? s.title)[lang];
+// Le poste actuel, atteint en un clic depuis le haut de page
+const currentJob = stations.find((s) => s.current);
 
 const domainLabel = (c: LineColor) => domains.find((d) => d.id === c.domain)!.label[lang];
 
@@ -119,6 +125,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 				<p class="tagline">{profile.tagline[lang]}</p>
 				<div class="hero-actions">
 					<a class="btn" href={`${home}#contact`}>{t('hero.cta')}<Fragment set:html={arrow} /></a>
+					{currentJob && <a class="current-job" href={`${home}#station-${currentJob.id}`}>{t('hero.current')}</a>}
 					<p class="now"><span class="now-dot" aria-hidden="true"></span>{profile.availability[lang]}</p>
 				</div>
 			</div>
@@ -196,6 +203,18 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			</ul>
 		</div>
 
+		<!-- L'afficheur de la rame, sur téléphone et tablette (là où le plan n'a pas la place) :
+		     l'arrêt en cours, puis « Prochain arrêt » quand on s'en approche. Décoratif :
+		     les titres des stations disent la même chose, les lecteurs d'écran l'ignorent. -->
+		<div class="onboard" aria-hidden="true" data-next={t('journey.next')}>
+			<p class="onboard-row">
+				<span class="onboard-dot"></span>
+				<span class="onboard-text"></span>
+				<span class="onboard-period"></span>
+			</p>
+			<span class="onboard-track">{[...stations, null].map(() => <i />)}</span>
+		</div>
+
 		<div class="journey-map">
 		<!-- Le plan de la ligne : sur ordinateur, il reste à droite pendant la lecture
 		     et montre la station en cours (voir le script plus bas). Un lien par station. -->
@@ -207,7 +226,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 						<li style={lineStyle(s.colors)}>
 							<a href={`#station-${s.id}`}>
 								<span class="plan-stop" aria-hidden="true" />
-								<span class="plan-name">{(s.hero ?? s.short ?? s.title)[lang]}</span>
+								<span class="plan-name">{shortName(s)}</span>
 								<span class="plan-period">{s.period[lang]}</span>
 							</a>
 						</li>
@@ -230,6 +249,8 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 						id={`station-${s.id}`}
 						class:list={['station', { 'station--dev': s.dev }]}
 						style={lineStyle(s.colors)}
+						data-name={shortName(s)}
+						data-period={s.period[lang]}
 						data-livery={fill(s.colors[0])}
 						data-livery2={fill(s.colors[1] ?? s.colors[0])}
 					>
@@ -244,6 +265,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 									))}
 								</span>
 							</p>
+							<StationPicto id={s.id} colors={s.colors} />
 							<h3>{s.title[lang]}</h3>
 							<p class="place">
 								{s.place[lang]}
@@ -275,7 +297,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 							)}
 							{s.takeaway && (
 								<p class="takeaway">
-									<strong>{t('journey.takeaway')}</strong> {s.takeaway[lang]}
+									<strong>{t(s.current ? 'journey.building' : 'journey.takeaway')}</strong> {s.takeaway[lang]}
 								</p>
 							)}
 							{s.stack.length > 0 && (
@@ -315,7 +337,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 					</li>
 				))
 			}
-			<li id="station-aujourdhui" class="station station--now" data-livery="">
+			<li id="station-aujourdhui" class="station station--now" data-name={t('hero.here')} data-period={t('journey.now')} data-livery="">
 				<span class="dot" aria-hidden="true" />
 				<div class="station-body">
 					<p class="period">{t('journey.now')}</p>
@@ -340,10 +362,6 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	<section id="competences" class="section skills">
 		<h2 class="section-title"><span class="code">A3</span>{t('nav.skills')}</h2>
 		<p class="section-intro">{t('skills.intro')}</p>
-		<ul class="skills-legend" aria-label={t('skills.legend')}>
-			<li>{t('skills.solid')}</li>
-			<li class="is-explored">{t('skills.explored')}</li>
-		</ul>
 		<div class="network">
 			{
 				skillGroups.map((group) => (
@@ -543,9 +561,48 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		bottom: -6rem;
 		left: calc(50% - 50vw);
 		width: 100vw;
-		background: var(--pattern) center / cover;
+		overflow: hidden;
 		opacity: 0.45;
 		mask-image: linear-gradient(to bottom, #000 35%, transparent 95%);
+	}
+	/* L'image est plus grande que son cadre : elle bouge dedans sans jamais montrer un bord.
+	   À l'ouverture, elle se pose pendant que la rame fait son trajet. Ensuite elle suit
+	   le défilement, un peu moins vite que la page, et s'arrête avec le doigt. */
+	.hero-bg::before {
+		--drift: 7rem;
+		content: '';
+		position: absolute;
+		inset: calc(var(--drift) * -1) 0 0;
+		background: var(--pattern) center / cover;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.hero-bg::before {
+			animation: pattern-settle 4s cubic-bezier(0.45, 0, 0.2, 1) both;
+		}
+		@supports (animation-timeline: scroll()) {
+			.hero-bg::before {
+				animation:
+					pattern-settle 4s cubic-bezier(0.45, 0, 0.2, 1) both,
+					pattern-lag linear both;
+			}
+			/* Règle à part, exprès : dans la même règle, la compression du CSS range
+			   animation-timeline dans « animation », et les navigateurs rejettent le tout */
+			.hero .hero-bg::before {
+				animation-timeline: auto, scroll(root);
+				animation-range: normal, 0 100vh;
+			}
+		}
+	}
+	/* scale et translate sont deux propriétés à part : les deux mouvements se cumulent */
+	@keyframes pattern-settle {
+		from {
+			scale: 1.12;
+		}
+	}
+	@keyframes pattern-lag {
+		to {
+			translate: 0 var(--drift);
+		}
 	}
 	.hero-head {
 		display: grid;
@@ -631,6 +688,16 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 1rem 1.5rem;
+	}
+	/* Raccourci vers le poste actuel : bleu, comme tout ce qui sert à se déplacer sur la ligne */
+	.current-job {
+		padding-block: 0.6rem 0.5rem;
+		color: var(--line);
+		font-weight: 700;
+		text-decoration-thickness: 2px;
+	}
+	.current-job:hover {
+		text-decoration-thickness: 3px;
 	}
 	.now {
 		display: inline-flex;
@@ -816,7 +883,41 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		transform: scale(1.2);
 	}
 	.station-body {
+		position: relative;
 		max-width: 68rem;
+	}
+	/* Le pictogramme de la station : à côté du titre sur petit écran,
+	   dans l'espace libre à droite du texte sur ordinateur */
+	.station-body > :global(.picto) {
+		float: right;
+		width: 3.75rem;
+		height: 3.75rem;
+		margin: 0 0 0.5rem 0.75rem;
+	}
+	/* Le texte reprend toute la largeur sous le dessin */
+	.desc,
+	.seasons,
+	.takeaway {
+		clear: right;
+	}
+	@media (min-width: 44rem) {
+		.station-body > :global(.picto) {
+			/* La hauteur du titre et du lieu : le texte commence juste dessous, sans trou */
+			width: 4.5rem;
+			height: 4.5rem;
+			margin-bottom: 0;
+		}
+	}
+	@media (min-width: 60rem) {
+		.station-body > :global(.picto) {
+			position: absolute;
+			/* À hauteur du texte, sous le titre : un titre long ne passe jamais dessus */
+			top: 5.25rem;
+			left: 37rem;
+			width: 7rem;
+			height: 7rem;
+			margin: 0;
+		}
 	}
 	.period {
 		margin: 0.4rem 0 0.35rem;
@@ -1014,6 +1115,109 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
 		gap: 2rem 1.75rem;
+	}
+
+	/* ─── L'afficheur de la rame (A2, téléphone et tablette) ───
+	   Une bande fine qui sort de sous le menu pendant la lecture du parcours, et y retourne après. */
+	.onboard {
+		display: none;
+	}
+	.has-metro .onboard {
+		position: fixed;
+		inset-inline: 0;
+		/* Le bas du menu accroché en haut de l'écran, mesuré par le script */
+		top: var(--header-bottom, 0px);
+		z-index: 2;
+		display: block;
+		background: var(--line);
+		color: #fff;
+		transform: translateY(-110%);
+		visibility: hidden;
+		pointer-events: none;
+	}
+	.has-metro .onboard.is-on {
+		transform: none;
+		visibility: visible;
+	}
+	.onboard-row {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		height: 2.1rem;
+		margin: 0;
+		padding: 0.15rem var(--gutter) 0;
+		font-size: 0.9375rem;
+		line-height: 1;
+		white-space: nowrap;
+	}
+	.onboard-dot {
+		flex: none;
+		width: 0.9rem;
+		height: 0.9rem;
+		/* Overpass dessine ses lettres un peu haut : le point remonte avec elles */
+		margin-top: -0.15rem;
+		border: 2px solid #fff;
+		border-radius: 50%;
+		background: var(--c-fill, var(--now));
+	}
+	.onboard-text {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		font-weight: 800;
+		line-height: 1.4;
+	}
+	.onboard-period {
+		color: #d4dcf0;
+		font-size: 0.8125rem;
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+	}
+	/* Un tronçon par station : blanc une fois passé, comme les voyants au-dessus des portes */
+	.onboard-track {
+		display: flex;
+		gap: 3px;
+		padding: 0 var(--gutter) 0.4rem;
+	}
+	.onboard-track i {
+		flex: 1;
+		height: 3px;
+		border-radius: 2px;
+		background: rgb(255 255 255 / 0.28);
+	}
+	.onboard-track i.is-past {
+		background: #fff;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.has-metro .onboard {
+			transition:
+				transform 0.35s var(--ease-out),
+				visibility 0s 0.35s;
+		}
+		.has-metro .onboard.is-on {
+			transition-delay: 0s;
+		}
+		.onboard-track i {
+			transition: background-color 0.3s var(--ease-out);
+		}
+		/* Le nom bascule comme le panneau à volets du haut de page */
+		.onboard-text.is-flipping {
+			animation: flap 0.32s var(--ease-out);
+			transform-origin: 50% 0;
+		}
+	}
+	/* Là où le plan de la ligne s'affiche, ou sur un téléphone couché (pas assez de hauteur) : inutile */
+	@media ((min-width: 72rem) and (min-height: 44rem)) or (max-height: 26rem) {
+		.has-metro .onboard {
+			display: none;
+		}
+	}
+	/* Un lien vers une station s'arrête sous le menu et sous l'afficheur */
+	@media (max-width: 72rem) {
+		.has-metro .station {
+			scroll-margin-top: 2.5rem;
+		}
 	}
 
 	/* ─── Le plan de la ligne (A2, sur ordinateur) ───
@@ -1256,36 +1460,11 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	/* Le cercle en pointillés est peint, pas tracé avec border: dashed : les navigateurs
 	   (Safari surtout) dessinent mal les pointillés sur un petit cercle. Huit tirets
 	   de la couleur de la ligne, des trous blancs, et un disque blanc au centre. */
-	.branch-line li.is-explored::before,
-	.skills-legend li.is-explored::before {
+	.branch-line li.is-explored::before {
 		border: none;
 		background:
 			radial-gradient(circle closest-side, #fff calc(100% - 3.5px), transparent calc(100% - 3px)),
 			repeating-conic-gradient(from 10deg, var(--c-ink, var(--ink-soft)) 0 30deg, #fff 30deg 45deg);
-	}
-	.skills-legend {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem 1.75rem;
-		margin: 0 0 2rem;
-		padding: 0;
-		list-style: none;
-		font-size: 0.9375rem;
-		color: var(--ink-soft);
-	}
-	.skills-legend li {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-	}
-	.skills-legend li::before {
-		content: '';
-		flex: none;
-		width: 1.1rem;
-		height: 1.1rem;
-		border-radius: 50%;
-		background: #fff;
-		border: 3px solid var(--stroke);
 	}
 
 	/* ─── A4 Contact : le terminus ─── */
@@ -1711,6 +1890,26 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			bottom: 50%;
 		}
 	}
+	/* Tablette : neuf arrêts côte à côte, donc des noms plus petits pour que
+	   « Vous êtes ici » garde sa place avant le demi-tour de la ligne */
+	@media (min-width: 44rem) and (max-width: 60rem) {
+		.hero-line {
+			--dot: 2.125rem;
+		}
+		.hero-line a {
+			padding-right: 0.4rem;
+		}
+		.hero-line .stop-name {
+			font-size: 0.875rem;
+		}
+		.hero-line .stop-period {
+			font-size: 0.75rem;
+		}
+		/* Le point jaune, moins gros, ne touche plus le nom de l'arrêt d'avant */
+		.here .stop {
+			transform: scale(1.05);
+		}
+	}
 	@media (max-width: 44rem) {
 		.hero {
 			min-height: auto;
@@ -1777,6 +1976,8 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	/* ─── Impression : tout le parcours est visible, sans attendre la rame ─── */
 	@media print {
 		.plan,
+		.onboard,
+		.current-job,
 		.metro,
 		.hero-bg,
 		.hero-line,
@@ -1952,6 +2153,28 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		const planLinks = [...world.querySelectorAll<HTMLAnchorElement>('.plan a')];
 		const interchanges = [...world.querySelectorAll<HTMLElement>('.interchange')];
 		const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+		const header = document.querySelector<HTMLElement>('.site-header');
+		const onboard = world.querySelector<HTMLElement>('.onboard');
+
+		// Le geste d'un pictogramme : à l'arrivée de la rame, puis au survol ou au toucher
+		const gesture = (picto: Element, replay = false) => {
+			picto.classList.remove('is-live');
+			void picto.getBoundingClientRect(); // relance l'animation
+			if (replay) (picto as SVGElement).style.setProperty('--wait', '0s');
+			picto.classList.add('is-live');
+		};
+		for (const picto of route.querySelectorAll('.picto')) {
+			// Pas de relance pendant que le geste est déjà en cours
+			let busy = false;
+			const replay = () => {
+				if (busy || !picto.closest('.station')!.classList.contains('is-seen')) return;
+				busy = true;
+				setTimeout(() => (busy = false), 1500);
+				gesture(picto, true);
+			};
+			picto.addEventListener('pointerenter', replay);
+			picto.addEventListener('click', replay);
+		}
 
 		const train = svg.querySelector<SVGGElement>('.train')!;
 		const lastDot = world.querySelector<HTMLElement>('.last-dot');
@@ -2008,6 +2231,11 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			const w = world.clientWidth;
 			const h = world.clientHeight;
 			svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+			if (header) {
+				// Sur téléphone, le menu accroché dépasse en haut de l'écran (top négatif)
+				const top = parseFloat(getComputedStyle(header).top) || 0;
+				onboard?.style.setProperty('--header-bottom', `${header.offsetHeight + top}px`);
+			}
 
 			const pts = stops.map(centre);
 			const railX = centre(firstDot)[0];
@@ -2064,6 +2292,32 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 			follow();
 		};
 
+		// L'afficheur de la rame (téléphone et tablette) : l'arrêt en cours,
+		// puis « Prochain arrêt » quand la station suivante approche
+		let shown = '';
+		const announce = (current: number, mark: number) => {
+			if (!onboard) return;
+			const on = current >= 0 && route.getBoundingClientRect().bottom > window.innerHeight * 0.35;
+			onboard.classList.toggle('is-on', on);
+			if (!on) return;
+			const next = stationEls[current + 1];
+			const near = next && centre(next.querySelector('.dot')!)[1] - mark < Math.min(130, window.innerHeight * 0.16);
+			const at = near ? next : stationEls[current];
+			const { name = '', period = '' } = at.dataset;
+			const text = near ? `${onboard.dataset.next} ${name}` : name;
+			if (text === shown) return;
+			shown = text;
+			const label = onboard.querySelector<HTMLElement>('.onboard-text')!;
+			label.textContent = text;
+			label.classList.remove('is-flipping');
+			void label.offsetWidth; // relance l'animation
+			label.classList.add('is-flipping');
+			// À l'approche, toute la largeur est pour le nom : les dates viennent à l'arrivée
+			onboard.querySelector('.onboard-period')!.textContent = near ? '' : period;
+			onboard.style.setProperty('--c-fill', at.style.getPropertyValue('--c-fill') || 'var(--now)');
+			onboard.querySelectorAll('.onboard-track i').forEach((tick, i) => tick.classList.toggle('is-past', i <= current));
+		};
+
 		// La pointe bleue suit le visiteur, un peu au-dessus du milieu de l'écran
 		const follow = () => {
 			origin = world.getBoundingClientRect();
@@ -2080,16 +2334,21 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 				station.classList.toggle('is-reached', reached);
 				dot.classList.toggle('is-reached', reached);
 				// Une fois atteinte, la station reste dévoilée (pas de clignotement en remontant)
-				if (reached) station.classList.add('is-seen');
+				if (reached && !station.classList.contains('is-seen')) {
+					station.classList.add('is-seen');
+					const picto = station.querySelector('.picto');
+					if (picto) gesture(picto);
+				}
 			}
 			// Le plan de la ligne : la station lue est la dernière dont le point a passé
 			// le repère de lecture (60 % de l'écran), même en mouvement réduit
+			const readMark = window.innerHeight * 0.6 - origin.top;
+			let current = -1;
+			stationEls.forEach((station, i) => {
+				if (centre(station.querySelector('.dot')!)[1] <= readMark) current = i;
+			});
+			announce(current, readMark);
 			if (planLinks.length) {
-				const mark = window.innerHeight * 0.6 - origin.top;
-				let current = -1;
-				stationEls.forEach((station, i) => {
-					if (centre(station.querySelector('.dot')!)[1] <= mark) current = i;
-				});
 				planLinks.forEach((link, i) => {
 					if (i === current) link.setAttribute('aria-current', 'location');
 					else link.removeAttribute('aria-current');

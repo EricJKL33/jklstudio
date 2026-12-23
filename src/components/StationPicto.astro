@@ -1,0 +1,292 @@
+---
+// Le pictogramme d'une station : un petit dessin au trait, comme sur un plan de métro.
+// Il est gris et complet dès le départ ; quand la rame atteint la station, le trait se
+// redessine à la couleur du domaine, puis l'objet fait UN geste bref (la voile penche,
+// l'aiguille monte…). Décoratif : le titre de la station dit déjà tout en toutes lettres.
+//
+// Dessiner un pictogramme : une grille de 96 × 96, des groupes (un geste chacun) et des tracés.
+//   tone  'a' = couleur du 1er domaine de la station, 'b' = couleur du 2e (station mixte), 'blanc' = sur un fond rempli
+//   fill  'solid' = rempli à la couleur du domaine, 'tint' = rempli de sa teinte claire
+//   move  le geste du groupe (voir les @keyframes plus bas), autour du point `origin`
+import type { LineColor } from '../data/content';
+
+interface Shape {
+	d: string;
+	tone?: 'a' | 'b' | 'blanc';
+	fill?: 'solid' | 'tint';
+}
+interface Group {
+	move?: string;
+	origin?: string;
+	shapes: Shape[];
+}
+interface Props {
+	id: string;
+	colors: LineColor[];
+}
+
+const circle = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0 1 1 ${-2 * r} 0Z`;
+const box = (x: number, y: number, w: number, h: number, r = 4) =>
+	`M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(w - 2 * r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(h - 2 * r)}a${r} ${r} 0 0 1 ${r} ${-r}Z`;
+
+const pictos: Record<string, Group[]> = {
+	// Deux croches (la musique) et deux curseurs de console (le son)
+	son: [
+		{
+			move: 'bob',
+			origin: '32px 74px',
+			shapes: [{ d: 'M26 72V28l26-8v44' }, { d: circle(18, 72, 8), fill: 'solid' }, { d: circle(44, 64, 8), fill: 'solid' }],
+		},
+		{ shapes: [{ d: 'M69 18v62', tone: 'b' }, { d: 'M86 18v62', tone: 'b' }] },
+		{ move: 'fader-up', shapes: [{ d: box(62, 56, 14, 9, 3), tone: 'b', fill: 'solid' }] },
+		{ move: 'fader-down', shapes: [{ d: box(79, 30, 14, 9, 3), tone: 'b', fill: 'solid' }] },
+	],
+	// Les Andes, et le soleil qui se lève derrière
+	'amerique-latine': [
+		{ move: 'sunrise', shapes: [{ d: circle(62, 24, 10), fill: 'solid' }] },
+		{ shapes: [{ d: 'M4 80 34 32l16 25 12-15 30 38Z', fill: 'tint' }, { d: 'M23 50l6 6 5-6 6 6 5-6' }] },
+	],
+	// Un casque de téléconseiller, et la réponse en train de s'écrire
+	bristol: [
+		{
+			shapes: [
+				{ d: 'M18 50v-4a30 30 0 0 1 60 0v4' },
+				{ d: box(11, 50, 14, 22), fill: 'solid' },
+				{ d: box(71, 50, 14, 22), fill: 'solid' },
+				{ d: 'M78 72v6l-8 8H56' },
+			],
+		},
+		{ move: 'dot-1', shapes: [{ d: circle(37, 56, 3), fill: 'solid' }] },
+		{ move: 'dot-2', shapes: [{ d: circle(48, 56, 3), fill: 'solid' }] },
+		{ move: 'dot-3', shapes: [{ d: circle(59, 56, 3), fill: 'solid' }] },
+	],
+	// Un dériveur l'été, l'éclair de l'électricité l'hiver
+	voile: [
+		{
+			move: 'sway',
+			origin: '40px 84px',
+			shapes: [
+				{ d: 'M38 10v58' },
+				{ d: 'M45 18v42h24Z', fill: 'solid' },
+				{ d: 'M31 26v34H12Z', fill: 'tint' },
+				{ d: 'M8 68h64l-9 16H18Z', fill: 'tint' },
+			],
+		},
+		{ move: 'flash', shapes: [{ d: 'M84 10 74 30h13L77 52', tone: 'b' }] },
+	],
+	// Les chevrons du code
+	'wild-code-school': [
+		{ move: 'open-left', shapes: [{ d: 'M30 26 8 48l22 22' }] },
+		{ shapes: [{ d: 'M56 18 40 78' }] },
+		{ move: 'open-right', shapes: [{ d: 'M66 26l22 22-22 22' }] },
+	],
+	// Une interface et sa base de données, reliées dans les deux sens
+	'dsin-gironde': [
+		{ shapes: [{ d: box(38, 10, 52, 42, 5), fill: 'tint' }, { d: 'M38 23h52' }, { d: 'M48 34h20' }, { d: 'M48 42h12' }] },
+		{
+			shapes: [
+				{ d: 'M6 60v20c0 4 7 7 16 7s16-3 16-7V60', fill: 'tint' },
+				{ d: 'M6 60c0-4 7-7 16-7s16 3 16 7-7 7-16 7-16-3-16-7Z', fill: 'solid' },
+			],
+		},
+		{ move: 'nudge-up', shapes: [{ d: 'M16 42V30l6-6' }, { d: 'M14 22h10v10' }] },
+		{ move: 'nudge-left', shapes: [{ d: 'M74 62v6l-8 8H48' }, { d: 'M54 69l-7 7 7 7' }] },
+	],
+	// Une page web, et le clic du visiteur
+	newp: [
+		{
+			shapes: [
+				{ d: box(6, 12, 80, 58, 6), fill: 'tint' },
+				{ d: 'M6 27h80' },
+				{ d: box(17, 38, 25, 20, 3), fill: 'solid' },
+				{ d: 'M53 40h21' },
+				{ d: 'M53 50h10' },
+			],
+		},
+		{ move: 'click', origin: '66px 56px', shapes: [{ d: 'M66 56v30l8-7 5 11 6-3-5-11h11Z', fill: 'solid' }] },
+	],
+	// Le cadran d'une installation surveillée
+	energia: [
+		{ shapes: [{ d: 'M17 74a38 38 0 1 1 62 0' }, { d: 'M23 48h5' }, { d: 'M48 23v5' }, { d: 'M73 48h-5' }, { d: 'M32 82h32' }] },
+		{ move: 'needle', origin: '48px 54px', shapes: [{ d: 'M48 54 64 36' }] },
+		{ shapes: [{ d: circle(48, 54, 5), fill: 'solid' }] },
+	],
+	// Une fiole de labo, et le contrôle validé
+	ademtech: [
+		{ shapes: [{ d: 'M30 60h36l9 17c2 5 0 9-5 9H26c-5 0-7-4-5-9Z', fill: 'tint' }, { d: 'M34 12h28' }, { d: 'M40 12v29L21 77c-2 5 0 9 5 9h44c5 0 7-4 5-9L56 41V12' }] },
+		{ move: 'bubble-1', shapes: [{ d: circle(42, 75, 3.5), fill: 'solid' }] },
+		{ move: 'bubble-2', shapes: [{ d: circle(55, 71, 2.5), fill: 'solid' }] },
+		{ move: 'pop', origin: '79px 30px', shapes: [{ d: circle(79, 30, 13), fill: 'solid' }] },
+		{ move: 'pop', origin: '79px 30px', shapes: [{ d: 'M73 30l4 4 8-8', tone: 'blanc' }] },
+	],
+};
+
+const { id, colors } = Astro.props;
+const groups = pictos[id];
+const ink = (c?: LineColor) => (c ? `var(--l-${c.domain}-ink)` : 'var(--line)');
+const paint = (c?: LineColor) => (c ? `var(--l-${c.domain}${c.shade ? `-${c.shade}` : ''})` : 'var(--line)');
+const tint = (c?: LineColor) => (c ? `var(--l-${c.domain}-tint)` : 'var(--tint)');
+const [a, b = a] = colors;
+let order = 0;
+---
+
+{
+	groups && (
+		<svg class="picto" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+			{/* Le dessin gris : la station pas encore atteinte */}
+			<g class="base">
+				{groups.map((g) => g.shapes.map((s) => <path d={s.d} />))}
+			</g>
+			{/* Le même, en couleur : il se trace à l'arrivée de la rame */}
+			<g class="ink">
+				{groups.map((g) => (
+					<g class={g.move && `move move--${g.move}`} style={g.origin && `transform-origin: ${g.origin}`}>
+						{g.shapes.map((s) => {
+							const c = s.tone === 'b' ? b : a;
+							return (
+								<path
+									d={s.d}
+									pathLength="1"
+									class={s.fill && `fill-${s.fill}`}
+									style={`--n: ${order++}; --ink: ${s.tone === 'blanc' ? '#fff' : ink(c)}; --paint: ${s.fill === 'tint' ? tint(c) : paint(c)}`}
+								/>
+							);
+						})}
+					</g>
+				))}
+			</g>
+		</svg>
+	)
+}
+
+<style>
+	.picto {
+		display: block;
+		overflow: visible;
+		fill: none;
+		stroke-width: 4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.base {
+		stroke: var(--planned);
+		/* Le gris ne sert que d'attente : effacé une fois la couleur posée */
+		opacity: 0;
+	}
+	.ink path {
+		stroke: var(--ink);
+		stroke-dasharray: 1 1;
+	}
+	.ink :is(.fill-solid, .fill-tint) {
+		fill: var(--paint);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		/* Station pas encore atteinte : le dessin gris, la couleur en réserve */
+		:global(.is-tracking .station:not(.is-seen)) .base {
+			opacity: 1;
+		}
+		:global(.is-tracking .station:not(.is-seen)) .ink path {
+			stroke-dashoffset: 1;
+			stroke-opacity: 0;
+			fill-opacity: 0;
+		}
+		/* La rame arrive : le trait se dessine, puis le remplissage vient */
+		:global(.is-tracking) .ink path {
+			transition:
+				stroke-dashoffset 0.6s cubic-bezier(0.65, 0, 0.35, 1) calc(0.2s + var(--n) * 0.03s),
+				stroke-opacity 0.01s linear calc(0.2s + var(--n) * 0.03s),
+				fill-opacity 0.35s var(--ease-out) calc(0.6s + var(--n) * 0.03s);
+		}
+		:global(.is-tracking) .base {
+			transition: opacity 0.3s linear 0.85s;
+		}
+
+		/* Le geste : une fois à l'arrivée, puis à la demande (survol ou toucher) */
+		.is-live .move {
+			animation: 1.1s var(--ease-out) var(--wait, 0.95s) backwards;
+		}
+		.is-live .move--bob { animation-name: bob; }
+		.is-live .move--fader-up { animation-name: fader-up; }
+		.is-live .move--fader-down { animation-name: fader-down; }
+		.is-live .move--sunrise { animation-name: sunrise; }
+		.is-live :is(.move--dot-1, .move--dot-2, .move--dot-3) { animation-name: typing; animation-duration: 0.45s; animation-iteration-count: 2; }
+		.is-live .move--dot-2 { animation-delay: calc(var(--wait, 0.95s) + 0.12s); }
+		.is-live .move--dot-3 { animation-delay: calc(var(--wait, 0.95s) + 0.24s); }
+		.is-live .move--sway { animation-name: sway; animation-duration: 1.8s; animation-timing-function: ease-in-out; }
+		.is-live .move--flash { animation-name: flash; animation-duration: 0.7s; animation-timing-function: linear; }
+		.is-live .move--open-left { animation-name: open-left; }
+		.is-live .move--open-right { animation-name: open-right; }
+		.is-live .move--nudge-up { animation-name: nudge-up; }
+		.is-live .move--nudge-left { animation-name: nudge-left; animation-delay: calc(var(--wait, 0.95s) + 0.2s); }
+		.is-live .move--click { animation-name: click; }
+		.is-live .move--needle { animation-name: needle; animation-duration: 1.4s; }
+		.is-live .move--bubble-1 { animation-name: bubble; animation-duration: 1.2s; }
+		.is-live .move--bubble-2 { animation-name: bubble; animation-duration: 1s; animation-delay: calc(var(--wait, 0.95s) + 0.2s); }
+		.is-live .move--pop { animation-name: pop; animation-duration: 0.6s; }
+	}
+
+	@keyframes bob {
+		30% { transform: rotate(-7deg); }
+		65% { transform: rotate(5deg); }
+	}
+	@keyframes fader-up {
+		45% { transform: translateY(-26px); }
+	}
+	@keyframes fader-down {
+		45% { transform: translateY(26px); }
+	}
+	@keyframes sunrise {
+		from { transform: translateY(26px); }
+	}
+	@keyframes typing {
+		50% { transform: translateY(-7px); }
+	}
+	@keyframes sway {
+		25% { transform: rotate(-8deg); }
+		60% { transform: rotate(6deg); }
+		85% { transform: rotate(-2deg); }
+	}
+	@keyframes flash {
+		0%, 40%, 80% { opacity: 1; }
+		20%, 60% { opacity: 0.15; }
+	}
+	@keyframes open-left {
+		40% { transform: translateX(-6px); }
+	}
+	@keyframes open-right {
+		40% { transform: translateX(6px); }
+	}
+	@keyframes nudge-up {
+		40% { transform: translate(4px, -5px); }
+	}
+	@keyframes nudge-left {
+		40% { transform: translateX(-6px); }
+	}
+	@keyframes click {
+		from { transform: translate(14px, 10px); }
+		55% { transform: none; }
+		70% { transform: scale(0.84); }
+	}
+	@keyframes needle {
+		from { transform: rotate(-95deg); }
+		60% { transform: rotate(10deg); }
+	}
+	@keyframes bubble {
+		60% { transform: translateY(-11px); opacity: 1; }
+		75% { transform: translateY(-13px); opacity: 0; }
+		76% { transform: none; opacity: 0; }
+	}
+	@keyframes pop {
+		45% { transform: scale(1.18); }
+	}
+
+	@media print {
+		.base { display: none; }
+		.ink path {
+			stroke-dashoffset: 0 !important;
+			stroke-opacity: 1 !important;
+			fill-opacity: 1 !important;
+		}
+	}
+</style>

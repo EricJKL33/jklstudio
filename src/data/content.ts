@@ -8,7 +8,6 @@ import type { Lang } from '../i18n/ui';
 import mystic from '../assets/projects/mystic.png';
 import wisp from '../assets/projects/wisp.jpeg';
 import umen from '../assets/projects/umen.png';
-import ecoccinelle from '../assets/projects/ecoccinelle.png';
 import rohi from '../assets/projects/rohi-psy.png';
 
 /** Un texte écrit dans les trois langues du site. */
@@ -28,21 +27,19 @@ export const profile = {
 		en: 'Technical all-rounder',
 		es: 'Factótum técnico',
 	} satisfies Localized,
-	// Les métiers qui défilent sur le panneau du haut, avant de s'arrêter sur le rôle
+	// Les métiers qui défilent sur le panneau du haut, avant de s'arrêter sur le rôle.
+	// Cinq, pas plus : au-delà, un lecteur pressé attend trop longtemps le rôle (2,6 s ici)
 	trades: [
 		{ fr: 'Musicien', en: 'Musician', es: 'Músico' },
-		{ fr: 'Technicien son', en: 'Sound technician', es: 'Técnico de sonido' },
-		{ fr: 'Volontaire', en: 'Volunteer', es: 'Voluntario' },
-		{ fr: 'Téléconseiller', en: 'Customer advisor', es: 'Teleoperador' },
 		{ fr: 'Moniteur de voile', en: 'Sailing instructor', es: 'Monitor de vela' },
 		{ fr: 'Électricien', en: 'Electrician', es: 'Electricista' },
 		{ fr: 'Développeur web', en: 'Web developer', es: 'Desarrollador web' },
 		{ fr: 'Technicien de maintenance', en: 'Maintenance technician', es: 'Técnico de mantenimiento' },
 	] satisfies Localized[],
 	tagline: {
-		fr: 'J’ai changé souvent de métier, et à chaque fois j’ai appris vite. Le fil rouge : la technique, et l’envie de comprendre comment ça marche.',
-		en: 'I have changed trades many times, and each time I learned fast. The common thread: technology, and wanting to understand how things work.',
-		es: 'He cambiado de oficio muchas veces, y cada vez aprendí rápido. El hilo conductor: la técnica y las ganas de entender cómo funcionan las cosas.',
+		fr: 'Technicien de maintenance en biotech\xa0: équipements de laboratoire, métrologie, qualification. Formé en électrotechnique, puis au développement web. Je parle français, anglais et espagnol.',
+		en: 'Biotech maintenance technician: lab equipment, metrology, qualification. Trained in electrical engineering, then in web development. I speak French, English and Spanish.',
+		es: 'Técnico de mantenimiento en biotecnología: equipos de laboratorio, metrología y cualificación. Formado en electrotecnia y, después, en desarrollo web. Hablo francés, inglés y español.',
 	} satisfies Localized,
 	availability: {
 		fr: 'Ouvert aux opportunités, en France et en Espagne',
@@ -53,21 +50,21 @@ export const profile = {
 		// Mise en forme légère, lue par HomePage : {domaine|texte} = couleur de la ligne du domaine,
 		// **texte** = gras, ==texte== = surligné jaune (une seule fois, sur la phrase clé)
 		fr: [
-			'{creation|Musicien et technicien son}, {vie|volontaire en Amérique latine}, {service|téléconseiller à Bristol}, {transmettre|moniteur de voile}, {technique|électricien}, {code|développeur web}, {technique|technicien de maintenance en biotech}\xa0: ==je m’adapte, j’apprends, et je repars.==',
-			'Ce qui revient toujours, c’est **la technique**\xa0: régler une console, câbler un tableau, diagnostiquer une panne, livrer un site. Chaque métier m’a laissé quelque chose\xa0: {creation|l’oreille du détail}, {service|le sens du service}, {transmettre|la sécurité}, {technique|le diagnostic}.',
-			'En 2023, je me suis formé au développement web à la Wild Code School, puis j’ai livré **de vrais sites clients** en agence. Aujourd’hui, j’ajoute une corde à mon arc\xa0: **travailler avec l’IA** pour apprendre et construire plus vite. Ce site en est un exemple.',
+			'Aujourd’hui, je suis {technique|technicien de maintenance en biotech}. Avant, j’ai été {technique|électricien} sur des chantiers, {code|développeur web}, puis {technique|technicien multitechnique}. ==Je m’adapte, j’apprends, et je construis.==',
+			'J’ai aussi {transmettre|formé des moniteurs de voile}, {service|répondu à des clients en anglais} et {creation|sonorisé des concerts}. Mon fil rouge\xa0: **la technique**, et l’envie de comprendre comment ça marche.',
+			'Je travaille **avec l’IA** pour apprendre et construire plus vite, et je vérifie ce qu’elle produit. Ce site est construit avec Claude Code, et **son code est public**.',
 			'Je parle **français, anglais et espagnol**, et je cherche à continuer **en France ou en Espagne**.',
 		],
 		en: [
-			'{creation|Musician and sound technician}, {vie|volunteer in Latin America}, {service|customer advisor in Bristol}, {transmettre|sailing instructor}, {technique|electrician}, {code|web developer}, {technique|biotech maintenance technician}: ==I adapt, I learn, and I move on.==',
-			'What always comes back is **the technical side**: setting up a mixing desk, wiring a switchboard, finding a fault, shipping a website. Each trade left me something: {creation|an ear for detail}, {service|a sense of service}, {transmettre|safety}, {technique|fault finding}.',
-			'In 2023 I trained as a web developer at Wild Code School, then shipped **real client websites** at an agency. Today I am adding a new string to my bow: **working with AI** to learn and build faster. This site is one example.',
+			'Today I am a {technique|maintenance technician in biotech}. Before that I was an {technique|electrician} on building sites, a {code|web developer}, then a {technique|multi-technical maintenance technician}. ==I adapt, I learn, and I build.==',
+			'I have also {transmettre|trained sailing instructors}, {service|helped customers in English} and {creation|run sound for concerts}. The common thread: **technical work**, and wanting to understand how things work.',
+			'I work **with AI** to learn and build faster, and I check what it produces. This site was built with Claude Code, and **its code is public**.',
 			'I speak **French, English and Spanish**, and I am looking to continue **in France or Spain**.',
 		],
 		es: [
-			'{creation|Músico y técnico de sonido}, {vie|voluntario en América Latina}, {service|teleoperador en Bristol}, {transmettre|monitor de vela}, {technique|electricista}, {code|desarrollador web}, {technique|técnico de mantenimiento en biotecnología}: ==me adapto, aprendo y sigo adelante.==',
-			'Lo que siempre vuelve es **la técnica**: ajustar una mesa de mezclas, cablear un cuadro, diagnosticar una avería, entregar una web. Cada oficio me dejó algo: {creation|el oído para el detalle}, {service|el sentido del servicio}, {transmettre|la seguridad}, {technique|el diagnóstico}.',
-			'En 2023 me formé en desarrollo web en la Wild Code School, y después entregué **webs reales para clientes** en una agencia. Hoy añado una nueva cuerda a mi arco: **trabajar con la IA** para aprender y construir más rápido. Esta web es un ejemplo.',
+			'Hoy soy {technique|técnico de mantenimiento en biotecnología}. Antes fui {technique|electricista} de obra, {code|desarrollador web} y {technique|técnico de mantenimiento multitécnico}. ==Me adapto, aprendo y construyo.==',
+			'También he {transmettre|formado a monitores de vela}, {service|atendido a clientes en inglés} y {creation|sonorizado conciertos}. Mi hilo conductor: **la técnica** y las ganas de entender cómo funcionan las cosas.',
+			'Trabajo **con la IA** para aprender y construir más rápido, y reviso lo que produce. Esta web está hecha con Claude Code y **su código es público**.',
 			'Hablo **francés, inglés y español**, y busco seguir mi camino **en Francia o en España**.',
 		],
 	} satisfies Record<Lang, string[]>,
@@ -123,23 +120,6 @@ const project = {
 			fr: 'Page d’accueil du site uMEn mutuelles',
 			en: 'uMEn mutuelles website home page',
 			es: 'Página de inicio de la web de uMEn mutuelles',
-		},
-	},
-	ecoccinelle: {
-		id: 'ecoccinelle',
-		title: { fr: 'Ecoccinelle', en: 'Ecoccinelle', es: 'Ecoccinelle' },
-		description: {
-			fr: 'Boutique en ligne d’un magasin.',
-			en: 'Online store for a shop.',
-			es: 'Tienda online de un comercio.',
-		},
-		tags: ['WordPress', 'Elementor', 'PHP', 'JavaScript'],
-		url: 'https://www.ecoccinelle.fr',
-		image: ecoccinelle,
-		imageAlt: {
-			fr: 'Page d’accueil de la boutique en ligne Ecoccinelle',
-			en: 'Ecoccinelle online store home page',
-			es: 'Página de inicio de la tienda online Ecoccinelle',
 		},
 	},
 	rohi: {
@@ -244,6 +224,8 @@ export interface Station {
 	projects: Project[];
 	/** Outils ou savoir-faire de cette étape. */
 	stack: (string | Localized)[];
+	/** Vrai pour le poste actuel : on y construit encore, on n'en « garde » rien pour l'instant. */
+	current?: boolean;
 	/** Vrai pour les étapes du métier de développeur. */
 	dev?: boolean;
 	/** La ou les lignes de couleur de la station. Deux couleurs = station mixte (point coupé en deux). */
@@ -282,7 +264,7 @@ export const stations: Station[] = [
 		description: {
 			fr: 'Après un bac pro en électrotechnique, formation de musicien professionnel et de technicien son : enregistrement en studio et sonorisation de concerts. Guitariste dans un groupe de jazz-funk, pianiste et compositeur.',
 			en: 'After a vocational diploma in electrical engineering, I trained as a professional musician and sound technician: studio recording and live concert sound. Guitarist in a jazz-funk band, pianist and composer.',
-			es: 'Tras un bachillerato profesional en electrotecnia, me formé como músico profesional y técnico de sonido: grabación en estudio y sonorización de conciertos. Guitarrista en un grupo de jazz-funk, pianista y compositor.',
+			es: 'Tras un título profesional francés en electrotecnia (bac pro), me formé como músico profesional y técnico de sonido: grabación en estudio y sonorización de conciertos. Guitarrista en un grupo de jazz-funk, pianista y compositor.',
 		},
 		takeaway: {
 			fr: 'L’oreille du détail et la patience du mixage : on règle, on écoute, on recommence.',
@@ -307,9 +289,9 @@ export const stations: Station[] = [
 			es: 'Viaje y voluntariado',
 		},
 		place: {
-			fr: 'Pérou et Colombie',
-			en: 'Peru and Colombia',
-			es: 'Perú y Colombia',
+			fr: 'Pérou, Bolivie, Colombie et Mexique',
+			en: 'Peru, Bolivia, Colombia and Mexico',
+			es: 'Perú, Bolivia, Colombia y México',
 		},
 		flags: ['peru', 'bolivia', 'colombia', 'mexico'],
 		description: {
@@ -390,7 +372,7 @@ export const stations: Station[] = [
 				text: {
 					fr: 'BPJEPS Voile en poche, j’ai enseigné la voile légère à tous les âges et formé des moniteurs comme formateur régional FFV.',
 					en: 'With a state sailing diploma (BPJEPS), I taught dinghy sailing to all ages and trained new instructors for the French Sailing Federation.',
-					es: 'Con el título BPJEPS de vela, enseñé vela ligera a todas las edades y formé a monitores para la Federación Francesa de Vela.',
+					es: 'Con el diploma oficial francés de monitor de vela (BPJEPS), enseñé vela ligera a todas las edades y formé a monitores para la Federación Francesa de Vela.',
 				},
 			},
 			{
@@ -425,7 +407,7 @@ export const stations: Station[] = [
 		description: {
 			fr: 'Titre professionnel RNCP de niveau 5 en full-stack JavaScript : trois projets, deux hackathons, des sprints Agile, des démos et une veille technologique régulière.',
 			en: 'State-certified level 5 diploma (RNCP) in full-stack JavaScript: three projects, two hackathons, Agile sprints, demos and regular tech watch.',
-			es: 'Título profesional oficial (RNCP, nivel 5) en JavaScript full-stack: tres proyectos, dos hackathons, sprints ágiles, demos y vigilancia tecnológica constante.',
+			es: 'Título profesional oficial francés (RNCP), nivel 5 del Marco Europeo de Cualificaciones, en JavaScript full-stack: tres proyectos, dos hackathons, sprints ágiles, demos y vigilancia tecnológica constante.',
 		},
 		projects: [project.mystic],
 		stack: ['JavaScript', 'React', 'Node.js', 'SQL', 'Agile / Scrum'],
@@ -467,13 +449,13 @@ export const stations: Station[] = [
 			en: 'Building and maintaining custom websites for the agency’s clients, from the client’s request to launch.',
 			es: 'Creación y mantenimiento de webs a medida para los clientes de la agencia, desde la petición del cliente hasta la puesta en línea.',
 		},
-		projects: [project.wisp, project.umen, project.ecoccinelle],
+		projects: [project.wisp, project.umen],
 		stack: ['WordPress', 'Elementor', 'PHP', 'JavaScript', 'jQuery'],
 	},
 	{
 		id: 'energia',
 		colors: [{ domain: 'technique', shade: 3 }],
-		short: { fr: 'Energia', en: 'Energia', es: 'Energia' },
+		hero: { fr: 'Energia', en: 'Energia', es: 'Energia' },
 		period: { fr: 'Janv. – juil. 2025', en: 'Jan – Jul 2025', es: 'Ene. – jul. 2025' },
 		title: {
 			fr: 'Technicien de maintenance multitechnique',
@@ -487,9 +469,9 @@ export const stations: Station[] = [
 			es: 'Verificación de instalaciones eléctricas y sistemas de seguridad, gestión técnica centralizada (GTC), mantenimiento preventivo y correctivo.',
 		},
 		takeaway: {
-			fr: 'Le lien entre le matériel et le logiciel : des systèmes pilotés par l’informatique, à faire tourner sans interruption.',
-			en: 'The link between hardware and software: computer-driven systems that must keep running.',
-			es: 'El vínculo entre hardware y software: sistemas controlados por ordenador que deben funcionar sin interrupción.',
+			fr: 'Le lien entre le matériel et le logiciel : des systèmes pilotés par l’informatique, à vérifier et à maintenir.',
+			en: 'Where hardware meets software: computer-controlled systems to check and maintain.',
+			es: 'El vínculo entre hardware y software: sistemas controlados por ordenador que hay que revisar y mantener.',
 		},
 		projects: [],
 		stack: [
@@ -499,6 +481,7 @@ export const stations: Station[] = [
 	},
 	{
 		id: 'ademtech',
+		current: true,
 		colors: [{ domain: 'technique', shade: 3 }],
 		hero: { fr: 'Ademtech', en: 'Ademtech', es: 'Ademtech' },
 		period: { fr: 'Depuis sept. 2026', en: 'Since Sep 2026', es: 'Desde sept. 2026' },
@@ -513,14 +496,14 @@ export const stations: Station[] = [
 			es: 'Ademtech, biotecnología, Pessac',
 		},
 		description: {
-			fr: 'Un poste créé de zéro dans une PME qui fabrique des kits de diagnostic\xa0: je monte la fonction maintenance. Parc matériel, cycle de vie des équipements (de l’achat à la qualification), maintenance préventive et curative, métrologie et infrastructures, avec une traçabilité prête pour l’audit.',
-			en: 'A brand-new role in a small company making diagnostic kits: I am building the maintenance function from scratch. Equipment inventory, full equipment life cycle (from purchase to qualification), preventive and corrective maintenance, metrology and facilities, all audit-ready.',
-			es: 'Un puesto creado desde cero en una pyme que fabrica kits de diagnóstico: estoy montando la función de mantenimiento. Parque de equipos, ciclo de vida completo (de la compra a la cualificación), mantenimiento preventivo y correctivo, metrología e instalaciones, todo trazable para auditorías.',
+			fr: 'Un poste créé à mon arrivée dans une PME qui fabrique des kits de diagnostic in vitro. Inventaire et cycle de vie des équipements, qualification QI / QO / QP, suivi des étalonnages, maintenance préventive et corrective, devis et prestataires, rédaction de procédures.',
+			en: 'A role created when I joined a small company making in vitro diagnostic (IVD) kits. Equipment inventory and life cycle, IQ / OQ / PQ qualification, calibration follow-up, preventive and corrective maintenance, quotes and contractors, equipment procedures.',
+			es: 'Un puesto creado con mi llegada a una pyme que fabrica kits de diagnóstico in vitro (IVD). Inventario y ciclo de vida de los equipos, cualificación IQ / OQ / PQ, seguimiento de calibraciones, mantenimiento preventivo y correctivo, presupuestos y proveedores, redacción de procedimientos.',
 		},
 		takeaway: {
-			fr: 'Partir d’une page blanche et tout structurer, dans un milieu où chaque geste doit être prouvé.',
-			en: 'Starting from a blank page and structuring everything, where every action must be documented.',
-			es: 'Partir de cero y estructurarlo todo, en un entorno donde cada intervención debe quedar documentada.',
+			fr: 'Une maintenance structurée et documentée, dans un milieu où chaque geste doit être prouvé.',
+			en: 'Structured, documented maintenance, in a field where every action must be recorded.',
+			es: 'Un mantenimiento estructurado y documentado, en un entorno donde cada intervención debe quedar registrada.',
 		},
 		projects: [],
 		stack: [
@@ -528,7 +511,7 @@ export const stations: Station[] = [
 			{ fr: 'Métrologie', en: 'Metrology', es: 'Metrología' },
 			{ fr: 'Qualification QI / QO / QP', en: 'IQ / OQ / PQ qualification', es: 'Cualificación IQ / OQ / PQ' },
 			{ fr: 'Qualité et traçabilité', en: 'Quality and traceability', es: 'Calidad y trazabilidad' },
-			{ fr: 'Prestataires', en: 'Contractors', es: 'Proveedores' },
+			{ fr: 'Suivi des prestataires', en: 'Managing contractors', es: 'Gestión de proveedores' },
 		],
 	},
 ];
@@ -559,18 +542,19 @@ export function readSkill(skill: Skill, lang: Lang): { label: string; explored: 
 
 export const skillGroups: SkillGroup[] = [
 	// L'ordre compte : d'abord ce qui fait la polyvalence (technique de terrain, IA),
-	// puis le web, pour ne pas réduire le profil au seul développement.
+	// puis les langues, que les employeurs en Espagne cherchent, et le web, pour ne pas réduire le profil au seul développement.
 	{
 		color: { domain: 'technique', shade: 2 },
-		title: { fr: 'Technique de terrain', en: 'Hands-on technical', es: 'Técnica de terreno' },
+		title: { fr: 'Technique de terrain', en: 'Hands-on technical', es: 'Técnica de campo' },
 		items: [
 			{ fr: 'Électricité', en: 'Electrics', es: 'Electricidad' },
 			{ fr: 'Câblage', en: 'Wiring', es: 'Cableado' },
 			{ fr: 'Diagnostic de pannes', en: 'Fault finding', es: 'Diagnóstico de averías' },
-			{ fr: 'GTC', en: 'BMS', es: 'GTC' },
+			{ fr: 'GTC', en: 'BMS', es: 'Gestión técnica (GTC)' },
 			{ fr: 'Métrologie', en: 'Metrology', es: 'Metrología' },
 			{ fr: 'Qualification d’équipements', en: 'Equipment qualification', es: 'Cualificación de equipos' },
 			{ fr: 'Qualité et traçabilité', en: 'Quality and traceability', es: 'Calidad y trazabilidad' },
+			{ fr: 'Rédaction de procédures', en: 'Writing procedures', es: 'Redacción de procedimientos' },
 			{ fr: 'Maintenance de postes', en: 'Workstation maintenance', es: 'Mantenimiento de equipos' },
 			{ fr: 'Son et enregistrement', en: 'Sound and recording', es: 'Sonido y grabación' },
 		],
@@ -586,6 +570,14 @@ export const skillGroups: SkillGroup[] = [
 		],
 	},
 	{
+		color: { domain: 'vie' },
+		title: { fr: 'Langues', en: 'Languages', es: 'Idiomas' },
+		items: [
+			{ fr: 'Français, langue maternelle', en: 'French, native', es: 'Francés, nativo' },
+			{ fr: 'Anglais, C1', en: 'English, C1', es: 'Inglés, C1' },
+			{ fr: 'Espagnol, C1', en: 'Spanish, C1', es: 'Español, C1' },
+		],
+	},	{
 		color: { domain: 'code', shade: 2 },
 		title: { fr: 'Front-end', en: 'Front-end', es: 'Front-end' },
 		items: [
@@ -629,13 +621,5 @@ export const skillGroups: SkillGroup[] = [
 			{ fr: 'Relation client', en: 'Customer relations', es: 'Relación con el cliente' },
 		],
 	},
-	{
-		color: { domain: 'vie' },
-		title: { fr: 'Langues', en: 'Languages', es: 'Idiomas' },
-		items: [
-			{ fr: 'Français, langue maternelle', en: 'French, native', es: 'Francés, nativo' },
-			{ fr: 'Anglais, C1', en: 'English, C1', es: 'Inglés, C1' },
-			{ fr: 'Espagnol, C1', en: 'Spanish, C1', es: 'Español, C1' },
-		],
-	},
+
 ];

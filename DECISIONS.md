@@ -2,6 +2,58 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+## 23 décembre 2026 (parler aux employeurs, fond qui bouge)
+
+Demande d'Eric : passer au concile ce qui plairait davantage à un employeur, et donner un rendu plus dynamique (« peut-être un background qui bouge un petit peu »).
+
+### Décisions
+
+- **L'accroche dit le métier, les savoir-faire cherchés et les langues** : équipements de laboratoire, métrologie, qualification, électrotechnique, web, trois langues. Le son et la voile restent dans le parcours. Même texte dans la description lue par Google.
+- **La présentation commence par aujourd'hui**, puis remonte aux métiers proches. Avant, elle alignait sept métiers en une phrase.
+- **Energia apparaît sur la ligne du haut** : c'est l'autre poste de maintenance, et il manquait.
+- **Cinq métiers sur le panneau à volets** au lieu de huit : le rôle s'affiche après 2,6 s au lieu de 3,7 s.
+- **Ademtech : des missions concrètes** (étalonnages, devis, procédures) au lieu de « créé de zéro », « page blanche » et « prête pour l'audit », qui parlaient de l'entreprise plus que du travail. La décision du 13 décembre tient : le détail qualité reste pour l'entretien.
+- **Les langues passent en troisième** dans les compétences ; « Rédaction de procédures » est ajoutée.
+- **Espagnol** : « título profesional francés (bac pro) » au lieu de « bachillerato profesional », qui désigne le lycée général en Espagne ; « técnica de campo », « gestión de proveedores ».
+- **Le motif tressé bouge** : il se pose pendant le trajet d'ouverture (4 s), puis il défile un peu moins vite que la page. En CSS seul, `scale` et `translate`. Rien en mouvement réduit. À retirer si le texte tremble sur un vrai iPhone ou un Mac (voir le 12 décembre).
+- **Tablette** : le menu passe sur deux rangées jusqu'à 66rem (il touchait les langues), et les noms de la ligne du haut sont plus petits.
+
+### Écartés par le concile
+
+- **Parcours du plus récent au plus ancien** : la rame remonterait le temps et « Prochain arrêt » annoncerait d'anciens métiers. Le lien « Voir mon poste actuel » fait déjà ce travail.
+- **Un bloc « Trois directions »** : un employeur cherche un métier, pas trois.
+- **Mettre l'IA en premier** : à revoir quand un deuxième projet construit avec l'IA sera en ligne.
+
+## 23 décembre 2026 (contenu revu par le concile, pictogrammes et afficheur)
+
+Demande d'Eric : passer le contenu au concile (cinq avis indépendants, relus à l'aveugle, puis un verdict), et rendre le site plus vivant.
+
+### Décisions
+
+- **Ecoccinelle est retiré** (demande d'Eric) : la boutique n'existe plus, et son adresse ouvre maintenant un blog sans rapport.
+- **« Je repars » devient « je construis »** (« I move on » devient « I build »). C'était la phrase surlignée en jaune, et elle annonçait un départ à un recruteur. L'espagnol (« sigo adelante ») n'avait pas ce défaut.
+- **L'accroche commence par le métier actuel**, plus par « J'ai changé souvent de métier ». Même changement dans la description lue par Google, qui oubliait la maintenance.
+- **Un lien « Voir mon poste actuel »** à côté de « Me contacter » : le parcours commence en 2010, le poste actuel était dix écrans plus bas sur téléphone.
+- **Ademtech : « Ce que j'y construis »** au lieu de « Ce que j'en garde », qui se lisait comme un poste déjà quitté.
+- **Amérique latine** : les quatre pays des drapeaux sont écrits à côté.
+- **En espagnol**, BPJEPS, RNCP et GTC sont expliqués en quelques mots.
+- **La légende des compétences est retirée** (demande d'Eric) : les ronds en pointillés suffisent, un recruteur posera la question. Les lecteurs d'écran entendent toujours « (abordé) ».
+- **Un pictogramme animé par station** : il se colore à l'arrivée de la rame, puis fait un geste bref. Pourquoi : un recruteur regarde les images avant de lire.
+- **Un afficheur de station sur téléphone et tablette**, comme dans une rame (idée notée le 14 décembre). Pourquoi : le plan de la ligne n'y a pas la place, et le menu ne dit pas à quelle station on est.
+
+### Écartés par le concile
+
+- **Un wagon de plus à chaque métier** : la rame deviendrait trop longue, et cela mettrait en scène les changements de métier.
+- **Miniatures des sites dans le haut de page** : l'écran du téléphone est plein, et le site classerait Eric développeur web.
+- **Vidéos des sites au survol** : pas de survol sur téléphone, fichiers lourds.
+- **Fondu au changement de langue** : la page se recharge et le trajet d'ouverture se rejoue.
+
+### Idées mises de côté (liste « plus tard »)
+
+- **Toucher une compétence pour voir où elle a servi** : l'idée la plus parlante, mais seulement 17 compétences sur 38 correspondent à une station. Eric doit d'abord donner les liens.
+- **Un extrait de sa musique à écouter dans la page**, au clic, au lieu d'envoyer vers SoundCloud.
+- **Faire lire le site 30 secondes à deux ou trois recruteurs**, puis leur demander ce que fait Eric.
+
 ## 22 décembre 2026 (de Netlify à Cloudflare)
 
 - **Le portfolio passe de Netlify à Cloudflare Workers** (demande d'Eric), dans le même compte que ses autres projets. Le site reste statique ; un petit programme (`worker/`) fait ce que Netlify faisait : formulaire, langue automatique, redirection de la racine.
@@ -14,7 +66,7 @@ Les choix faits sur le projet, avec leur raison, et les idées mises de côté p
 
 ## 14 décembre 2026 (compétences nuancées)
 
-- **Deux niveaux de compétences** (demande d'Eric : nuancer sans retirer). Station pleine = « Je sais faire » ; station en pointillés, comme une station en projet sur un plan = « Abordé : déjà manipulé, pas encore maîtrisé ». Une petite légende sous l'intro les explique, et les lecteurs d'écran entendent « (abordé) ».
+- **Deux niveaux de compétences** (demande d'Eric : nuancer sans retirer). Station pleine = « Je sais faire » ; station en pointillés, comme une station en projet sur un plan = « Abordé : déjà manipulé, pas encore maîtrisé ». Une petite légende sous l'intro les explique (retirée le 23 décembre), et les lecteurs d'écran entendent « (abordé) ».
 - **Abordés** : jQuery, PHP, Java, Grails, puis TypeScript (choix d'Eric). Le rendu en pointillés lui plaît. Ils passent en fin de rangée.
 - **Écartés** : retirer ces compétences, ou alléger la liste (38 → 22), car Eric préfère être honnête plutôt que réduire ; les pourcentages, toujours exclus.
 

@@ -9,7 +9,7 @@ related_targets: ["src/pages/en/index.astro","src/pages/es/index.astro","src/com
 
 Scope: the one-page home in three languages. Mode: Experience (the career is the work on show), read as a big CV by recruiters first, clients second.
 Audience/job: a recruiter (France or Spain) skims in under a minute; must grasp the profile, see shipped work tied to each job, and reach contact in one click.
-Proof: five shipped projects attached to the experience where they were built; real dates. Pre-code jobs (music, sound, sailing, England, Latin America) become dated stations once Eric supplies facts; never invent them.
+Proof: four shipped projects attached to the experience where they were built; real dates. Pre-code jobs (music, sound, sailing, England, Latin America) become dated stations once Eric supplies facts; never invent them.
 Constraints: Astro static, plain CSS, no React. Skills as a list, never percentages. Displayed name Eric Gicquel.
 
 ## Direction contract

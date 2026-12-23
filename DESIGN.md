@@ -203,7 +203,9 @@ The hero fills the first viewport (100svh minus the header): a two-column head (
 
 The presentation runs as two text columns (min 22rem). Interchanges lay out projects in an auto-fill grid (min 17rem). Skill families are one row each on wide screens: plaque, then a continuous track of stops. Below 60rem each family becomes a short vertical branch: the plaque, then its stops one under the other on a vertical track, so no stop is ever left without a track.
 
-Breakpoints: below 60rem the hero head stacks (portrait left, tagline and button right on tablet; no forced full-height hero) and skills turn vertical; below 52rem the header nav becomes one horizontally scrolling row under the brand; below 44rem the hero line turns vertical with 2rem stops, name and period on one line, and the whole line runs straight down; below 36rem the brand row scrolls away and only the nav row stays pinned.
+Breakpoints: below 60rem the hero head stacks (portrait left, tagline and button right on tablet; no forced full-height hero) and skills turn vertical; below 66rem the header nav becomes one horizontally scrolling row under the brand; below 44rem the hero line turns vertical with 2rem stops, name and period on one line, and the whole line runs straight down; below 36rem the brand row scrolls away and only the nav row stays pinned.
+
+The woven pattern behind the hero is the only moving ground. It sits in an oversized layer inside a clipped frame: it settles from 1.12 to 1 during the opening trip (4 s), then drifts 7rem over the first screen of scroll (CSS scroll timeline, `translate` only). Still with reduced motion or without support. No other section gets a moving background.
 
 ### Named Rules
 **The Lane Rule.** The left lane (gutter + dot + rail gap) belongs to the line. No content, image or band crosses it inside the line world.
@@ -249,6 +251,13 @@ One SVG path behind the content, computed from real stop and dot positions: stra
 
 ### Line Map (journey, desktop)
 A sticky panel in the right column of A2, from 72rem wide and 44rem tall (hidden below, and in print). Title: the A2 station code and "Plan de la ligne". Every station is a link: a 1.1rem stop (domain fill, 3px black ring; today in platform yellow), the short name (800, 0.9375rem) and the period (700, 0.8125rem, ink soft). A 0.5rem track joins the stops: line blue up to the station being read, planned grey after. The station being read (last dot above 60% of the viewport, also with reduced motion) gets `aria-current="location"` and becomes a line-blue plaque with white type. Without JavaScript the whole track is blue.
+
+### Station Pictograms (journey)
+One small line drawing per station (`StationPicto.astro`), on a 96 × 96 grid: 4-unit stroke, round caps and joins. Stroke in the domain ink, one or two areas filled with the domain colour or its tint; a split station uses both of its colours (notes in fuchsia, faders in amber). Placed beside the title on phones (3.75rem) and tablets (4.5rem), and in the free space right of the text from 60rem (7rem), level with the description so that a long title never crosses it.
+The drawing is complete in planned grey from the start. When the train reaches the station, the stroke redraws in colour (0.6s), the fills follow, then the object makes one gesture that belongs to it: the boat leans, the needle climbs, the sun rises, the faders cross. About 2 seconds in all, once. Hover or tap replays the gesture. Reduced motion, no JavaScript and print: the coloured drawing, still. Decorative (`aria-hidden`): the title says everything in words.
+
+### On-board Display (journey, phone and tablet)
+Where the line map has no room, a thin line-blue strip slides out from under the menu during A2 only, like the display inside a metro car: a dot in the station's colour, the station's short name, its dates, and one tick per station (white once passed). When the next station is close, it announces "Prochain arrêt : …" without the dates. The name flips like the split-flap board. Fixed height, never interactive, `aria-hidden`, hidden on a phone held sideways. Reduced motion: the text changes without flipping.
 
 ### The Train (progress head)
 A small metro car (52×30, plaque radius, black 3px stroke, white window, yellow headlight) rides the line. It runs the opening trip, then stays at the tip of the blue stroke as the reader scrolls, nose at the tip, catching up with a short exponential ease (about 120ms) and turning smoothly through the chamfers. It only shows once past "Vous êtes ici", so it never parks on the yellow stop. Its livery is the colour of the last station or skill family reached (body = first domain, stripe = second domain on split stations), fading over 0.6s. Scaled 0.8 under 60rem. Reduced motion: no train.
