@@ -1,5 +1,5 @@
 ---
-import { useTranslations, type Lang } from '../i18n/ui';
+import { legalUrl, useTranslations, type Lang } from '../i18n/ui';
 import { profile } from '../data/content';
 
 interface Props {
@@ -17,6 +17,7 @@ const year = new Date().getFullYear();
 		<li><a href={profile.links.github} rel="me">GitHub</a></li>
 		<li><a href={profile.links.linkedin} rel="me">LinkedIn</a></li>
 		<li><a href={profile.links.soundcloud} rel="me">SoundCloud</a></li>
+		<li><a href={legalUrl(lang)}>{t('legal.link')}</a></li>
 	</ul>
 </footer>
 

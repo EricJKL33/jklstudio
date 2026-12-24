@@ -5,7 +5,7 @@
 // l'adresse d'Eric n'apparaît jamais ici : rien de sensible n'est envoyé au navigateur.
 // Sans JavaScript, le formulaire s'envoie normalement et mène à la page « merci ».
 // Avec JavaScript, il s'envoie sans recharger la page et affiche la réponse ici.
-import { useTranslations, type Lang } from '../i18n/ui';
+import { legalUrl, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
 	lang: Lang;
@@ -53,7 +53,7 @@ const t = useTranslations(lang);
 
 	<div class="form-footer">
 		<button class="btn" type="submit">{t('form.send')}</button>
-		<p class="form-note">{t('form.privacy')}</p>
+		<p class="form-note">{t('form.privacy')} <a href={`${legalUrl(lang)}#donnees`}>{t('legal.formLink')}</a></p>
 	</div>
 	<p class="form-status" role="status" aria-live="polite"></p>
 </form>

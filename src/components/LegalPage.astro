@@ -1,0 +1,56 @@
+---
+// La page « Mentions légales et données personnelles » : ses textes sont dans src/data/content.ts.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { legal } from '../data/content';
+import { homeUrl, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={`${legal.title[lang]} · Eric Gicquel`} noindex>
+	<article class="legal">
+		<h1>{legal.title[lang]}</h1>
+		{
+			legal.sections.map((s) => (
+				<section id={s.id}>
+					<h2>{s.title[lang]}</h2>
+					{s.text[lang].map((p) => (
+						<p>{p}</p>
+					))}
+				</section>
+			))
+		}
+		<a class="btn" href={homeUrl(lang)}>{t('thanks.back')}</a>
+	</article>
+</BaseLayout>
+
+<style>
+	.legal {
+		max-width: var(--max);
+		margin-inline: auto;
+		padding: clamp(3rem, 8vw, 6rem) var(--gutter);
+	}
+	h1 {
+		margin: 0 0 clamp(2rem, 5vw, 3.5rem);
+		max-width: 18ch;
+		font-size: clamp(2rem, 5vw, 3.5rem);
+		font-weight: 800;
+	}
+	section {
+		margin-bottom: 2.5rem;
+	}
+	h2 {
+		margin: 0 0 0.75rem;
+		font-size: 1.5rem;
+		font-weight: 800;
+	}
+	p {
+		max-width: 65ch;
+		margin: 0 0 1rem;
+	}
+</style>
