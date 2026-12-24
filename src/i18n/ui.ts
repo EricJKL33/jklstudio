@@ -14,9 +14,9 @@ export const defaultLang: Lang = 'fr';
 
 export const ui = {
 	fr: {
-		'site.title': 'Eric Gicquel, factotum technique',
+		'site.title': 'Eric Gicquel, technicien de maintenance et factotum technique',
 		'site.description':
-			'Eric Gicquel, technicien de maintenance en biotech\xa0: équipements de laboratoire, métrologie, qualification. Formé en électrotechnique, puis au développement web. Français, anglais, espagnol.',
+			'Technicien de maintenance en biotech près de Bordeaux\xa0: équipements de laboratoire, métrologie, qualification. Aussi développeur web. Français, anglais, espagnol.',
 		'nav.label': 'Navigation principale',
 		'nav.about': 'Présentation',
 		'nav.journey': 'Parcours',
@@ -67,11 +67,13 @@ export const ui = {
 		'notfound.title': 'Cette station n’existe pas',
 		'notfound.text': 'La page demandée est introuvable. Elle a peut-être changé d’adresse.',
 		'footer.rights': 'Tous droits réservés.',
+		'legal.link': 'Mentions légales',
+		'legal.formLink': 'Vos données',
 	},
 	en: {
-		'site.title': 'Eric Gicquel, technical all-rounder',
+		'site.title': 'Eric Gicquel, maintenance technician and technical all-rounder',
 		'site.description':
-			'Eric Gicquel, biotech maintenance technician: lab equipment, metrology, qualification. Trained in electrical engineering, then in web development. French, English, Spanish.',
+			'Biotech maintenance technician near Bordeaux, France: lab equipment, metrology, qualification. Also a web developer. French, English and Spanish.',
 		'nav.label': 'Main navigation',
 		'nav.about': 'About',
 		'nav.journey': 'Journey',
@@ -122,11 +124,13 @@ export const ui = {
 		'notfound.title': 'This station does not exist',
 		'notfound.text': 'The page you are looking for cannot be found. It may have moved.',
 		'footer.rights': 'All rights reserved.',
+		'legal.link': 'Legal notice',
+		'legal.formLink': 'Your data',
 	},
 	es: {
-		'site.title': 'Eric Gicquel, factótum técnico',
+		'site.title': 'Eric Gicquel, técnico de mantenimiento y factótum técnico',
 		'site.description':
-			'Eric Gicquel, técnico de mantenimiento en biotecnología: equipos de laboratorio, metrología y cualificación. Formado en electrotecnia y, después, en desarrollo web. Francés, inglés, español.',
+			'Técnico de mantenimiento en biotecnología cerca de Burdeos: equipos de laboratorio, metrología, cualificación. También desarrollador web. Francés, inglés, español.',
 		'nav.label': 'Navegación principal',
 		'nav.about': 'Presentación',
 		'nav.journey': 'Recorrido',
@@ -177,6 +181,8 @@ export const ui = {
 		'notfound.title': 'Esta estación no existe',
 		'notfound.text': 'No se encuentra la página solicitada. Puede que haya cambiado de dirección.',
 		'footer.rights': 'Todos los derechos reservados.',
+		'legal.link': 'Aviso legal',
+		'legal.formLink': 'Sus datos',
 	},
 } as const;
 
@@ -200,9 +206,15 @@ export function thanksUrl(lang: Lang): string {
 	return `${homeUrl(lang)}${slug}/`;
 }
 
+/** Adresse de la page « Mentions légales et données personnelles ». */
+export function legalUrl(lang: Lang): string {
+	const slug = { fr: 'mentions-legales', en: 'legal', es: 'aviso-legal' }[lang];
+	return `${homeUrl(lang)}${slug}/`;
+}
+
 /** Codes de langue complets, pour l'attribut lang et Open Graph. */
 export const locales: Record<Lang, { bcp47: string; og: string }> = {
 	fr: { bcp47: 'fr-FR', og: 'fr_FR' },
-	en: { bcp47: 'en-US', og: 'en_US' },
+	en: { bcp47: 'en-GB', og: 'en_GB' },
 	es: { bcp47: 'es-ES', og: 'es_ES' },
 };

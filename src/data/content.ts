@@ -653,3 +653,73 @@ export const skillGroups: SkillGroup[] = [
 	},
 
 ];
+
+// ─── Mentions légales et données personnelles ───────────────────────────────
+
+/** `id: 'donnees'` : la partie ouverte par le lien placé sous le formulaire. */
+export const legal: { title: Localized; sections: { id: string; title: Localized; text: Record<Lang, string[]> }[] } = {
+	title: {
+		fr: 'Mentions légales et données personnelles',
+		en: 'Legal notice and personal data',
+		es: 'Aviso legal y datos personales',
+	},
+	sections: [
+		{
+			id: 'editeur',
+			title: { fr: 'Qui publie ce site', en: 'Who publishes this site', es: 'Quién publica esta web' },
+			text: {
+				fr: ['Eric Gicquel, à titre personnel et non professionnel. Pour me joindre, utilisez le formulaire de contact du site.'],
+				en: ['Eric Gicquel, as a private individual, not as a business. To reach me, use the contact form on this site.'],
+				es: ['Eric Gicquel, a título personal y no profesional. Para contactarme, utilice el formulario de la web.'],
+			},
+		},
+		{
+			id: 'hebergeur',
+			title: { fr: 'Qui l’héberge', en: 'Who hosts it', es: 'Quién la aloja' },
+			text: {
+				fr: ['Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, États-Unis. Téléphone\xa0: +1\xa0650\xa0319\xa08930. Site\xa0: cloudflare.com.'],
+				en: ['Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA. Phone: +1\xa0650\xa0319\xa08930. Website: cloudflare.com.'],
+				es: ['Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, Estados Unidos. Teléfono: +1\xa0650\xa0319\xa08930. Web: cloudflare.com.'],
+			},
+		},
+		{
+			id: 'donnees',
+			title: { fr: 'Le formulaire de contact', en: 'The contact form', es: 'El formulario de contacto' },
+			text: {
+				fr: [
+					'Votre nom, votre adresse e-mail et votre message me servent seulement à vous répondre. Les champs sont tous nécessaires\xa0: sans eux, je ne peux pas le faire. La base légale est mon intérêt légitime à répondre aux personnes qui m’écrivent.',
+					'Votre message passe par Cloudflare, puis arrive dans ma boîte mail. Je suis le seul à le lire, et je ne le transmets à personne. Je le garde le temps de notre échange, puis je le supprime.',
+					'Vous pouvez me demander de voir, de corriger ou de supprimer vos données, ou vous opposer à leur utilisation\xa0: écrivez-moi par le même formulaire. Si ma réponse ne vous convient pas, vous pouvez saisir la CNIL (cnil.fr).',
+				],
+				en: [
+					'I use your name, your email address and your message only to reply to you. Every field is needed: without them I cannot reply. The legal basis is my legitimate interest in answering people who write to me.',
+					'Your message goes through Cloudflare, then arrives in my mailbox. I am the only person who reads it, and I do not pass it on. I keep it for as long as our conversation lasts, then delete it.',
+					'You can ask me to show, correct or delete your data, or object to its use: write to me through the same form. If my answer does not satisfy you, you can complain to the French data protection authority, the CNIL (cnil.fr).',
+				],
+				es: [
+					'Utilizo su nombre, su correo electrónico y su mensaje solo para responderle. Todos los campos son necesarios: sin ellos no puedo hacerlo. La base legal es mi interés legítimo en responder a quienes me escriben.',
+					'Su mensaje pasa por Cloudflare y llega a mi buzón de correo. Solo lo leo yo y no se lo transmito a nadie. Lo guardo mientras dure nuestra conversación y después lo borro.',
+					'Puede pedirme ver, corregir o borrar sus datos, u oponerse a su uso: escríbame con el mismo formulario. Si mi respuesta no le convence, puede reclamar ante la autoridad francesa, la CNIL (cnil.fr).',
+				],
+			},
+		},
+		{
+			id: 'visite',
+			title: { fr: 'Pendant votre visite', en: 'During your visit', es: 'Durante su visita' },
+			text: {
+				fr: [
+					'Le site ne mesure pas votre visite et n’affiche pas de publicité. Son seul cookie, «\xa0langue\xa0», retient pendant un an la langue que vous choisissez.',
+					'Comme tout hébergeur, Cloudflare reçoit votre adresse IP pour vous envoyer les pages et protéger le site. C’est une société américaine\xa0: elle adhère au Data Privacy Framework, l’accord entre l’Union européenne et les États-Unis sur les données personnelles.',
+				],
+				en: [
+					'This site does not track your visit and shows no advertising. Its only cookie, “langue”, remembers the language you choose for one year.',
+					'Like any host, Cloudflare receives your IP address in order to send you the pages and protect the site. It is a US company, certified under the Data Privacy Framework, the agreement between the European Union and the United States on personal data.',
+				],
+				es: [
+					'Esta web no mide su visita ni muestra publicidad. Su única cookie, «langue», recuerda durante un año el idioma que elige.',
+					'Como cualquier proveedor de alojamiento, Cloudflare recibe su dirección IP para enviarle las páginas y proteger la web. Es una empresa estadounidense adherida al Data Privacy Framework, el acuerdo entre la Unión Europea y Estados Unidos sobre datos personales.',
+				],
+			},
+		},
+	],
+};

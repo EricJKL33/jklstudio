@@ -27,8 +27,8 @@ export default defineConfig({
 	// en indiquant pour chaque page sa version dans l'autre langue.
 	integrations: [
 		sitemap({
-			// Les pages « merci » et 404 n'ont rien à faire dans Google
-			filter: (page) => !/\/(merci|thanks|gracias|404)\/?$/.test(new URL(page).pathname),
+			// Les pages « merci », 404 et mentions légales n'ont rien à faire dans Google
+			filter: (page) => !/\/(merci|thanks|gracias|404|mentions-legales|legal|aviso-legal)\/?$/.test(new URL(page).pathname),
 			i18n: {
 				defaultLocale: 'fr',
 				// Les mêmes codes que les balises hreflang des pages

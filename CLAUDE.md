@@ -45,11 +45,13 @@ src/
     ProjectCard.astro     carte d'un projet livré (correspondance sur la ligne)
     ContactForm.astro     formulaire de contact (envoyé à worker/contact.ts, aucune clé)
     SimplePage.astro      page courte : « message envoyé », 404
+    LegalPage.astro       mentions légales et données personnelles (textes dans content.ts)
   pages/
     index.astro           version française (/)
     en/index.astro        version anglaise (/en/)
     es/index.astro        version espagnole (/es/)
     merci.astro, en/thanks.astro, es/gracias.astro   après l'envoi du formulaire sans JavaScript
+    mentions-legales.astro, en/legal.astro, es/aviso-legal.astro   mentions légales et données personnelles
     404.astro             page introuvable
   integrations/csp.mjs    écrit les en-têtes de sécurité et de cache (dist/_headers) à chaque build
   assets/                 logo, portrait, fond tressé, captures des projets (optimisés par Astro)

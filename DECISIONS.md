@@ -2,6 +2,28 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+## 24 décembre 2026 (audit : référencement, textes, vitesse, sécurité, données personnelles)
+
+Demande d'Eric : auditer les aspects essentiels des trois sites et passer à l'action.
+
+### Décisions
+
+- **Page « Mentions légales et données personnelles »** dans les trois langues, liée dans le pied de page et sous le formulaire. Il n'y en avait pas. Elle dit qui publie, qui héberge, ce que deviennent les messages, le cookie `langue` et les droits du visiteur. Aucune coordonnée d'Eric : la loi (LCEN, article 1-1) permet à un particulier de nommer seulement l'hébergeur. Si le site devient professionnel (clients, factures), il faudra la compléter. Hors de Google (`noindex`).
+- **Le métier dans le titre Google** : « technicien de maintenance et factotum technique ». Un recruteur cherche le métier, pas « factotum ». Sur la page, le panneau garde « Factotum technique », choix d'Eric. Descriptions raccourcies, avec « près de Bordeaux ».
+- **Données structurées complétées** (`ProfilePage`) : poste actuel, employeur, compétences des stations, vrai portrait. Tout vient des textes du site, rien n'est écrit à la main.
+- **Le rôle n'est plus lu en double** par Google et les IA : le volet qui défile est écrit par le CSS.
+
+### Vérifié, rien à changer
+
+- Google et les robots des IA (ChatGPT, Claude, Perplexity) reçoivent la page entière, sans JavaScript.
+- Vitesse : 94 à 100 sur 100 au test Lighthouse, format téléphone, 113 Ko en tout.
+- En-têtes de sécurité, formulaire, historique git : aucun secret ni donnée personnelle.
+
+### Écarté
+
+- **`llms.txt`** : selon une étude d'Ahrefs (mai 2026), 97 % de ces fichiers ne sont jamais lus. Le site est déjà lisible tel quel.
+- **Corriger les alertes `npm audit`** : elles touchent seulement les outils de construction, et la correction proposée ferait reculer Astro.
+
 ## 23 décembre 2026, soir (mission ERS Group)
 
 ### Décisions

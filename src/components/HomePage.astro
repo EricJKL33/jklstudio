@@ -111,9 +111,10 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		<div class="hero-head">
 			<h1 class="board">
 				<span class="board-role">
-					<!-- Le vrai texte pour les lecteurs d'écran ; le volet qui défile est décoratif -->
-					<span class="visually-hidden">{profile.role[lang]}</span>
-					<span class="flap" aria-hidden="true" data-words={JSON.stringify(trades)}>{profile.role[lang]}</span>
+					<!-- Le vrai texte, une seule fois ; le volet qui défile est décoratif et écrit par le CSS,
+					     pour que Google et les IA ne lisent pas le rôle en double -->
+					<span class="visually-hidden">{`${profile.role[lang]}, `}</span>
+					<span class="flap" aria-hidden="true" data-words={JSON.stringify(trades)} data-text={profile.role[lang]}></span>
 				</span>
 				{profile.name}
 			</h1>
@@ -643,6 +644,9 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	.flap {
 		display: inline-block;
 		min-height: 1.25em;
+	}
+	.flap::before {
+		content: attr(data-text);
 	}
 	.flap.is-flipping {
 		animation: flap 0.32s var(--ease-out);
@@ -2906,7 +2910,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		const words: string[] = JSON.parse(flap.dataset.words ?? '[]');
 		let index = 0;
 		const show = () => {
-			flap.textContent = words[index];
+			flap.dataset.text = words[index];
 			flap.classList.remove('is-flipping');
 			void flap.offsetWidth; // relance l'animation
 			flap.classList.add('is-flipping');
