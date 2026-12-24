@@ -2,6 +2,29 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+## 24 décembre 2026 (nouveau logo JKL)
+
+Demande d'Eric : revoir le logo du portfolio, comme celui de Karen.
+
+### Décisions
+
+- **Nouveau logo : J, K et L sur deux grands traits** (choix d'Eric sur carte, le 23 décembre : piste « Le mât », version « Le J détaché »). Le crochet du J et le pied du L font une coque, les bras du K deux voiles. Il remplace l'ancien logo encadré partout : en-tête, onglet, icône iPhone, image de partage.
+- **C'est un monogramme, pas un dessin de bateau** : à l'audit, aucune des cinq lectures (faites par l'IA, pas par des personnes) n'a vu le voilier sans explication. Il reste un clin d'œil, ni expliqué ni animé sur le site.
+- **Une retouche après l'audit** : plus d'air entre les deux grands traits, qui se touchaient presque en petit, et un pied du L plus dégagé, parce que le L se lisait en dernier.
+- **L'onglet a son propre dessin**, calé sur les pixels : à 16 px, le dessin normal devenait un bloc gris.
+- **Couleur encre**, pas bleu : le bleu est réservé à la ligne et au menu.
+- **Le logo reste petit à côté du nom** : « JKL » ne correspond pas aux initiales d'Eric Gicquel, le nom doit donc dominer. Même règle pour le CV PDF et LinkedIn.
+
+### Écartés
+
+- **Le clavier** (trois touches de piano) et **La tuile** (l'ancien logo simplifié), les deux autres pistes ; **La grand-voile** et **La voile pleine**, les deux autres versions du mât.
+- **Les bras du K détachés du grand trait**, pour mieux lire le L : quatre lectures sur cinq y voient un « < » qui flotte à la place du K.
+
+### Idées mises de côté (liste « plus tard »)
+
+- **Recherche de marque** sur « JKL » et « JKL Studio » (INPI, TMview) : pas faite. À faire avant d'en faire la marque de l'espace créatif.
+- **« JKL Studio » écrit une fois en pied de page**, dans les trois langues, pour expliquer les initiales.
+
 ## 23 décembre 2026, soir (mission ERS Group)
 
 ### Décisions

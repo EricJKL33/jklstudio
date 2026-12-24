@@ -273,6 +273,13 @@ Fallbacks show the section at once: reduced motion, arriving on `#contact`, a cl
 ### Interchange and Skill Plaques
 Line-blue plaques with white 800 type, joined to the rail by a 0.5rem branch connector that spans the rail gap. Skill plaques are 2.25rem tall and lead a continuous 0.5rem track of small stops (1.1rem white discs, 3px black ring), each skill name under its stop (beside it in the vertical small-screen form).
 
+### Logo
+A J, a K and an L sharing two upright strokes. The hook of the J and the foot of the L draw a hull, the arms of the K two sails: a private wink, never explained nor animated on the page. It reads as a monogram. One flat colour, ink (white on dark). Strokes 24 units thick on a 248-unit square, 14 units between the two uprights.
+- **Header:** 2.6rem wide, left of the name plaque, empty `alt` since the name follows. The name dominates: "JKL" does not match Eric's initials. Hidden under 22rem.
+- **Browser tab:** its own drawing (`public/favicon.svg`), thicker, on a 16-unit grid, so that every stroke is 2 full pixels and every gap 1 pixel at 16px. Use it under 32px.
+- **iPhone icon:** white mark, 66% of an opaque ink square.
+- **Never:** line blue, a frame, a metro sign, or the arms of the K detached from the upright.
+
 ### Name Board
 The h1: a line-blue band bleeding from the screen edge, the role in pale blue above the name in white 900 display type.
 
