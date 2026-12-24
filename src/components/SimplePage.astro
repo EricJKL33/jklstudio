@@ -60,9 +60,10 @@ const t = useTranslations(lang);
 		max-width: 52ch;
 		margin: 0 0 2rem;
 		font-size: 1.1875rem;
-		color: #e6ebf7;
+		color: var(--on-line);
 	}
-	.btn:focus-visible {
+	/* Sur le bleu, le contour de focus passe en jaune, liens ajoutés par la page (404) compris */
+	.simple :global(:focus-visible) {
 		outline-color: var(--now);
 	}
 </style>

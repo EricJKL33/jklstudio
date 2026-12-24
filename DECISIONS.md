@@ -2,6 +2,17 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+## 24 décembre 2026 (audit du design system)
+
+Demande d'Eric : contrôler les règles de design du site, puis corriger et ranger.
+
+### Décisions
+
+- **Au clavier, on voit toujours où l'on est.** Le contour était coupé sur FR / EN / ES, et se confondait avec le fond sur « Écouter mes compositions » et sur les liens de la page introuvable. Les outils automatiques ne le signalent pas : il faut appuyer sur Tab et regarder.
+- **Deux bleus pâles au lieu de trois** pour le texte posé sur le bleu, avec un nom chacun : `--on-line` et `--on-line-soft`. Les deux plus clairs étaient presque identiques.
+- **DESIGN.md remis d'accord avec le site** : graisses, arrondis, étiquettes, captures, langues. Le site en ligne fait foi, le guide avait pris du retard.
+- **« L'été » et « L'hiver » restent en majuscules** : la seule exception à la règle, maintenant écrite.
+
 ## 24 décembre 2026 (nouveau logo JKL)
 
 Demande d'Eric : revoir le logo du portfolio, comme celui de Karen.
