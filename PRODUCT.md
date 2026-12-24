@@ -38,7 +38,7 @@ Visitors come from LinkedIn, job applications and GitHub (EricJKL33). The site i
 
 ## Brand Commitments
 
-- Displayed name: **Eric Gicquel** (not the pseudonym). "JKL" / "JKL Studio" is his personal mark (domain jklstudio.cloud, portfolio on cv.jklstudio.cloud, GitHub EricJKL33); a JKL logo exists (to be supplied by Eric).
+- Displayed name: **Eric Gicquel** (not the pseudonym). "JKL" / "JKL Studio" is his personal mark (domain jklstudio.cloud, portfolio on cv.jklstudio.cloud, GitHub EricJKL33); the JKL logo was chosen by Eric on 23 December 2026 (see DESIGN.md).
 - Voice: warm, direct, confident without hype; first person.
 
 ## Evidence on Hand
@@ -46,7 +46,7 @@ Visitors come from LinkedIn, job applications and GitHub (EricJKL33). The site i
 - Four shipped projects with screenshots and live URLs, all checked online on 23 December 2026: Wisp Campus, uMEn mutuelles (built at Newp), RoHi Psychology, Mystic Trips (24 h hackathon).
 - Experience, told as ten stations: sound engineering and music (2010–2012), Peru and Colombia (2013–2014), Bristol (2015–2018), sailing instructor and electrician (2018–2023), Wild Code School (2023–2024), DSIN Gironde internship (2023–2024), Newp web agency (2024–2025), Energia (2025), ERS Group (temporary assignment, May 2025–August 2026: mobile maintenance technician, then on site at the Mérignac Soleil shopping centre), Ademtech biotech maintenance technician (since September 2026, current job).
 - Portrait photo: `src/assets/portrait.jpg` (from the old repo). Hero background: the woven pattern `Home.jpg` from the old repo.
-- JKL logo: `src/assets/jkl-logo.svg`, shown in the header.
+- JKL logo: `src/assets/jkl-logo.svg`, shown in the header; small-size version in `public/favicon.svg`.
 - Absent, never fabricate: testimonials, client logos, metrics, years of experience beyond the above.
 
 ## Product Principles
