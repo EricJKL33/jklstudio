@@ -24,6 +24,17 @@ Demande d'Eric : auditer les aspects essentiels des trois sites et passer à l'a
 - **`llms.txt`** : selon une étude d'Ahrefs (mai 2026), 97 % de ces fichiers ne sont jamais lus. Le site est déjà lisible tel quel.
 - **Corriger les alertes `npm audit`** : elles touchent seulement les outils de construction, et la correction proposée ferait reculer Astro.
 
+## 24 décembre 2026 (audit du design system)
+
+Demande d'Eric : contrôler les règles de design du site, puis corriger et ranger.
+
+### Décisions
+
+- **Au clavier, on voit toujours où l'on est.** Le contour était coupé sur FR / EN / ES, et se confondait avec le fond sur « Écouter mes compositions » et sur les liens de la page introuvable. Les outils automatiques ne le signalent pas : il faut appuyer sur Tab et regarder.
+- **Deux bleus pâles au lieu de trois** pour le texte posé sur le bleu, avec un nom chacun : `--on-line` et `--on-line-soft`. Les deux plus clairs étaient presque identiques.
+- **DESIGN.md remis d'accord avec le site** : graisses, arrondis, étiquettes, captures, langues. Le site en ligne fait foi, le guide avait pris du retard.
+- **« L'été » et « L'hiver » restent en majuscules** : la seule exception à la règle, maintenant écrite.
+
 ## 24 décembre 2026 (nouveau logo JKL)
 
 Demande d'Eric : revoir le logo du portfolio, comme celui de Karen.

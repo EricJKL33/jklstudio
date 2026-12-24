@@ -15,30 +15,32 @@ colors:
   ink: "#1c2333"
   ink-soft: "#4a5263"
   white: "#ffffff"
+  on-line: "#e6ebf7"
+  on-line-soft: "#d4dcf0"
 typography:
   display:
     fontFamily: "Overpass, Helvetica Neue, Arial, sans-serif"
     fontSize: "clamp(3.25rem, 9.2vw, 6rem)"
-    fontWeight: 900
+    fontWeight: 800
     lineHeight: 0.95
     letterSpacing: "-0.035em"
   headline:
     fontFamily: "Overpass, Helvetica Neue, Arial, sans-serif"
     fontSize: "clamp(2rem, 4.5vw, 3.25rem)"
-    fontWeight: 800
+    fontWeight: 700
     lineHeight: 1.1
     letterSpacing: "-0.015em"
   title:
     fontFamily: "Overpass, Helvetica Neue, Arial, sans-serif"
     fontSize: "clamp(1.5rem, 3vw, 2.125rem)"
-    fontWeight: 800
+    fontWeight: 700
     lineHeight: 1.1
     letterSpacing: "-0.015em"
   lead:
     fontFamily: "Overpass, Helvetica Neue, Arial, sans-serif"
     fontSize: "clamp(1.375rem, 2.6vw, 1.875rem)"
-    fontWeight: 700
-    lineHeight: 1.35
+    fontWeight: 600
+    lineHeight: 1.4
     letterSpacing: "-0.01em"
   body:
     fontFamily: "Overpass, Helvetica Neue, Arial, sans-serif"
@@ -48,12 +50,12 @@ typography:
   label:
     fontFamily: "Overpass, Helvetica Neue, Arial, sans-serif"
     fontSize: "0.9375rem"
-    fontWeight: 800
+    fontWeight: 700
     lineHeight: 1.3
     letterSpacing: "0.02em"
     fontFeature: "\"tnum\" 1"
 rounded:
-  plaque: "0.375rem"
+  plaque: "0.75rem"
   code: "0.25em"
   pill: "999px"
   stop: "50%"
@@ -82,7 +84,7 @@ components:
     backgroundColor: "{colors.line-blue}"
     textColor: "{colors.white}"
     rounded: "{rounded.code}"
-    padding: "0.15em 0.4em 0.05em"
+    padding: "0.28em 0.4em 0"
   name-board:
     backgroundColor: "{colors.line-blue}"
     textColor: "{colors.white}"
@@ -101,12 +103,12 @@ components:
     rounded: "{rounded.stop}"
     size: "{spacing.dot}"
   stack-chip:
-    backgroundColor: "{colors.white}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.tint}"
+    textColor: "{colors.line-blue-deep}"
     rounded: "{rounded.pill}"
     padding: "0.2rem 0.65rem 0.08rem"
   takeaway-note:
-    backgroundColor: "{colors.map-paper-deep}"
+    backgroundColor: "{colors.tint}"
     textColor: "{colors.ink}"
     rounded: "{rounded.plaque}"
     padding: "0.75rem 1rem 0.6rem"
@@ -141,7 +143,7 @@ A map palette: pale paper, near-black ink, and three signal colours that each me
 
 ### Primary
 - **Line Blue** (#1b3f94): the line itself, the name board, station codes, interchange and skill plaques, branch connectors, the terminus band, period labels, focus rings and link hover underlines. It is the colour of the route and of navigation.
-- **Line Blue Deep** (#12306f): reserved darker step of the line blue; defined but not yet used on the shipped page.
+- **Line Blue Deep** (#12306f): the darker step of the line blue: footer ground, text of the current language, chip text when a station has no domain.
 
 ### Secondary
 - **Signal Red** (#c4402f, desaturated in the « quieter » pass): filled action buttons ("Me contacter", "M'écrire sur LinkedIn"). Nothing else.
@@ -162,12 +164,14 @@ Like the lines of a real metro map, each domain of Eric's career has its own col
 
 ### Neutral
 - **Map Paper** (#f2f4f1): page ground and the sticky header.
-- **Map Paper Deep** (#e6eaf2): quiet zones: takeaway notes, image placeholders, language-switch hover.
+- **Map Paper Deep** (#e6eaf2): quiet zones: image placeholders, scrollbar track.
+- **Tint** (#e8eefa): ground of chips, tags and takeaway notes when no domain colour applies.
+- **On Line** (#e6ebf7, `--on-line`) and **On Line Soft** (#d4dcf0, `--on-line-soft`): running and secondary text on line blue or line blue deep. No other pale blue for text.
 - **Planned Grey** (#c4cbc5): the stretch of line not yet travelled, and unreached branch connectors.
 - **Ink** (#1c2333): text, a very dark night blue, softer than black.
 - **Stroke** (#141414): the black ring of every station, skill stop and the yellow dots.
 - **Ink Soft** (#4a5263): secondary text: places, periods under hero stops, section intros, project descriptions.
-- **White** (#ffffff): station dot fills, chip fills, and all type on blue or red.
+- **White** (#ffffff): station dot fills, form fields, and strong type on blue or red.
 
 ### Named Rules
 **The One Job Rule.** Blue is the main line and navigation, red is action, yellow is "now", and each domain colour marks only its own domain. A colour never borrows another's job: no red headings, no yellow highlights, no blue buttons, no domain colour used as decoration.
@@ -178,22 +182,22 @@ Like the lines of a real metro map, each domain of Eric's career has its own col
 
 **Display Font:** Overpass (variable 100-900, self-hosted woff2, with Helvetica Neue, Arial)
 **Body Font:** Overpass
-**Label Font:** Overpass, weight 800, tabular numerals
+**Label Font:** Overpass, weight 700, tabular numerals
 
 **Character:** One signage family, after the Highway Gothic lineage: heavy and tight on boards, open and plain for reading. Hierarchy comes from weight and size, never from a second face.
 
 ### Hierarchy
-- **Display** (900, clamp 3.25-6rem, 0.95, -0.035em): the name on the name board only. The role sits above it inside the same h1 at 700, clamp 1.0625-1.4375rem, in a pale blue tint.
-- **Headline** (800, clamp 2-3.25rem, 1.1): section titles, always preceded by their station code. The terminus title runs larger (clamp 2.25-4.25rem, max 18ch).
-- **Title** (800, clamp 1.5-2.125rem, 1.1): station names in the journey. Project names drop to 800 at 1.25rem.
-- **Lead** (700, clamp 1.375-1.875rem, 1.35, max 34ch): the first paragraph of the presentation, spanning both columns.
+- **Display** (800, clamp 3.25-6rem, 0.95, -0.035em): the name on the name board only. The role sits above it inside the same h1 at 700, clamp 1.0625-1.4375rem, in On Line.
+- **Headline** (700, clamp 2-3.25rem, 1.1): section titles, always preceded by their station code. The terminus title runs larger (clamp 2.25-4.25rem, max 18ch).
+- **Title** (700, clamp 1.5-2.125rem, 1.1): station names in the journey. Project names are 700 at 1.25rem.
+- **Lead** (600, clamp 1.375-1.875rem, 1.4, max 34ch): the first paragraph of the presentation, spanning both columns.
 - **Body** (400, 1.0625rem, 1.6): reading text, 60-65ch max. Intros at 1.1875rem in ink soft; tagline at clamp 1.1875-1.375rem.
-- **Label** (800, 0.9375rem, +0.02em, tabular numerals): station periods in line blue, hero stop names (1.0625rem), plaques (1rem). Chips, tags and dates use the same 0.9375rem; only the hero dates stay at 0.875rem from 44rem up (0.75rem on tablets), where nine stops share one row.
+- **Label** (700, 0.9375rem, +0.02em, tabular numerals): station periods in line blue, hero stop names (1.0625rem), plaques (1rem). Chips, tags and dates use the same 0.9375rem; only the hero dates stay at 0.875rem from 44rem up (0.75rem on tablets), where nine stops share one row.
 
 ### Named Rules
-**The Signage Weight Rule.** Wayfinding text (boards, plaques, codes, stop names, buttons) is 800 or 900; reading text is 400. Nothing in between except the lead and the role line at 700.
+**The Signage Weight Rule.** Wayfinding text (plaques, codes, stop names, titles, buttons) is 700; the name board alone is 800; reading text is 400. Between the two, 600 is for the menu, the language switch, chips, places and the lead.
 
-**The Sentence-Case Rule.** No uppercase tracking, no small-caps labels. Signs read in sentence case, like the line's station names.
+**The Sentence-Case Rule.** No uppercase tracking, no small-caps labels. Signs read in sentence case, like the line's station names. One exception, on purpose: the two season labels of the sailing and electrics station ("L'ÉTÉ", "L'HIVER").
 
 ## Layout
 
@@ -221,38 +225,45 @@ Flat, with one exception: a single soft shadow (`--shadow`) under photos (portra
 
 ## Shapes
 
-Three shape families: the round stop (station dots and skill stops are circles; section-title stations are vertical capsules 1.5 dots tall), the pill (buttons, chips, tags, language switch, 999px), and the plaque (blue labels and quiet notes with a small 0.375rem corner; station codes at 0.25em). The name board is square on the bleed side and barely rounded (0.08em) on its free end. Lines are round-capped and round-joined; every change of direction in the line is a 45-degree chamfer, never a curve or a right angle.
+Three shape families: the round stop (station dots and skill stops are circles; section-title stations are vertical capsules 1.5 dots tall), the pill (buttons, chips, tags, language switch, 999px), and the plaque (blue labels and quiet notes with a 0.75rem corner; station codes at 0.25em). The name board is square on the bleed side and barely rounded (0.08em) on its free end. Lines are round-capped and round-joined; every change of direction in the line is a 45-degree chamfer, never a curve or a right angle.
 
-Strokes have a fixed scale: line 1.125rem, branch 0.5rem, station ring 4px, skill-stop ring 3px, header hairline 1px, chip outline 2px, tag outline 1.5px.
+Strokes have a fixed scale: line 1.125rem, branch 0.5rem, station ring 4px, skill-stop ring 3px, header hairline 1px, button border 2px, language switch 2px, takeaway outline 1.5px. Chips and tags have no outline.
 
 ## Components
 
 ### Buttons
 Round signal pills, confident and loud.
-- **Shape:** full pill (999px), 3px border matching the fill.
-- **Primary:** signal red fill, white 800 type at 1.0625rem, padding 0.85em 1.4em 0.75em, a trailing arrow icon at 1.1em.
-- **Hover / Active:** fill and border deepen to signal red deep over 0.2s ease-out; active nudges down 1px. Focus is the global 3px line-blue outline, offset 3px.
+- **Shape:** full pill (999px), 2px border matching the fill.
+- **Primary:** signal red fill, white 700 type at 1.0625rem, padding 0.85em 1.4em 0.75em, a trailing arrow icon at 1.1em.
+- **Hover / Active:** fill and border deepen to signal red deep over 0.2s ease-out; active nudges down 1px. Focus: see Keyboard Focus.
 - **Ghost:** transparent with a currentColor border, used on the blue terminus band next to the red button; hover adds a 12% white wash.
 
+### Keyboard Focus
+A 3px outline, offset 3px, that must always sit on a ground it contrasts with.
+- **On paper:** line blue (the global rule).
+- **On line blue** (terminus band, short pages, footer): platform yellow, for every link, field and button.
+- **On a coloured plaque that is a link:** the outline goes around the whole plaque, on the paper, never around the text inside it.
+- **Between blue neighbours** (language switch): a 3px paper ring separates the outline from them.
+- Never put `overflow: hidden` on a parent of a link or button: it cuts the outline. Automatic checkers do not see it, so press Tab and look.
+
 ### Chips
-- **Stack chips** (journey): white fill, 2px ink outline, pill, 700 at 0.9375rem.
-- **Project tags:** transparent, 1.5px ink outline, pill, 700 at 0.9375rem.
+- **Stack chips** (journey) and **project tags:** the tint of the station's domain as fill, its ink as text, no outline, pill, 600 at 0.9375rem.
 - Chips are labels, never interactive.
 
 ### Cards / Containers
-There are no cards. A project ("interchange") is an unframed column: a 16:10 screenshot in a 3px ink frame with the plaque radius, name, description in ink soft, tags, and a "Voir le site" link in signal red deep with an outbound arrow. Hover scales the screenshot 1.03 over 0.6s inside its frame. The takeaway note is the only filled container: map paper deep, plaque radius, no border.
+There are no cards. A project ("interchange") is an unframed column: a 16:10 screenshot with the plaque radius and the soft photo shadow, no frame, name, description in ink soft, tags, and a "Voir le site" link in signal red deep with an outbound arrow. Hover scales the screenshot 1.03 over 0.6s inside its box. The takeaway note is the only filled container: domain tint, plaque radius, 1.5px outline mixed from the domain colour and its ink.
 
 ### Navigation
-- **Header:** sticky on map paper with a 1px hairline bottom rule. The entry of the section being read is underlined in line blue (aria-current). Brand as a small line-blue plaque; four nav entries each led by its station code (A1-A4) in 700 ink, hover underline 3px line blue.
-- **Language switch:** a pill segmented control with a 2px ink outline; the current language is line-blue-filled with white text; hover is map paper deep.
+- **Header:** sticky on map paper with a 1px hairline bottom rule. The entry of the section being read is underlined in line blue (aria-current). Brand as a small line-blue plaque; four nav entries each led by its station code (A1-A4) in 600 ink, hover underline 3px line blue.
+- **Language switch:** a line-blue pill with a 2px hairline outline. Each language carries its flag under a line-blue veil (0.9, 0.76 on hover) with white letters; the current one shows its flag in full colour with line-blue-deep letters.
 - **Mobile:** on phones (under 36rem) the nav is one row under the brand, without the station codes, so all four entries fit on screen. Tap targets are 44px high.
-- **Footer:** line-blue-deep ground, pale blue text (#d4dcf0), white bold links. Always at the bottom of the screen, even on short pages.
+- **Footer:** line-blue-deep ground, On Line Soft text, white bold links. Always at the bottom of the screen, even on short pages.
 
 ### The Line (signature)
 One SVG path behind the content, computed from real stop and dot positions: straight runs and 45-degree chamfers, 1.125rem stroke, round caps. Drawn twice: planned grey underneath, line blue on top, advancing with scroll to 60% of the viewport. Stations keep their black ring whether reached or not; unreached branch connectors (interchanges and skill plaques) are planned grey. Reduced motion: fully drawn, no tracking. No JavaScript: CSS pseudo-element rails draw straight blue segments. Hero stops enter with a 0.4rem rise, staggered 0.1s, ease-out cubic-bezier(0.16, 1, 0.3, 1).
 
 ### Line Map (journey, desktop)
-A sticky panel in the right column of A2, from 72rem wide and 44rem tall (hidden below, and in print). Title: the A2 station code and "Plan de la ligne". Every station is a link: a 1.1rem stop (domain fill, 3px black ring; today in platform yellow), the short name (800, 0.9375rem) and the period (700, 0.9375rem, line height 1.3 so that the panel fits a 44rem tall window, ink soft). A 0.5rem track joins the stops: line blue up to the station being read, planned grey after. The station being read (last dot above 60% of the viewport, also with reduced motion) gets `aria-current="location"` and becomes a line-blue plaque with white type. Without JavaScript the whole track is blue.
+A sticky panel in the right column of A2, from 72rem wide and 44rem tall (hidden below, and in print). Title: the A2 station code and "Plan de la ligne". Every station is a link: a 1.1rem stop (domain fill, 3px black ring; today in platform yellow), the short name (700, 0.9375rem) and the period (700, 0.9375rem, line height 1.3 so that the panel fits a 44rem tall window, ink soft). A 0.5rem track joins the stops: line blue up to the station being read, planned grey after. The station being read (last dot above 60% of the viewport, also with reduced motion) gets `aria-current="location"` and becomes a line-blue plaque with white type. Without JavaScript the whole track is blue.
 
 ### Station Pictograms (journey)
 One small line drawing per station (`StationPicto.astro`), on a 96 × 96 grid: 4-unit stroke, round caps and joins. Stroke in the domain ink, one or two areas filled with the domain colour or its tint; a split station uses both of its colours (notes in fuchsia, faders in amber). Placed beside the title on phones (3.75rem) and tablets (4.5rem), and in the free space right of the text from 60rem (7rem), level with the description so that a long title never crosses it.
@@ -271,7 +282,7 @@ When the train enters the station (once per page load; reloading replays it): th
 Fallbacks show the section at once: reduced motion, arriving on `#contact`, a click on any `#contact` link (menu, "Me contacter"), keyboard focus entering the section, and a safety net when the section is already 70% up the viewport. Rings and train never take pointer events. Reduced motion: rings appear in place and fade, nothing moves.
 
 ### Interchange and Skill Plaques
-Line-blue plaques with white 800 type, joined to the rail by a 0.5rem branch connector that spans the rail gap. Skill plaques are 2.25rem tall and lead a continuous 0.5rem track of small stops (1.1rem white discs, 3px black ring), each skill name under its stop (beside it in the vertical small-screen form).
+Plaques in the domain ink (line blue by default) with white 700 type, joined to the rail by a 0.5rem branch connector that spans the rail gap. Skill plaques are 2.25rem tall and lead a continuous 0.5rem track of small stops (1.1rem white discs, 3px black ring), each skill name under its stop (beside it in the vertical small-screen form).
 
 ### Logo
 A J, a K and an L sharing two upright strokes. The hook of the J and the foot of the L draw a hull, the arms of the K two sails: a private wink, never explained nor animated on the page. It reads as a monogram. One flat colour, ink (white on dark). Strokes 24 units thick on a 248-unit square, 14 units between the two uprights.
@@ -281,13 +292,13 @@ A J, a K and an L sharing two upright strokes. The hook of the J and the foot of
 - **Never:** line blue, a frame, a metro sign, or the arms of the K detached from the upright.
 
 ### Name Board
-The h1: a line-blue band bleeding from the screen edge, the role in pale blue above the name in white 900 display type.
+The h1: a line-blue band bleeding from the screen edge, the role in pale blue above the name in white 800 display type.
 
 ### Terminus Band
 Full-bleed line-blue band closing the page, where the line ends. White station code (inverted), large headline, pale text, red primary and white ghost buttons.
 
 ### Contact Form
-Sits on the terminus band, to the right of the headline (stacked below it under 60rem). No card: white fields directly on line blue, with a 3px line-blue-deep border and the plaque radius, labels in white 700 above each field. Focus on fields and buttons is a 3px platform-yellow outline (the usual line-blue outline would vanish on blue). The submit is the red primary pill; LinkedIn and GitHub become white ghost pills beside the headline. Status messages: platform-yellow plaque with ink text for success, white plaque with signal-red-deep text for errors, announced through `role="status"`. The page scrolls just enough to show the answer: on phones it lands below the button, often under the edge of the screen.
+Sits on the terminus band, to the right of the headline (stacked below it under 60rem). No card: white fields directly on line blue, with the plaque radius and a 2px transparent border that turns ink on focus, labels in white 700 above each field. The submit is the red primary pill; LinkedIn and GitHub become white ghost pills beside the headline. Status messages: platform-yellow plaque with ink text for success, white plaque with signal-red-deep text for errors, announced through `role="status"`. The page scrolls just enough to show the answer: on phones it lands below the button, often under the edge of the screen.
 
 ### Short Pages
 "Message sent" and 404 reuse the terminus band full height: a yellow "now" station dot, a large white headline, pale text, a red pill back to the home page.

@@ -634,7 +634,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 	.board-role {
 		display: block;
 		margin-bottom: 0.75rem;
-		color: #dfe6f6;
+		color: var(--on-line);
 		font-size: clamp(1.0625rem, 1.9vw, 1.4375rem);
 		font-weight: 700;
 		line-height: 1.25;
@@ -1097,7 +1097,15 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		content: '';
 		position: absolute;
 		inset: 0;
-		border-radius: inherit;
+		border-radius: var(--radius);
+	}
+	/* Au clavier, le contour entoure la plaque, sur le papier : sur la plaque il ne se voyait pas */
+	.interchange-label a:focus-visible {
+		outline: none;
+	}
+	.interchange-label a:focus-visible::before {
+		outline: 3px solid var(--line);
+		outline-offset: 3px;
 	}
 	.interchange-label a:hover {
 		text-decoration: underline;
@@ -1178,7 +1186,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		line-height: 1.4;
 	}
 	.onboard-period {
-		color: #d4dcf0;
+		color: var(--on-line-soft);
 		font-size: 0.9375rem;
 		font-weight: 700;
 		font-variant-numeric: tabular-nums;
@@ -1342,7 +1350,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		color: #fff;
 	}
 	.plan a[aria-current] .plan-period {
-		color: #d4dcf0;
+		color: var(--on-line-soft);
 	}
 	.plan a[aria-current]:hover .plan-name {
 		text-decoration-color: #fff;
@@ -1624,7 +1632,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		max-width: 52ch;
 		margin: 0 0 2rem;
 		font-size: 1.1875rem;
-		color: #e6ebf7;
+		color: var(--on-line);
 	}
 	.terminus-actions {
 		display: flex;
