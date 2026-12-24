@@ -148,7 +148,6 @@ const sections = [
 		border: 2px solid var(--hairline);
 		border-radius: 999px;
 		background: var(--line);
-		overflow: hidden;
 	}
 	.langs a {
 		display: block;
@@ -156,6 +155,19 @@ const sections = [
 		font-weight: 600;
 		font-size: 0.875rem;
 		text-decoration: none;
+	}
+	/* Les bouts arrondis sont faits ici : « overflow: hidden » couperait le contour du clavier */
+	.langs li:first-child a {
+		border-radius: 999px 0 0 999px;
+	}
+	.langs li:last-child a {
+		border-radius: 0 999px 999px 0;
+	}
+	/* Un liseré clair sépare le contour bleu des boutons voisins, bleus aussi */
+	.langs a:focus-visible {
+		position: relative;
+		z-index: 1;
+		box-shadow: 0 0 0 3px var(--paper);
 	}
 	/* Le drapeau est posé au fond du bouton, sous un voile au bleu du site (--line).
 	   Langues disponibles : voile presque opaque, on devine à peine le drapeau */
