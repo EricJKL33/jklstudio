@@ -498,8 +498,10 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 		z-index: 0;
 		display: none;
 		width: 100%;
-		height: 100%;
-		overflow: visible;
+		/* Plus bas que la ligne : les ondes du terminus tiennent dans le dessin
+		   (la plus grande fait 101 px de rayon, plus la moitié de son trait).
+		   Sur iPhone, ce qui dépasse d'un SVG peut être coupé, même en overflow: visible */
+		height: calc(100% + 110px);
 		pointer-events: none;
 	}
 	.has-metro .metro {
@@ -2433,9 +2435,6 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 
 		const draw = () => {
 			origin = world.getBoundingClientRect();
-			const w = world.clientWidth;
-			const h = world.clientHeight;
-			svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
 			if (header) {
 				// Sur téléphone, le menu accroché dépasse en haut de l'écran (top négatif)
 				const top = parseFloat(getComputedStyle(header).top) || 0;
@@ -2486,7 +2485,7 @@ const arrow = `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="c
 				lastDot.style.setProperty('--x', `${railX}px`);
 				lastY = centre(lastDot)[1];
 			} else {
-				lastY = h;
+				lastY = world.clientHeight;
 			}
 			path.push([railX, lastY]);
 			total = lengthOf(path);
