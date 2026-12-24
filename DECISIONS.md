@@ -24,6 +24,16 @@ Demande d'Eric : auditer les aspects essentiels des trois sites et passer à l'a
 - **`llms.txt`** : selon une étude d'Ahrefs (mai 2026), 97 % de ces fichiers ne sont jamais lus. Le site est déjà lisible tel quel.
 - **Corriger les alertes `npm audit`** : elles touchent seulement les outils de construction, et la correction proposée ferait reculer Astro.
 
+## 24 décembre 2026 (ondes du terminus coupées sur iPhone)
+
+Signalé par Eric, capture d'iPhone à l'appui : à l'arrivée en bas de page, les cercles de couleur s'arrêtaient net au bord du bleu.
+
+### Décisions
+
+- **Le dessin de la ligne descend maintenant 110 px plus bas que la ligne**, pour contenir les ondes en entier. Avant, elles dépassaient du dessin : les ordinateurs l'acceptent, l'iPhone d'Eric coupait à cet endroit.
+- **Plus rien ne dépasse du dessin** : une coupure se verrait donc aussi sur ordinateur, et pas seulement sur iPhone.
+- **À gauche, sur téléphone, les ondes sortent toujours de l'écran** : la station est à 40 px du bord. C'est voulu.
+
 ## 24 décembre 2026 (audit du design system)
 
 Demande d'Eric : contrôler les règles de design du site, puis corriger et ranger.
