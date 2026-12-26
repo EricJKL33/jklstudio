@@ -1,7 +1,7 @@
 // Reçoit le formulaire de contact et l'envoie à Eric par e-mail (Cloudflare Email Service).
 // L'adresse d'Eric n'est pas dans le code, car le dépôt est public : c'est le secret
 // CONTACT_TO, réglé dans Cloudflare.
-import { thanksUrl, useTranslations, type Lang } from '../src/i18n/ui';
+import { thanksUrl, useTranslations, type Lang } from '../src/i18n/ui.ts';
 
 export interface EnvContact {
 	EMAIL: {
