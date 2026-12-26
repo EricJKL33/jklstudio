@@ -25,6 +25,7 @@ npm run preview  # construit et sert le site avec le Worker (le formulaire n'env
 
 - `PRODUCT.md` : à qui s'adresse le site et ce qu'il doit faire
 - `DESIGN.md` : le système visuel « La ligne »
+- `SECURITY.md` : les règles de sécurité et comment signaler un problème
 - `DEPLOIEMENT.md` : la mise en ligne pas à pas
 - `DECISIONS.md` : les choix faits et les idées mises de côté
 
