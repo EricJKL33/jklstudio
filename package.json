@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro build && wrangler dev",
     "deploy": "wrangler deploy",
+    "test": "node --test",
     "astro": "astro"
   },
   "dependencies": {
