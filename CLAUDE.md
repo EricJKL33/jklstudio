@@ -8,6 +8,7 @@ Avant de toucher au contenu ou au style, lire :
 
 - [PRODUCT.md](PRODUCT.md) : public visé, objectifs, contraintes, ce qu'il ne faut jamais inventer.
 - [DESIGN.md](DESIGN.md) : système visuel « La ligne » (couleurs, typographie, composants, à faire / à éviter).
+- [SECURITY.md](SECURITY.md) : secrets, données personnelles, formulaire, quoi faire en cas de problème.
 - [AGENTS.md](AGENTS.md) : consignes Astro (serveur de dev en arrière-plan, liens vers la doc).
 
 ## Stack
@@ -28,7 +29,17 @@ npm run build        # construit le site statique dans dist/
 npm run preview      # construit puis sert le site avec le Worker Cloudflare (formulaire, langues)
 ```
 
-Pour Claude : lancer le serveur de dev en arrière-plan avec `npx astro dev --background` (puis `astro dev status`, `astro dev logs`, `astro dev stop`). Toujours vérifier que `npm run build` passe avant de commiter.
+Pour Claude : lancer le serveur de dev en arrière-plan avec `npx astro dev --background` (puis `astro dev status`, `astro dev logs`, `astro dev stop`).
+
+## Avant de dire « fini »
+
+1. `npm run build` passe.
+2. Lancer le site et regarder la page changée, en 390 px de large puis sur ordinateur, dans les trois langues. Appuyer sur Tab si un lien ou un bouton a changé. Pour le formulaire ou le choix de la langue : `npm run preview`.
+3. Dire ce qui n'a pas été essayé. Safari sur iPhone, surtout : il coupe ce qui dépasse du dessin de la ligne, sans que Chromium le montre.
+
+## Avant chaque merge
+
+**Un push sur `main` republie le vrai site**, vu par des recruteurs. Donc : une pull request, `/security-review` sur la branch si du code a changé, corriger ce qu'il trouve, puis attendre l'accord d'Eric.
 
 ## Organisation des fichiers
 
@@ -79,9 +90,3 @@ Règle pratique : un texte à modifier se change dans `src/data/content.ts` ou `
 - Compétences présentées en liste par catégories, **jamais en barres de pourcentage**.
 - Le style suit DESIGN.md ; le skill `impeccable` sert pour le travail de design.
 - Messages de commit en français, courts et descriptifs.
-
-## Étapes prévues
-
-1. Fait : structure, trois langues, hero animé, logo, photo, formulaire de contact, image de partage.
-2. Fait le 9 décembre 2026 : site en ligne sur https://cv.jklstudio.cloud (voir DEPLOIEMENT.md). Chaque `git push` sur `main` republie le site. Hébergé chez Cloudflare depuis fin décembre 2026 (Netlify avant).
-3. Janvier : CV PDF aligné sur le site, LinkedIn en trois langues.

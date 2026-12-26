@@ -2,6 +2,15 @@
 
 Les choix faits sur le projet, avec leur raison, et les idées mises de côté pour plus tard. La plus récente en haut.
 
+## 26 décembre 2026 (consignes et sécurité)
+
+Demande d'Eric : la même organisation que ses autres sites, un fichier `.md` par sujet.
+
+- **`SECURITY.md`** ajouté : règles, protections, quoi faire en cas de problème. Sans aucun détail de compte, car le repo est public.
+- **`CLAUDE.md`** complété : regarder le site avant de dire « fini », `/security-review` avant un merge de code. Les « Étapes prévues », dépassées, sont retirées.
+- **`.claude/settings.json`** : Claude Code ne peut ni lire les clés, ni écraser l'historique, ni publier sans passer par GitHub. Il demande l'accord avant chaque `git push`.
+- **`PRODUCT.md` et `DESIGN.md`** existaient déjà : inchangés.
+
 ## 24 décembre 2026 (audit : référencement, textes, vitesse, sécurité, données personnelles)
 
 Demande d'Eric : auditer les aspects essentiels des trois sites et passer à l'action.
